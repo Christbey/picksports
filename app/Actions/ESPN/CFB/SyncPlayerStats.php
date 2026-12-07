@@ -8,6 +8,7 @@ use App\Models\CFB\Player;
 use App\Models\CFB\PlayerStat;
 use App\Models\CFB\Team;
 use App\Services\CFB\Data\CfbGameDataValidator;
+use App\Services\CFB\Data\CfbOfficialPlayerCreditRepair;
 use App\Services\CFB\Data\CfbPlayerIdentityResolver;
 use App\Services\CFB\Data\CfbSourceRevision;
 use App\Services\ESPN\FootballPlayerStatParser;
@@ -31,6 +32,13 @@ class SyncPlayerStats extends AbstractFootballSyncPlayerStats
 
     private ?string $replacementRefusalReason = null;
 
+    private ?array $effectiveAdmission = null;
+
+    public function effectiveAdmission(): ?array
+    {
+        return $this->effectiveAdmission;
+    }
+
     /** Diagnostic state only; it never supplies source or replacement authority. */
     public function replacementRefusalReason(): ?string
     {
@@ -40,6 +48,7 @@ class SyncPlayerStats extends AbstractFootballSyncPlayerStats
     public function execute(array $gameData, Model $game, bool $recordSource = true): int
     {
         $this->replacementRefusalReason = null;
+        $this->effectiveAdmission = null;
 
         return $game->getConnection()->transaction(function () use ($gameData, $game, $recordSource): int {
             $game = Game::whereKey($game->id)->lockForUpdate()->firstOrFail();
@@ -47,6 +56,12 @@ class SyncPlayerStats extends AbstractFootballSyncPlayerStats
             $validation = app(CfbGameDataValidator::class)->boxscore($gameData, $game);
             if ($recordSource) {
                 app(CfbSourceRevision::class)->record($game, 'boxscore', $gameData, $validation);
+            }
+            $repair = app(CfbOfficialPlayerCreditRepair::class);
+            if ($repair->hasDeclaration($game)) {
+                $this->effectiveAdmission = $repair->retain($game, $gameData);
+
+                return 0;
             }
             if ($validation['state'] !== 'complete') {
                 return $this->refuseReplacement('source_validation_incomplete');

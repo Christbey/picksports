@@ -25,6 +25,8 @@ use App\Models\WNBA\Game as WnbaGame;
 use App\Models\WNBA\Player as WnbaPlayer;
 use App\Models\WNBA\PlayerStat as WnbaPlayerStat;
 use App\Models\WNBA\Team as WnbaTeam;
+use App\Services\PlayerStats\CfbPlayerLeaderboardService;
+use App\Support\SportsViewCache;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Sanctum\Sanctum;
@@ -121,17 +123,24 @@ it('lists v2 player leaderboards with stable metadata and existing aggregate fie
         ->assertJsonPath('data.0.games_played', 1);
 
     expect($response->json('data.0.player'))->toBeArray()
-        ->and($response->json('data.0.points_per_game'))->not->toBeNull()
         ->and($response->json('meta.freshness'))->toBeArray()
         ->and($response->json('meta.warnings'))->toBeArray();
+    if ($slug === 'cfb') {
+        expect($response->json('data.0.points_per_game'))->toBeNull()
+            ->and($response->json('data.0.passing_yards_per_game'))->toEqual(325)
+            ->and($response->json('data.0.games_played_semantics'))->toBe('observed_stat_games_not_participation');
+    } else {
+        expect($response->json('data.0.points_per_game'))->not->toBeNull();
+    }
+    $rankField = $slug === 'cfb' ? 'passing_yards_per_game' : 'points_per_game';
 
     $this->getJson("/api/v2/sports/{$slug}/leaderboards/players?season=2026&season_type=2&min_games=1&focus_player_id={$player->id}")
         ->assertOk()
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.player_id', $player->id)
         ->assertJsonPath('meta.filters.focus_player_id', $player->id)
-        ->assertJsonPath('meta.focus_ranks.points_per_game.rank', 1)
-        ->assertJsonPath('meta.focus_ranks.points_per_game.total', 1);
+        ->assertJsonPath('meta.focus_ranks.'.$rankField.'.rank', 1)
+        ->assertJsonPath('meta.focus_ranks.'.$rankField.'.total', 1);
 })->with('v2PlayerLeaderboardSports');
 
 it('lists v2 player leaderboard available seasons with stable metadata', function (
@@ -215,3 +224,54 @@ function createV2PlayerLeaderboardContractStat(string $statModel, array $attribu
 
     return Model::unguarded(fn () => $statModel::query()->create($payload));
 }
+
+it('does not let identity-only CFB rows satisfy min games but retains observed numeric zero', function () {
+    actAsV2PlayerLeaderboardContractUser();
+    config()->set('cfb_player_credit_corrections.cases', []);
+    $team = CfbTeam::factory()->create();
+    $opponent = CfbTeam::factory()->create();
+    $player = createV2PlayerLeaderboardContractPlayer(CfbPlayer::class, $team->id);
+    foreach ([0, null] as $yards) {
+        $game = CfbGame::factory()->create(['home_team_id' => $team->id, 'away_team_id' => $opponent->id,
+            'season' => 2026, 'season_type' => '2', 'status' => 'STATUS_FINAL']);
+        CfbPlayerStat::create(['game_id' => $game->id, 'player_id' => $player->id, 'team_id' => $team->id, 'passing_yards' => $yards]);
+    }
+    $this->getJson('/api/v2/sports/cfb/leaderboards/players?season=2026&min_games=2')->assertOk()->assertJsonCount(0, 'data');
+    $this->getJson('/api/v2/sports/cfb/leaderboards/players?season=2026&min_games=1')->assertOk()->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.games_played', 1)->assertJsonPath('data.0.field_samples.passing_yards', 1)
+        ->assertJsonPath('data.0.passing_yards_per_game', 0)->assertJsonPath('data.0.receiving_yards_per_game', null);
+});
+
+it('ignores a cached affected CFB numeric projection and rechecks field authority', function () {
+    actAsV2PlayerLeaderboardContractUser();
+    $team = CfbTeam::factory()->create();
+    $opponent = CfbTeam::factory()->create();
+    $game = CfbGame::factory()->create(['home_team_id' => $team->id, 'away_team_id' => $opponent->id,
+        'season' => 2026, 'season_type' => '2', 'status' => 'STATUS_FINAL']);
+    $player = createV2PlayerLeaderboardContractPlayer(CfbPlayer::class, $team->id);
+    CfbPlayerStat::create(['game_id' => $game->id, 'player_id' => $player->id, 'team_id' => $team->id, 'rushing_yards' => 0, 'receiving_yards' => 1]);
+    config()->set('cfb_player_credit_corrections.cases', ['synthetic' => ['game_id' => $game->id, 'fields' => [$player->id => ['receiving_yards']]]]);
+    $cache = app(SportsViewCache::class);
+    $key = $cache->contextHash(['sport' => 'cfb', 'filters' => ['season' => 2026, 'min_games' => 1],
+        'observation_policy' => CfbPlayerLeaderboardService::OBSERVATION_POLICY]);
+    $cache->remember(SportsViewCache::SEGMENT_PLAYER_LEADERBOARDS, $key, 300,
+        fn () => [['player_id' => $player->id, 'games_played' => 1, 'receiving_yards_per_game' => 999]]);
+    $this->getJson('/api/v2/sports/cfb/leaderboards/players?season=2026&min_games=1')->assertOk()
+        ->assertJsonPath('data.0.receiving_yards_per_game', null)
+        ->assertJsonPath('data.0.field_authority.0.verified', false);
+});
+
+it('retains ordinary cache paths for unconfigured CFB and other sports', function (string $sport) {
+    actAsV2PlayerLeaderboardContractUser();
+    config()->set('cfb_player_credit_corrections.cases', []);
+    $cache = app(SportsViewCache::class);
+    $context = ['sport' => $sport, 'filters' => ['season' => 2026, 'min_games' => 1]];
+    if ($sport === 'cfb') {
+        $context['observation_policy'] = CfbPlayerLeaderboardService::OBSERVATION_POLICY;
+    }
+    $key = $cache->contextHash($context);
+    $cache->remember(SportsViewCache::SEGMENT_PLAYER_LEADERBOARDS, $key, 300,
+        fn () => [['player_id' => 9876, 'games_played' => 1, 'points_per_game' => 42]]);
+    $this->getJson('/api/v2/sports/'.$sport.'/leaderboards/players?season=2026&min_games=1')->assertOk()
+        ->assertJsonPath('data.0.player_id', 9876)->assertJsonPath('data.0.points_per_game', 42);
+})->with(['cfb', 'nfl']);

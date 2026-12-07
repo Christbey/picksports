@@ -43,7 +43,16 @@ const {
                             <th class="p-2 font-medium">#</th>
                             <th class="p-2 font-medium">Player</th>
                             <th class="p-2 text-right font-medium">Team</th>
-                            <th class="p-2 text-right font-medium">GP</th>
+                            <th
+                                class="p-2 text-right font-medium"
+                                :title="
+                                    config.sport === 'cfb'
+                                        ? 'Games with a numeric stat observation; not evidence of participation.'
+                                        : undefined
+                                "
+                            >
+                                {{ config.sport === 'cfb' ? 'Obs G' : 'GP' }}
+                            </th>
                             <th
                                 v-for="column in statColumns"
                                 :key="column.key as string"

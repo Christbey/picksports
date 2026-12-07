@@ -6,6 +6,7 @@ use App\Models\CFB\Game;
 use App\Models\CFB\PlayerProp;
 use App\Models\CFB\PlayerStat;
 use App\Services\CFB\Availability\AvailabilityEvidence;
+use App\Services\CFB\Data\CfbPlayerCreditConsumer;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Container\Attributes\Scoped;
@@ -55,7 +56,7 @@ class CfbPlayerEvidenceService
     {
         $asOf = $this->cutoff($asOf);
 
-        return PlayerStat::with(['game', 'player'])->where('team_id', $teamId)
+        $rows = PlayerStat::with(['game', 'player'])->where('team_id', $teamId)
             ->where('created_at', '<=', $asOf)->where('updated_at', '<=', $asOf)
             ->whereHas('game', fn ($q) => $q->whereIn('status', ['STATUS_FINAL', 'STATUS_FINAL_OVERTIME'])
                 ->whereIn('season_type', ['2', '3', 'regular', 'postseason'])
@@ -63,6 +64,8 @@ class CfbPlayerEvidenceService
                 ->whereDate('game_date', '<=', $asOf->toDateString())
                 ->whereDate('game_date', '<', $game->game_date))
             ->get()->sortByDesc(fn ($row) => $row->game->game_date->format('Y-m-d').' '.$row->game->game_time)->values();
+
+        return app(CfbPlayerCreditConsumer::class)->readRows($rows, $asOf);
     }
 
     public function injuries(Game $game, int $teamId, ?CarbonInterface $asOf = null): Collection
@@ -84,10 +87,14 @@ class CfbPlayerEvidenceService
         $injuries = $context->injuries;
         $coverage = $context->availability['coverage'] ?? ['state' => 'unknown', 'complete' => false];
         $conflict = $leader && $injuries->contains('player_id', $leader->player_id);
+        $creditUncertain = $history->where('game_id', $lastGameId)->contains(fn ($row) => $row->relationLoaded('cfbCredit')
+            && data_get($row->getRelation('cfbCredit'), 'fields.passing_attempts.readable') === false
+            && app(CfbPlayerCreditConsumer::class)->affectedField($row, 'passing_attempts'));
 
-        return ['status' => ! $leader ? 'unknown' : ($conflict || $ambiguous ? 'unresolved' : 'last_observed'),
+        return ['status' => $creditUncertain ? 'unresolved' : (! $leader ? 'unknown' : ($conflict || $ambiguous ? 'unresolved' : 'last_observed')),
             'last_observed_player_id' => $leader?->player_id, 'source_game_id' => $lastGameId,
-            'confirmed_starter' => false, 'quarterback_hold' => (bool) ($conflict || $ambiguous),
+            'player_credit_coverage_uncertain' => $creditUncertain,
+            'confirmed_starter' => false, 'quarterback_hold' => (bool) ($conflict || $ambiguous || $creditUncertain),
             'injury_coverage' => $coverage['state'],
             'injury_coverage_complete' => $coverage['complete'],
             'injury_coverage_evidence' => $coverage,
@@ -145,7 +152,7 @@ class CfbPlayerEvidenceService
             'player_pass_yds' => ['QB'], 'player_reception_yds' => ['QB', 'WR', 'TE'],
             default => ['QB', 'RB', 'FB'],
         };
-        $recentParticipants = $history->whereIn('game_id', $history->pluck('game_id')->unique()->take(2))
+        $recentParticipants = $history->filter(fn ($row) => collect(CfbPlayerCreditConsumer::statFields())->contains(fn ($field) => is_numeric($row->{$field})))->whereIn('game_id', $history->pluck('game_id')->unique()->take(2))
             ->pluck('player_id')->unique();
         foreach ($context->injuries as $injury) {
             if ($injury->player_id !== $prop->player_id && $recentParticipants->contains($injury->player_id)
@@ -172,7 +179,15 @@ class CfbPlayerEvidenceService
             }
         }
 
-        return ['hold_reasons' => array_values(array_unique($holds)), 'windows' => $windows,
+        $creditRows = $history->where('player_id', $prop->player_id)->filter(fn ($row) => $row->relationLoaded('cfbCredit'));
+        $unreadableCredit = $creditRows->filter(fn ($row) => data_get($row->getRelation('cfbCredit'), 'fields.'.$field.'.readable') === false);
+        if ($unreadableCredit->isNotEmpty()) {
+            $holds[] = 'player_credit_field_unavailable';
+        }
+
+        return ['field_authority_coverage' => ['observed_samples' => $rows->count(), 'unreadable_affected_samples' => $unreadableCredit->count(),
+            'proofs' => $creditRows->map(fn ($row) => ['stat_id' => $row->id, 'game_id' => $row->game_id, 'authority' => $row->getRelation('cfbCredit')])->values()->all()],
+            'hold_reasons' => array_values(array_unique($holds)), 'windows' => $windows,
             'sample_assessment' => $this->sampleAssessment($windows['this_season']['games'], $rows->count()),
             'workload_coverage' => ['reported_games' => $rows->filter(fn ($s) => is_numeric($s->$opportunity))->count(),
                 'eligible_games' => $rows->count(), 'complete' => $rows->every(fn ($s) => is_numeric($s->$opportunity))],

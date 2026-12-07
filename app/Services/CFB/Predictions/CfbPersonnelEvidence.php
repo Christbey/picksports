@@ -5,6 +5,7 @@ namespace App\Services\CFB\Predictions;
 use App\Models\CFB\Game;
 use App\Models\CFB\PlayerStat;
 use App\Models\CFB\PreseasonTeamSignal;
+use App\Services\CFB\Data\CfbPlayerCreditConsumer;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use Carbon\CarbonImmutable;
 
@@ -156,17 +157,32 @@ class CfbPersonnelEvidence
     {
         $rows = PlayerStat::with('game')->where('team_id', $teamId)
             ->where('updated_at', '<=', $captured)->where('updated_at', '<', $cutoff)
-            ->where('passing_attempts', '>', 0)
+            ->where(function ($query): void {
+                $query->where('passing_attempts', '>', 0);
+                foreach (app(CfbPlayerCreditConsumer::class)->affectedScopes() as $gameId => $players) {
+                    foreach ($players as $playerId => $fields) {
+                        if (in_array('passing_attempts', $fields, true)) {
+                            $query->orWhere(fn ($scope) => $scope->where('game_id', $gameId)->where('player_id', $playerId));
+                        }
+                    }
+                }
+            })
             ->whereHas('game', fn ($q) => $q->where('status', 'STATUS_FINAL')
                 ->whereBetween('season', [$game->season - 1, $game->season])
                 ->whereDate('game_date', '<', $game->game_date))->get();
+        $credit = app(CfbPlayerCreditConsumer::class);
+        $proofs = $credit->proofs($rows, $captured->min($cutoff));
         $leaders = [];
         foreach ([$game->season - 1, $game->season] as $year) {
             $seasonRows = $rows->filter(fn ($row) => (int) $row->game->season === (int) $year);
-            $attempts = $seasonRows->groupBy('player_id')->map(fn ($r) => $r->sum('passing_attempts'))->sortDesc();
-            $uniqueLeader = $attempts->isNotEmpty() && ($attempts->count() === 1 || $attempts->values()[0] > $attempts->values()[1]);
+            $unknown = $seasonRows->filter(fn ($row) => $credit->affectedField($row, 'passing_attempts') && $credit->value($row, 'passing_attempts', $proofs) === null);
+            $observed = $seasonRows->filter(fn ($row) => ($credit->value($row, 'passing_attempts', $proofs) ?? 0) > 0);
+            $attempts = $observed->groupBy('player_id')->map(fn ($sample) => $sample->sum(fn ($row) => $credit->value($row, 'passing_attempts', $proofs)))->sortDesc();
+            $uniqueLeader = $unknown->isEmpty() && $attempts->isNotEmpty() && ($attempts->count() === 1 || $attempts->values()[0] > $attempts->values()[1]);
             $leaders[$year] = ['player_id' => $uniqueLeader ? (int) $attempts->keys()->first() : null,
-                'games' => $seasonRows->pluck('game_id')->unique()->count(), 'stat_ids' => $seasonRows->pluck('id')->all()];
+                'games' => $observed->pluck('game_id')->unique()->count(), 'stat_ids' => $observed->pluck('id')->all(),
+                'unreadable_passing_credit_rows' => $unknown->count(),
+                'field_authority' => $seasonRows->map(fn ($row) => $credit->publicProof($row, $proofs, ['passing_attempts']))->filter()->values()->all()];
         }
         $current = $leaders[$game->season];
         $prior = $leaders[$game->season - 1];

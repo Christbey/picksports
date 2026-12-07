@@ -174,13 +174,17 @@ This GET never fetches providers, ingests sources, dispatches work, or regenerat
 
 ### Basketball leaderboard observation samples
 
-`GET /api/v2/sports/{sport}/leaderboards/players` retains nullable basketball averages and optional `field_samples`, `shooting_samples`, `minutes_samples`, and `complete_box_score_games`. Missing observations are not measured zeroes. Shooting rates require matched stored numerator/denominator observations; the estimated box-score EPA and per36 proxy require complete, matching observed cohorts. See the API reference for the exact read-time rule. Other sport aggregate contracts and endpoint filters are unchanged.
+`GET /api/v2/sports/{sport}/leaderboards/players` retains nullable basketball averages and optional `field_samples`, `shooting_samples`, `minutes_samples`, and `complete_box_score_games`. Missing observations are not measured zeroes. Shooting rates require matched stored numerator/denominator observations; the estimated box-score EPA and per36 proxy require complete, matching observed cohorts. See the API reference for the exact read-time rule. Endpoint filters remain unchanged. CFB observation semantics are defined below; other sport aggregate contracts are unchanged.
 
 ### Live scoreboard calendar window
 
 The no-query-date scoreboard contract is the configured business-date slate, not a rolling exact-instant lookback. Verified starts use UTC bounds for that business date; source-qualified MLB epochs take precedence over mixed venue civil fields. Date-only inventory may have a null kickoff and must not be rendered as guessed midnight. Canonical results retain existing publication/source checks and use the same game-date selection policy as legacy results. Known real midnight is preserved. The existing global 24-row limit is applied after candidate classification. See the API reference for the bounded extra NFL legacy-carrier metadata policy.
 
 NFL live snapshots preserve a nullable `source_updated_at`, currently null because no qualified provider game-state observation is bound to this read. `source_clock_status=observation_unavailable` makes that limit explicit. `record_updated_at` is null. `record_updated_at_raw` preserves local game-record mutation text with `record_clock_status=unverified_storage_clock`; clients must not infer a timezone, instant or age from it. It does not certify provider freshness or a successful sync. Authentication, private/no-store behavior and provisional uncalibrated projection limitations are unchanged.
+
+### CFB player-stat observation coverage
+
+CFB player leaderboards use `games_played_semantics=observed_stat_games_not_participation`: `games_played` and `min_games` count games with any numeric stat observation, including explicit zero, and exclude identity-only rows. This is not an appearance/participation claim. `field_samples`, `field_coverage`, `observed_subtotals` and `observed_per_game` expose independent coverage. Complete rates and derived totals are nullable when a dependency is missing or retired; an observed partial subtotal is labeled separately. Configured affected rows include sanitized `field_authority`; raw source paths are not public. Resource collections batch source-proof reads. The CFB table labels the denominator `Obs G`; null stays an em dash and zero stays numeric. Other sports retain their contracts. See [CFB consumer and grading boundaries](operations/player-prop-corrections.md#cfb-player-credit-consumer-boundary).
 
 ### CFB kickoff observations
 

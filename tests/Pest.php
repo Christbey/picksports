@@ -29,6 +29,11 @@ $standaloneProducerFiles = [
     'Feature/CBB/CanonicalPredictionReportsTest.php',
     'Feature/WNBA/CanonicalPredictionReportsTest.php',
     'Feature/WNBA/CanonicalCutoverCurrentEvaluationTest.php',
+    // Real effective-credit producers own their outer transaction on both engines.
+    'Feature/CFB/CfbOfficialPlayerCreditRepairTest.php',
+    'Feature/CFB/CfbPlayerCreditInspectionTest.php',
+    'Feature/CFB/CfbPlayerCreditReadinessTest.php',
+    'Feature/CFB/CfbPlayerCreditSourceAdmissionTest.php',
     'Feature/CFB/CfbScheduleClockObservationTest.php',
     'Feature/CFB/CfbPregameMetadataTest.php',
     'Feature/CFB/PlayerPropsPipelineTest.php',

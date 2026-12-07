@@ -5,6 +5,7 @@ namespace App\Services\PlayerProps;
 use App\DataTransferObjects\ESPN\GameData;
 use App\Models\PlayerPropGradeRevision;
 use App\Models\Sports\AbstractPlayerProp;
+use App\Services\CFB\Data\CfbPlayerCreditGrading;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Support\SportsViewCache;
 use Carbon\CarbonImmutable;
@@ -69,10 +70,20 @@ class PlayerPropGradeRecorder
             })->sortBy(fn (array $row): string => $hasher->hash($row))->values()->all();
             $evidence = ['game_status' => $game->status, 'home_score' => $game->home_score, 'away_score' => $game->away_score,
                 'stats' => $semantic, 'matching_mode' => $prop->player_id ? 'linked_player' : 'unique_normalized_exact_name'];
+            $credit = $sport === 'americanfootball_ncaaf' ? app(CfbPlayerCreditGrading::class)->inspect($prop, $matchingStats) : null;
+            if ($credit !== null) {
+                $evidence['cfb_field_authority'] = $credit;
+            }
+            $assertCredit = function () use ($sport, $prop, $matchingStats, $credit, $hasher): void {
+                if ($sport === 'americanfootball_ncaaf' && $hasher->hash(app(CfbPlayerCreditGrading::class)->inspect($prop, $matchingStats)) !== $hasher->hash($credit)) {
+                    throw new \RuntimeException('CFB grading field authority changed under its owner.');
+                }
+            };
             $fingerprint = $hasher->hash(['policy' => self::POLICY, ...$evidence]);
             $actual = in_array($game->status, GameData::finalStatuses(), true)
-                && $game->home_score !== null && $game->away_score !== null && is_numeric($prop->line)
+                && $game->home_score !== null && $game->away_score !== null && is_numeric($prop->line) && ($credit === null || $credit['readable'])
                 ? $derive($prop, $stats) : null;
+            $assertCredit();
             $graded = $actual !== null;
             $values = ['actual_value' => $actual, 'hit_over' => $graded && $actual !== (float) $prop->line ? $actual > (float) $prop->line : null,
                 'error' => $graded ? abs($actual - (float) $prop->line) : null];
@@ -116,6 +127,8 @@ class PlayerPropGradeRecorder
                     'observed_stat_ids' => $matchingStats->modelKeys(), 'ordering' => 'local_locked_observation_not_provider_revision'],
                 'previous_projection' => $previous, 'projection' => $this->projection($prop), 'created_at' => now(),
             ]);
+
+            $assertCredit();
 
             DB::afterCommit(function (): void {
                 try {

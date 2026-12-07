@@ -8,6 +8,7 @@ use App\Services\Api\V2\SportContextResolver;
 use App\Services\Api\V2\SportPlayerLeaderboardQuery;
 use App\Services\Api\V2\SportStatQuery;
 use App\Services\PlayerStats\BasketballLeaderboardService;
+use App\Services\PlayerStats\CfbPlayerLeaderboardService;
 use App\Support\SportsViewCache;
 use Illuminate\Http\JsonResponse;
 
@@ -33,7 +34,12 @@ class SportPlayerLeaderboardController extends Controller
             $cacheContext['observation_policy'] = BasketballLeaderboardService::OBSERVATION_POLICY;
             $cacheContext['phase_policy'] = 'basketball_integer_phase_v1';
         }
-        $data = $cache->remember(
+        if ($context->slug === 'cfb') {
+            $cacheContext['observation_policy'] = CfbPlayerLeaderboardService::OBSERVATION_POLICY;
+        }
+        // Mutable configured proof must be independently reverified on each selected-scope read.
+        $freshCredit = $leaderboards->requiresFreshFieldAuthority($context, $queryFilters);
+        $data = $freshCredit ? $leaderboards->get($context, $queryFilters, $request->user())->all() : $cache->remember(
             SportsViewCache::SEGMENT_PLAYER_LEADERBOARDS,
             $cache->contextHash($cacheContext),
             (int) config('performance.player_leaderboard_cache_seconds', 300),

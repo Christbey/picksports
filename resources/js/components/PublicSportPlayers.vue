@@ -7,7 +7,7 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import { usePublicSportContext } from '@/composables/usePublicSport';
-const { formatMetric, topPlayers } = usePublicSportContext();
+const { formatMetric, topPlayers, sport } = usePublicSportContext();
 </script>
 <template>
     <Card class="border-white/10 bg-white/5 text-slate-50">
@@ -55,7 +55,10 @@ const { formatMetric, topPlayers } = usePublicSportContext();
                             >· {{ player.position }}</span
                         >
                         <span v-if="player.games_played"
-                            >· {{ player.games_played }} GP</span
+                            >· {{ player.games_played }}
+                            {{
+                                sport === 'cfb' ? 'observed games' : 'GP'
+                            }}</span
                         >
                     </div>
                 </div>

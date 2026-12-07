@@ -19,6 +19,19 @@ export interface PlayerLeaderboardEntry {
         } | null;
     } | null;
     games_played: number;
+    games_played_semantics?: 'observed_stat_games_not_participation';
+    identity_only_rows_excluded?: number;
+    field_coverage?: Record<
+        string,
+        {
+            observed_games: number;
+            eligible_observed_stat_games: number;
+            complete: boolean;
+            excluded_authority_states: Record<string, number>;
+        }
+    >;
+    observed_subtotals?: Record<string, number | null>;
+    observed_per_game?: Record<string, number | null>;
     field_samples?: Record<string, number>;
     complete_box_score_games?: number;
     minutes_samples?: number;
@@ -41,24 +54,24 @@ export interface PlayerLeaderboardEntry {
     estimated_epa_per_36?: number | null;
     estimated_epa_total?: number;
     estimated_epa_per_opportunity?: number;
-    passing_yards_per_game?: number;
-    passing_touchdowns_per_game?: number;
-    completion_percentage?: number;
-    interceptions_thrown_per_game?: number;
-    rushing_yards_per_game?: number;
-    rushing_touchdowns_per_game?: number;
-    yards_per_carry?: number;
-    receptions_per_game?: number;
-    receiving_yards_per_game?: number;
-    tackles_per_game?: number;
-    sacks_per_game?: number;
-    def_interceptions_per_game?: number;
-    passes_defended_per_game?: number;
-    fumbles_recovered_per_game?: number;
+    passing_yards_per_game?: number | null;
+    passing_touchdowns_per_game?: number | null;
+    completion_percentage?: number | null;
+    interceptions_thrown_per_game?: number | null;
+    rushing_yards_per_game?: number | null;
+    rushing_touchdowns_per_game?: number | null;
+    yards_per_carry?: number | null;
+    receptions_per_game?: number | null;
+    receiving_yards_per_game?: number | null;
+    tackles_per_game?: number | null;
+    sacks_per_game?: number | null;
+    def_interceptions_per_game?: number | null;
+    passes_defended_per_game?: number | null;
+    fumbles_recovered_per_game?: number | null;
     field_goals_made_per_game?: number | null;
-    extra_points_made_per_game?: number;
-    field_goal_percentage_special?: number;
-    extra_point_percentage?: number;
+    extra_points_made_per_game?: number | null;
+    field_goal_percentage_special?: number | null;
+    extra_point_percentage?: number | null;
 }
 
 export interface SortOption {
@@ -108,5 +121,11 @@ export interface SportPlayerStatsShellConfig {
 export type PlayerStatsProps = { config: SportPlayerStatsShellConfig };
 export type NumericLeaderboardKey = Exclude<
     keyof PlayerLeaderboardEntry,
-    'player' | 'field_samples' | 'shooting_samples'
+    | 'player'
+    | 'field_samples'
+    | 'shooting_samples'
+    | 'field_coverage'
+    | 'observed_subtotals'
+    | 'observed_per_game'
+    | 'games_played_semantics'
 >;

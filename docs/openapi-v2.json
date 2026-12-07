@@ -12146,13 +12146,198 @@
                                 "null"
                             ]
                         },
+                        "passing_yards_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "passing_touchdowns_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "interceptions_thrown_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "rushing_yards_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "rushing_touchdowns_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "receptions_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "receiving_yards_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "tackles_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "sacks_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "def_interceptions_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "passes_defended_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "fumbles_recovered_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "extra_points_made_per_game": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "completion_percentage": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "catch_percentage": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "yards_per_carry": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "field_goal_percentage_special": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "extra_point_percentage": {
+                            "type": [
+                                "number",
+                                "null"
+                            ]
+                        },
+                        "games_played": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "description": "CFB counts games with any numeric stat observation, including zero; identity-only rows are excluded. This is not proof of appearance or participation. Other sports retain their own game-count contracts."
+                        },
+                        "games_played_semantics": {
+                            "type": "string",
+                            "enum": [
+                                "observed_stat_games_not_participation"
+                            ],
+                            "description": "Optional CFB denominator label; min_games uses this observed-stat game count."
+                        },
+                        "identity_only_rows_excluded": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "description": "CFB stored identity placeholders excluded from the observed-stat denominator; source rows remain retained."
+                        },
                         "field_samples": {
                             "type": "object",
                             "additionalProperties": {
                                 "type": "integer",
                                 "minimum": 0
                             },
-                            "description": "Basketball non-null observation counts for each stored field."
+                            "description": "Basketball non-null observation counts, or CFB readable observed/corrected game counts per raw stat field. CFB receiving_targets has its own sample count; missing targets are not inferred from receptions."
+                        },
+                        "field_coverage": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "object",
+                                "properties": {
+                                    "observed_games": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "eligible_observed_stat_games": {
+                                        "type": "integer",
+                                        "minimum": 0
+                                    },
+                                    "complete": {
+                                        "type": "boolean"
+                                    },
+                                    "excluded_authority_states": {
+                                        "type": [
+                                            "object",
+                                            "array"
+                                        ],
+                                        "additionalProperties": {
+                                            "type": "integer",
+                                            "minimum": 0
+                                        },
+                                        "maxItems": 0,
+                                        "description": "State-count map, or the retained empty-array representation when no fields were excluded."
+                                    }
+                                },
+                                "additionalProperties": false
+                            },
+                            "description": "Optional CFB per-field coverage. A complete rate requires every eligible observed-stat game and no excluded field authority. This does not certify participation or raw source acceptance."
+                        },
+                        "observed_subtotals": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "description": "Optional CFB partial readable subtotals, not complete season totals. total_yards sums available yardage subtotals only; it has no invented field_samples count or complete-total claim."
+                        },
+                        "observed_per_game": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": [
+                                    "number",
+                                    "null"
+                                ]
+                            },
+                            "description": "Optional CFB partial observed averages using each field sample count. total_yards uses eligible observed-stat games and remains a labeled partial aggregate. Complete rates remain nullable independently."
+                        },
+                        "field_authority": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/components/schemas/CfbPlayerCreditPublicProof"
+                            },
+                            "description": "Optional sanitized per-row CFB authority. Retired or unavailable fields cannot authorize a numeric value. No source paths or raw evidence bodies are public."
                         },
                         "complete_box_score_games": {
                             "type": "integer",
@@ -12184,8 +12369,61 @@
                         }
                     },
                     "additionalProperties": true,
-                    "description": "Sport-specific leaderboard rows. Basketball averages preserve unknown observations as null and disclose their sample counts; other sports retain their own aggregate contracts."
+                    "description": "Sport-specific leaderboard rows. Basketball averages preserve unknown observations as null and disclose sample counts. CFB preserves unknown/retired fields, labels partial aggregates and counts observed-stat games rather than participation. Other sports retain their own aggregate contracts."
                 }
+            },
+            "CfbPlayerCreditPublicProof": {
+                "type": "object",
+                "properties": {
+                    "verified": {
+                        "type": "boolean"
+                    },
+                    "receipt_id": {
+                        "type": [
+                            "integer",
+                            "null"
+                        ]
+                    },
+                    "fingerprint": {
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "fields": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                                "state": {
+                                    "type": "string",
+                                    "enum": [
+                                        "observed",
+                                        "corrected",
+                                        "retired",
+                                        "unavailable"
+                                    ]
+                                },
+                                "value": {
+                                    "type": [
+                                        "number",
+                                        "null"
+                                    ]
+                                },
+                                "readable": {
+                                    "type": "boolean"
+                                },
+                                "admitted": {
+                                    "type": "boolean"
+                                }
+                            },
+                            "additionalProperties": false
+                        }
+                    }
+                },
+                "additionalProperties": false,
+                "description": "Read-only field proof; availability is not source acceptance, repair permission, model approval or participation evidence."
             },
             "SportDepthChartResponse": {
                 "type": "object",

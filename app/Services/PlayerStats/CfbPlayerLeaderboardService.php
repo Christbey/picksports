@@ -3,11 +3,30 @@
 namespace App\Services\PlayerStats;
 
 use App\Models\CFB\PlayerStat;
+use App\Services\CFB\Data\CfbPlayerCreditConsumer;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 class CfbPlayerLeaderboardService
 {
+    public const OBSERVATION_POLICY = 'cfb-effective-observed-stat-games-v1';
+
+    public function hasAffectedScope(?int $season = null, array $seasonTypeCandidates = []): bool
+    {
+        $scopes = app(CfbPlayerCreditConsumer::class)->affectedScopes();
+        if ($scopes === []) {
+            return false;
+        }
+
+        return PlayerStat::query()->where(function ($query) use ($scopes): void {
+            foreach ($scopes as $game => $players) {
+                $query->orWhere(fn ($q) => $q->where('game_id', $game)->whereIn('player_id', array_keys($players)));
+            }
+        })->whereHas('game', fn ($game) => $game->where('status', config('cfb.statuses.final'))
+            ->when($season !== null, fn ($q) => $q->where('season', $season))
+            ->when($seasonTypeCandidates !== [], fn ($q) => $q->whereIn('season_type', $seasonTypeCandidates)))->exists();
+    }
+
     /**
      * @param  array<int, int|string>  $seasonTypeCandidates
      * @return Collection<int, array<string, mixed>>
@@ -17,6 +36,9 @@ class CfbPlayerLeaderboardService
         ?int $season = null,
         array $seasonTypeCandidates = [],
     ): Collection {
+        $credit = app(CfbPlayerCreditConsumer::class);
+        $observed = '('.implode(' OR ', array_map(fn ($field) => 'cfb_player_stats.'.$field.' IS NOT NULL', CfbPlayerCreditConsumer::statFields())).')';
+        $observedGames = 'COUNT(DISTINCT CASE WHEN '.$observed.' THEN cfb_player_stats.game_id END)';
         $query = PlayerStat::query()
             ->join('cfb_players', 'cfb_players.id', '=', 'cfb_player_stats.player_id')
             ->join('cfb_games', 'cfb_games.id', '=', 'cfb_player_stats.game_id')
@@ -24,7 +46,9 @@ class CfbPlayerLeaderboardService
             ->where('cfb_games.status', config('cfb.statuses.final'))
             ->selectRaw('
                 cfb_player_stats.player_id,
-                COUNT(DISTINCT cfb_player_stats.game_id) as games_played,
+                '.$observedGames.' as games_played,
+                COUNT(*) as stored_rows,
+                SUM(CASE WHEN '.$observed.' THEN 0 ELSE 1 END) as identity_only_rows,
                 SUM(COALESCE(cfb_player_stats.passing_yards, 0)) as passing_yards,
                 SUM(COALESCE(cfb_player_stats.rushing_yards, 0)) as rushing_yards,
                 SUM(COALESCE(cfb_player_stats.receiving_yards, 0)) as receiving_yards,
@@ -68,7 +92,7 @@ class CfbPlayerLeaderboardService
                 'cfb_teams.mascot',
                 'cfb_teams.abbreviation',
             ])
-            ->havingRaw('COUNT(DISTINCT cfb_player_stats.game_id) >= ?', [$minGames]);
+            ->havingRaw($observedGames.' >= ?', [$minGames])->havingRaw($observedGames.' > 0');
 
         if ($season !== null) {
             $query->where('cfb_games.season', $season);
@@ -78,12 +102,133 @@ class CfbPlayerLeaderboardService
             $query->whereIn('cfb_games.season_type', $seasonTypeCandidates);
         }
 
-        return $query
-            ->orderByDesc(DB::raw('(SUM(COALESCE(cfb_player_stats.passing_yards, 0)) + SUM(COALESCE(cfb_player_stats.rushing_yards, 0)) + SUM(COALESCE(cfb_player_stats.receiving_yards, 0))) / NULLIF(COUNT(DISTINCT cfb_player_stats.game_id), 0)'))
-            ->limit(1000)
-            ->get()
-            ->map(fn ($row): array => $this->mapRow($row))
-            ->values();
+        foreach (self::FIELDS as $field => $alias) {
+            $query->selectRaw('COUNT(DISTINCT CASE WHEN cfb_player_stats.'.$field.' IS NOT NULL THEN cfb_player_stats.game_id END) as '.$alias.'_samples');
+        }
+        $affectedPlayers = collect($credit->affectedScopes())->flatMap(fn ($players) => array_keys($players))->unique()->values();
+        if ($affectedPlayers->count() > 500) {
+            throw new \RuntimeException('Bounded CFB credit leaderboard player scope exceeded.');
+        }
+        // Only this finite policy cohort can change eligibility/rank after SQL aggregation.
+        // Keep enough ordinary candidates to fill the public cap after exclusions, and
+        // include every affected candidate even if its raw rank was below that window.
+        $ranked = (clone $query)->orderByDesc(DB::raw('(SUM(COALESCE(cfb_player_stats.passing_yards, 0)) + SUM(COALESCE(cfb_player_stats.rushing_yards, 0)) + SUM(COALESCE(cfb_player_stats.receiving_yards, 0))) / NULLIF('.$observedGames.', 0)'))
+            ->orderBy('cfb_player_stats.player_id');
+        $grouped = (clone $ranked)->limit(1000 + $affectedPlayers->count())->get();
+        if ($affectedPlayers->isNotEmpty()) {
+            $grouped = $grouped->concat((clone $query)->whereIn('cfb_player_stats.player_id', $affectedPlayers)->get())->unique('player_id')->values();
+        }
+        $affected = PlayerStat::query()->whereIn('player_id', $grouped->pluck('player_id'))->where(function ($query) use ($credit): void {
+            foreach ($credit->affectedScopes() as $gameId => $players) {
+                $query->orWhere(fn ($scope) => $scope->where('game_id', $gameId)->whereIn('player_id', array_keys($players)));
+            }
+            if ($credit->affectedScopes() === []) {
+                $query->whereRaw('1=0');
+            }
+        })->whereHas('game', fn ($game) => $game->where('status', config('cfb.statuses.final'))
+            ->when($season !== null, fn ($q) => $q->where('season', $season))
+            ->when($seasonTypeCandidates !== [], fn ($q) => $q->whereIn('season_type', $seasonTypeCandidates)))->limit(501)->get();
+        if ($affected->count() > 500) {
+            throw new \RuntimeException('Bounded CFB credit leaderboard scope exceeded.');
+        }
+        $proofs = $credit->proofs($affected);
+
+        return $grouped->map(fn ($row) => $this->mapObservedRow($row, $affected->where('player_id', $row->player_id), $proofs, $credit))
+            ->filter(fn ($row) => $row['games_played'] >= $minGames && $row['games_played'] > 0)
+            ->sortByDesc(fn ($row) => $row['observed_per_game']['total_yards'] ?? -INF)->take(1000)->values();
+    }
+
+    private const FIELDS = [
+        'passing_yards' => 'passing_yards', 'rushing_yards' => 'rushing_yards', 'receiving_yards' => 'receiving_yards',
+        'passing_touchdowns' => 'passing_touchdowns', 'rushing_touchdowns' => 'rushing_touchdowns', 'receiving_touchdowns' => 'receiving_touchdowns',
+        'receptions' => 'receptions', 'receiving_targets' => 'receiving_targets', 'rushing_attempts' => 'rushing_attempts',
+        'passing_completions' => 'passing_completions', 'passing_attempts' => 'passing_attempts', 'interceptions_thrown' => 'interceptions_thrown',
+        'tackles_total' => 'tackles_total', 'sacks' => 'sacks', 'interceptions' => 'defensive_interceptions', 'passes_defended' => 'passes_defended',
+        'fumbles_recovered' => 'fumbles_recovered', 'field_goals_made' => 'field_goals_made', 'field_goals_attempted' => 'field_goals_attempted',
+        'extra_points_made' => 'extra_points_made', 'extra_points_attempted' => 'extra_points_attempted',
+    ];
+
+    private function mapObservedRow(object $row, Collection $affected, array $proofs, CfbPlayerCreditConsumer $credit): array
+    {
+        $excluded = [];
+        $authority = [];
+        foreach ($affected as $stat) {
+            $rawObserved = collect(CfbPlayerCreditConsumer::statFields())->contains(fn ($field) => is_numeric($stat->{$field}));
+            if ($rawObserved && ! $credit->hasObservation($stat, $proofs)) {
+                $row->games_played--;
+            }
+            foreach (self::FIELDS as $field => $alias) {
+                if (! $credit->affectedField($stat, $field)) {
+                    continue;
+                }
+                $state = $credit->state($stat, $field, $proofs);
+                if ($credit->value($stat, $field, $proofs) === null) {
+                    if (is_numeric($stat->{$field})) {
+                        $row->{$alias} -= (float) $stat->{$field};
+                        $row->{$alias.'_samples'}--;
+                    }
+                    $excluded[$field][$state['state'] ?? 'unavailable'] = ($excluded[$field][$state['state'] ?? 'unavailable'] ?? 0) + 1;
+                }
+            }
+            $authority[] = $credit->publicProof($stat, $proofs, array_keys(self::FIELDS));
+        }
+        $data = $this->mapRow($row);
+        $games = (int) $row->games_played;
+        $coverage = $subtotals = $observedAverages = [];
+        foreach (self::FIELDS as $field => $alias) {
+            $samples = (int) $row->{$alias.'_samples'};
+            $complete = $games > 0 && $samples === $games && ($excluded[$field] ?? []) === [];
+            $subtotals[$field] = $samples > 0 ? (float) $row->{$alias} : null;
+            $observedAverages[$field] = $samples > 0 ? round((float) $row->{$alias} / $samples, 3) : null;
+            $coverage[$field] = ['observed_games' => $samples, 'eligible_observed_stat_games' => $games,
+                'complete' => $complete, 'excluded_authority_states' => $excluded[$field] ?? []];
+        }
+        $rate = function (array $fields, int $precision = 1) use ($coverage, $subtotals, $games): ?float {
+            foreach ($fields as $field) {
+                if (! $coverage[$field]['complete']) {
+                    return null;
+                }
+            }
+
+            return round(array_sum(array_map(fn ($field) => $subtotals[$field], $fields)) / max(1, $games), $precision);
+        };
+        $rates = ['passing_yards_per_game' => ['passing_yards'], 'passing_touchdowns_per_game' => ['passing_touchdowns'],
+            'interceptions_thrown_per_game' => ['interceptions_thrown'], 'rushing_yards_per_game' => ['rushing_yards'],
+            'rushing_touchdowns_per_game' => ['rushing_touchdowns'], 'receptions_per_game' => ['receptions'], 'receiving_yards_per_game' => ['receiving_yards'],
+            'tackles_per_game' => ['tackles_total'], 'sacks_per_game' => ['sacks'], 'def_interceptions_per_game' => ['interceptions'],
+            'passes_defended_per_game' => ['passes_defended'], 'fumbles_recovered_per_game' => ['fumbles_recovered'],
+            'field_goals_made_per_game' => ['field_goals_made'], 'extra_points_made_per_game' => ['extra_points_made'],
+            'points_per_game' => ['passing_yards', 'rushing_yards', 'receiving_yards'],
+            'rebounds_per_game' => ['passing_touchdowns', 'rushing_touchdowns', 'receiving_touchdowns'],
+            'assists_per_game' => ['receptions'], 'steals_per_game' => ['passing_yards'], 'blocks_per_game' => ['rushing_yards'],
+            'minutes_per_game' => ['rushing_attempts', 'receiving_targets']];
+        foreach ($rates as $key => $fields) {
+            $data[$key] = $rate($fields, str_contains($key, 'touchdowns') || $key === 'rebounds_per_game' ? 2 : 1);
+        }
+        foreach (['completion_percentage' => ['passing_completions', 'passing_attempts', 100],
+            'catch_percentage' => ['receptions', 'receiving_targets', 100], 'yards_per_carry' => ['rushing_yards', 'rushing_attempts', 1],
+            'field_goal_percentage_special' => ['field_goals_made', 'field_goals_attempted', 100],
+            'extra_point_percentage' => ['extra_points_made', 'extra_points_attempted', 100]] as $key => [$numerator, $denominator, $scale]) {
+            $data[$key] = $coverage[$numerator]['complete'] && $coverage[$denominator]['complete']
+                ? round($subtotals[$denominator] > 0 ? $subtotals[$numerator] / $subtotals[$denominator] * $scale : 0.0, 1) : null;
+        }
+        $data['field_goal_percentage'] = $data['completion_percentage'];
+        $data['three_point_percentage'] = $data['catch_percentage'];
+        $data['free_throw_percentage'] = $data['yards_per_carry'];
+        $yardValues = array_filter(array_intersect_key($subtotals, array_flip(['passing_yards', 'rushing_yards', 'receiving_yards'])), fn ($value) => $value !== null);
+        $subtotals['total_yards'] = $yardValues === [] ? null : array_sum($yardValues);
+        $observedAverages['total_yards'] = $subtotals['total_yards'] === null || $games === 0 ? null : round($subtotals['total_yards'] / $games, 1);
+        $data['field_samples'] = array_map(fn ($field) => $field['observed_games'], $coverage);
+        $data['field_coverage'] = $coverage;
+        $data['observed_subtotals'] = $subtotals;
+        $data['observed_per_game'] = $observedAverages;
+        $data['games_played_semantics'] = 'observed_stat_games_not_participation';
+        $data['identity_only_rows_excluded'] = (int) $row->identity_only_rows;
+        if ($authority !== []) {
+            $data['field_authority'] = $authority;
+        }
+
+        return $data;
     }
 
     /**

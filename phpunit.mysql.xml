@@ -36,6 +36,12 @@
             <file>tests/Feature/HealthcheckCommandTest.php</file>
             <file>tests/Feature/NFL/ResearchAnalysisQualityTest.php</file>
             <file>tests/Feature/CFB/CfbDataIntegrityTest.php</file>
+            <!-- Effective CFB field authority, raw/effective readiness, and consumer parity. -->
+            <file>tests/Feature/CFB/CfbOfficialPlayerCreditRepairTest.php</file>
+            <file>tests/Feature/CFB/CfbPlayerCreditInspectionTest.php</file>
+            <file>tests/Feature/CFB/CfbPlayerCreditReadinessTest.php</file>
+            <file>tests/Feature/CFB/CfbPlayerCreditSourceAdmissionTest.php</file>
+            <file>tests/Feature/CFB/CfbPlayerCreditConsumerTest.php</file>
             <file>tests/Unit/ML/DatasetManifestTrainingLineageTest.php</file>
             <file>tests/Feature/NFL/CanonicalTrainingLineageRegistrationTest.php</file>
             <file>tests/Integration/SQLite/NFL/NflTabularReleaseRegistrationTest.php</file>

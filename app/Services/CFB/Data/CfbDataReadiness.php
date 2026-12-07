@@ -15,6 +15,9 @@ class CfbDataReadiness
         if ($game->status !== 'STATUS_FINAL') {
             return false;
         }
+        if (app(CfbPlayerCreditTeamAdmission::class)->currentProof($game) !== null) {
+            return true;
+        }
         $box = $this->forGame($game)['components']['boxscore'];
         if ($box['state'] === 'complete' && $box['accepted']) {
             return true;
@@ -97,6 +100,14 @@ class CfbDataReadiness
                 'source_hash' => $check?->source_hash, 'discrepancies' => $check?->discrepancies ?? ['not_audited']];
         }
 
-        return ['ready' => collect($states)->every(fn ($s) => $s['state'] === 'complete' && $s['accepted']), 'components' => $states];
+        $effective = app(CfbOfficialPlayerCreditRepair::class)->currentProof($game);
+        $team = app(CfbPlayerCreditTeamAdmission::class)->currentProof($game);
+        $effectiveReady = $effective !== null && $team !== null && hash_equals($effective['raw_source_sha256'], $team['raw_source_sha256']);
+        $states['effective_players'] = ['state' => $effective !== null ? 'complete' : 'unverified', 'accepted' => $effective !== null, 'receipt_id' => $effective['receipt_id'] ?? null];
+        $states['team_projection'] = ['state' => $team !== null ? 'complete' : 'unverified', 'accepted' => $team !== null, 'receipt_id' => $team['receipt_id'] ?? null];
+        $rawReady = $states['boxscore']['state'] === 'complete' && $states['boxscore']['accepted'];
+        $playsReady = $states['plays']['state'] === 'complete' && $states['plays']['accepted'];
+
+        return ['ready' => ($rawReady || $effectiveReady) && $playsReady, 'components' => $states];
     }
 }

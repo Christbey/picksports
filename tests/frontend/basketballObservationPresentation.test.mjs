@@ -103,3 +103,79 @@ test('actual player results render independent unknown cells and observed zero w
     assert.equal((unknown.match(/>—<\/td>/g) ?? []).length, 2);
     assert.doesNotMatch(unknown, />0.00<\/td>/);
 });
+
+test('CFB results preserve unavailable cells and observed zero with an observed-game denominator', async () => {
+    const app = createSSRApp({
+        setup() {
+            const state = usePlayerStats(
+                reactive({
+                    config: {
+                        sport: 'cfb',
+                        minGames: 1,
+                        statColumns: [
+                            {
+                                key: 'receiving_yards_per_game',
+                                label: 'REC YDS/G',
+                            },
+                        ],
+                        sortOptions: [
+                            { key: 'receiving_yards_per_game', label: 'Yards' },
+                        ],
+                    },
+                }),
+            );
+            state.loading.value = false;
+            state.players.value = [
+                {
+                    player_id: 1,
+                    games_played: 1,
+                    games_played_semantics:
+                        'observed_stat_games_not_participation',
+                    receiving_yards_per_game: null,
+                    player: {
+                        full_name: 'Retired Credit',
+                        position: null,
+                        team: null,
+                    },
+                },
+                {
+                    player_id: 2,
+                    games_played: 1,
+                    receiving_yards_per_game: 0,
+                    player: {
+                        full_name: 'Observed Zero',
+                        position: null,
+                        team: null,
+                    },
+                },
+                {
+                    player_id: 3,
+                    games_played: 0,
+                    receiving_yards_per_game: null,
+                    player: {
+                        full_name: 'Identity Only',
+                        position: null,
+                        team: null,
+                    },
+                },
+            ];
+            provide(playerStatsKey, state);
+            return () => h(Component);
+        },
+    });
+    const html = await renderToString(app);
+    assert.match(html, /Obs G/);
+    assert.match(html, /not evidence of participation/);
+    assert.doesNotMatch(html, /Identity Only/);
+    const unknown = html.slice(
+        html.indexOf('Retired Credit'),
+        html.indexOf('</tr>', html.indexOf('Retired Credit')),
+    );
+    const zero = html.slice(
+        html.indexOf('Observed Zero'),
+        html.indexOf('</tr>', html.indexOf('Observed Zero')),
+    );
+    assert.match(unknown, />—<\/td>/);
+    assert.doesNotMatch(unknown, />0.0<\/td>/);
+    assert.match(zero, />0.0<\/td>/);
+});

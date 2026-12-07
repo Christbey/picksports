@@ -23,6 +23,14 @@ class SportPlayerLeaderboardQuery
         private readonly NflPlayerLeaderboardService $nflLeaderboards,
     ) {}
 
+    public function requiresFreshFieldAuthority(SportContext $context, array $filters): bool
+    {
+        return $context->slug === 'cfb' && $this->cfbLeaderboards->hasAffectedScope(
+            array_key_exists('season', $filters) ? (int) $filters['season'] : null,
+            $this->seasonTypeCandidates($context, (string) ($filters['season_type'] ?? '')),
+        );
+    }
+
     /**
      * @param  array<string, mixed>  $filters
      * @return Collection<int, array<string, mixed>>

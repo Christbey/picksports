@@ -7,6 +7,7 @@ use App\Models\CFB\LivePredictionSnapshot;
 use App\Models\CFB\PlayerProp;
 use App\Models\CFB\PlayerStat;
 use App\Services\BettingRecommendations\CfbPropEligibility;
+use App\Services\CFB\Data\CfbPlayerCreditConsumer;
 use Carbon\CarbonInterface;
 
 class LivePropProjector
@@ -15,25 +16,29 @@ class LivePropProjector
 
     public function project(Game $game, ?array $projection, ?array $response, bool $statsObserved, ?CarbonInterface $statsObservedSince = null): array
     {
+        $credit = app(CfbPlayerCreditConsumer::class);
         $kickoff = CfbPropEligibility::kickoff($game)?->setTimezone(config('app.timezone'));
         if ($kickoff === null) {
             $stats = $statsObserved ? PlayerStat::where('game_id', $game->id)
                 ->whereIn('team_id', [$game->home_team_id, $game->away_team_id])
                 ->when($statsObservedSince, fn ($query) => $query->where('updated_at', '>=', $statsObservedSince))
                 ->get()->keyBy('player_id') : collect();
+            $statProofs = $credit->proofs($stats);
 
             return PlayerProp::where('game_id', $game->id)->whereNotNull('player_id')
                 ->whereIn('market', array_keys(self::FIELDS))
                 ->whereHas('player', fn ($query) => $query->whereIn('team_id', [$game->home_team_id, $game->away_team_id]))
                 ->select(['id', 'player_id', 'player_name', 'market'])->orderByDesc('fetched_at')->orderByDesc('id')->get()
-                ->unique(fn ($prop) => $prop->player_id.':'.$prop->market)->map(function ($prop) use ($stats, $game): array {
-                    $actual = $stats->get($prop->player_id)?->{self::FIELDS[$prop->market]};
+                ->unique(fn ($prop) => $prop->player_id.':'.$prop->market)->map(function ($prop) use ($stats, $game, $credit, $statProofs): array {
+                    $stat = $stats->get($prop->player_id);
+                    $actual = $stat === null ? null : $credit->value($stat, self::FIELDS[$prop->market], $statProofs);
                     $final = $game->status === 'STATUS_FINAL' && is_numeric($actual);
 
                     return ['pregame_prop_id' => null, 'player_id' => $prop->player_id, 'player' => $prop->player_name,
                         'market' => $prop->market, 'pregame_line' => null, 'pregame_mean' => null, 'sample' => 0,
                         'actual' => is_numeric($actual) ? (float) $actual : null, 'projected' => $final ? (float) $actual : null,
-                        'status' => $final ? 'final' : 'kickoff_unknown', 'quotes' => []];
+                        'status' => $final ? 'final' : 'kickoff_unknown', 'quotes' => [],
+                        ...($stat === null || ($proof = $credit->publicProof($stat, $statProofs, [self::FIELDS[$prop->market]])) === null ? [] : ['field_authority' => $proof])];
                 })->values()->all();
         }
         $pregame = PlayerProp::where('game_id', $game->id)->whereNotNull('player_id')
@@ -50,13 +55,28 @@ class LivePropProjector
         $first = LivePredictionSnapshot::where('game_id', $game->id)->where('source', 'live_feed')->oldest('id')->first();
         $baselines = collect($first?->props ?? [])->keyBy(fn ($p) => $p['player_id'].':'.$p['market']);
         $stats = $statsObserved ? PlayerStat::where('game_id', $game->id)->when($statsObservedSince, fn ($q) => $q->where('updated_at', '>=', $statsObservedSince))->get()->keyBy('player_id') : collect();
+        $statProofs = $credit->proofs($stats);
+        $historyBase = PlayerStat::query()->whereIn('player_id', $pregame->pluck('player_id')->unique())
+            ->whereIn('team_id', [$game->home_team_id, $game->away_team_id])
+            ->whereHas('game', fn ($query) => $query->where('status', 'STATUS_FINAL')->whereDate('game_date', '<', $game->game_date)
+                ->where('season', '>=', (int) $game->season - 1)->whereIn('season_type', [2, 3]));
+        $selectedPlayers = $pregame->pluck('player_id')->flip()->all();
+        $scopes = array_filter(array_map(fn ($players) => array_intersect_key($players, $selectedPlayers), $credit->affectedScopes()));
+        $affectedHistory = $scopes === [] ? collect() : (clone $historyBase)->where(function ($query) use ($scopes): void {
+            foreach ($scopes as $gameId => $players) {
+                $query->orWhere(fn ($scope) => $scope->where('game_id', $gameId)->whereIn('player_id', array_keys($players)));
+            }
+        })->limit(501)->get();
+        if ($affectedHistory->count() > 500) {
+            throw new \RuntimeException('CFB live historical credit scope exceeded.');
+        }
+        $historyProofs = $credit->proofs($affectedHistory, $kickoff);
+        $historicalCoverage = [];
         $histories = [];
         foreach (self::FIELDS as $market => $field) {
-            $needed = $pregame->where('market', $market)->filter(function ($prop) use ($baselines) {
-                $baseline = $baselines->get($prop->player_id.':'.$prop->market);
-
-                return $prop->player && ($baseline === null || ! isset($baseline['sample']));
-            });
+            $needed = $pregame->where('market', $market)->filter(fn ($prop) => $prop->player !== null
+                && (! $baselines->has($prop->player_id.':'.$prop->market)
+                    || $affectedHistory->contains(fn ($stat) => $stat->player_id === $prop->player_id && $credit->affectedField($stat, $field))));
             if ($needed->isEmpty()) {
                 continue;
             }
@@ -64,8 +84,24 @@ class LivePropProjector
                 ->whereIn('team_id', [$game->home_team_id, $game->away_team_id])->whereNotNull($field)
                 ->whereHas('game', fn ($query) => $query->where('status', 'STATUS_FINAL')->whereDate('game_date', '<', $game->game_date)
                     ->where('season', '>=', (int) $game->season - 1)->whereIn('season_type', [2, 3]))
-                ->select(['player_id', 'team_id'])->selectRaw('COUNT(*) as sample, AVG('.$field.') as mean')
+                ->select(['player_id', 'team_id'])->selectRaw('COUNT(*) as sample, SUM('.$field.') as subtotal, AVG('.$field.') as mean')
                 ->groupBy('player_id', 'team_id')->get()->keyBy(fn ($row) => $row->player_id.':'.$row->team_id);
+            foreach ($affectedHistory as $stat) {
+                if (! $credit->affectedField($stat, $field)) {
+                    continue;
+                }
+                $key = $stat->player_id.':'.$stat->team_id;
+                $state = $credit->state($stat, $field, $historyProofs);
+                $historicalCoverage[$field][$key][] = ['stat_id' => $stat->id, 'field_authority' => $credit->publicProof($stat, $historyProofs, [$field])];
+                if ($credit->value($stat, $field, $historyProofs) !== null || ! is_numeric($stat->{$field})) {
+                    continue;
+                }
+                if ($aggregate = $histories[$field]->get($key)) {
+                    $aggregate->sample--;
+                    $aggregate->subtotal -= (float) $stat->{$field};
+                    $aggregate->mean = $aggregate->sample > 0 ? $aggregate->subtotal / $aggregate->sample : null;
+                }
+            }
         }
         $rows = [];
         foreach ($pregame as $prop) {
@@ -77,14 +113,25 @@ class LivePropProjector
             $history = ($histories[$field] ?? collect())->get($prop->player_id.':'.$prop->player->team_id);
             $sample = (int) ($history?->getAttribute('sample') ?? 0);
             $mean = $baseline !== null ? $baseline['pregame_mean'] : ($sample >= 3 ? round((float) $history->getAttribute('mean'), 2) : null);
-            $actual = $stats->get($prop->player_id)?->{$field};
+            $stat = $stats->get($prop->player_id);
+            $actual = $stat === null ? null : $credit->value($stat, $field, $statProofs);
+            $pastProofs = $historicalCoverage[$field][$prop->player_id.':'.$prop->player->team_id] ?? [];
+            $pastUncertain = collect($pastProofs)->contains(fn ($item) => data_get($item, 'field_authority.fields.'.$field.'.readable') === false);
             $row = ['pregame_prop_id' => $prop->id, 'player_id' => $prop->player_id, 'player' => $prop->player_name, 'market' => $prop->market,
                 'pregame_line' => (float) $prop->line, 'pregame_mean' => $mean, 'sample' => $baseline['sample'] ?? $sample,
                 'actual' => is_numeric($actual) ? (float) $actual : null, 'projected' => null, 'status' => 'missing_live_stats', 'quotes' => []];
+            if ($stat !== null && ($public = $credit->publicProof($stat, $statProofs, [$field])) !== null) {
+                $row['field_authority'] = $public;
+            }
+            if ($pastProofs !== []) {
+                $row['historical_field_coverage'] = ['complete' => ! $pastUncertain, 'proofs' => $pastProofs];
+            }
             $unavailable = (bool) $prop->player->getAttribute('unavailable');
             if ($game->status === 'STATUS_FINAL' && is_numeric($actual)) {
                 $row['projected'] = (float) $actual;
                 $row['status'] = 'final';
+            } elseif ($pastUncertain) {
+                $row['status'] = 'historical_credit_authority_unavailable';
             } elseif ($unavailable) {
                 $row['status'] = 'availability_uncertain';
             } elseif ($mean === null) {

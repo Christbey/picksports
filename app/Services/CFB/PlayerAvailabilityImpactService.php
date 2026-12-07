@@ -2,7 +2,10 @@
 
 namespace App\Services\CFB;
 
+use App\Models\CFB\PlayerStat;
+use App\Services\CFB\Data\CfbPlayerCreditConsumer;
 use App\Services\CFB\Elo\CfbMetricSourceReads;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -11,6 +14,8 @@ use Illuminate\Support\Facades\Schema;
 class PlayerAvailabilityImpactService
 {
     private ?CfbMetricSourceReads $currentSources = null;
+
+    private ?array $productionCoverage = null;
 
     public function withCurrentSources(CfbMetricSourceReads $sources, \Closure $operation): mixed
     {
@@ -104,6 +109,7 @@ class PlayerAvailabilityImpactService
             $position = strtoupper(trim((string) ($row->position ?? '')));
             $availabilityWeight = $this->availabilityWeight((string) ($row->status ?? ''));
             $positionWeight = $this->positionWeight($position);
+            $this->productionCoverage = null;
             $productionMultiplier = $this->productionMultiplier($playerId, $position, $season, $asOfDate);
             $weightedImpact = round($availabilityWeight * $positionWeight * $productionMultiplier, 3);
 
@@ -120,6 +126,7 @@ class PlayerAvailabilityImpactService
                 'position_weight' => round($positionWeight, 3),
                 'production_multiplier' => round($productionMultiplier, 3),
                 'weighted_impact' => $weightedImpact,
+                ...($this->productionCoverage === null ? [] : ['production_coverage' => $this->productionCoverage]),
             ];
         }
 
@@ -249,9 +256,22 @@ class PlayerAvailabilityImpactService
         }
 
         $lookback = max(3, min(20, (int) config('cfb.predictions.player_availability.lookback_games', 8)));
+        $group = $this->positionGroup($position);
+        $dependencies = $this->productionDependencies($group);
+        $credit = app(CfbPlayerCreditConsumer::class);
+        $affectedSlots = count(array_filter($credit->affectedScopes(), fn ($players) => array_intersect($players[$playerId] ?? [], $dependencies) !== []));
+        if ($affectedSlots > 500) {
+            throw new \RuntimeException('Bounded CFB availability credit scope exceeded.');
+        }
+
         $query = DB::table('cfb_player_stats as ps')
             ->join('cfb_games as g', 'g.id', '=', 'ps.game_id')
-            ->where('ps.player_id', $playerId);
+            ->where('ps.player_id', $playerId)
+            ->where(function ($query) use ($dependencies): void {
+                foreach ($dependencies as $field) {
+                    $query->orWhereNotNull('ps.'.$field);
+                }
+            });
 
         if ($season !== null) {
             $query->whereBetween('g.season', [$season - 2, $season]);
@@ -266,7 +286,8 @@ class PlayerAvailabilityImpactService
             ->orderByDesc('g.game_date')
             ->orderByDesc('ps.game_id')
             ->orderByDesc('ps.id')
-            ->limit($lookback), [
+            ->limit($lookback + $affectedSlots), [
+                'ps.id', 'ps.player_id', 'ps.game_id', 'ps.team_id',
                 'ps.passing_attempts',
                 'ps.passing_yards',
                 'ps.passing_touchdowns',
@@ -292,18 +313,47 @@ class PlayerAvailabilityImpactService
             return $this->unknownProductionMultiplier($position);
         }
 
-        $group = $this->positionGroup($position);
         $sum = 0.0;
+        $models = $rows->map(fn ($row) => (new PlayerStat)->newFromBuilder((array) $row, DB::getDefaultConnection()));
+        $asOf = $asOfDate ? CarbonImmutable::parse($asOfDate, config('app.timezone'))->startOfDay() : null;
+        $proofs = $credit->proofs($models, $asOf);
+        $used = 0;
+        $excluded = [];
+        $authority = [];
+        foreach ($models as $row) {
+            if ($used >= $lookback) {
+                break;
+            }
+            if (! collect($dependencies)->contains(fn ($field) => is_numeric($row->{$field}))) {
+                $excluded[] = ['stat_id' => $row->id, 'reason' => 'no_formula_observations'];
 
-        foreach ($rows as $row) {
+                continue;
+            }
+            $missing = array_values(array_filter($dependencies, fn ($field) => $credit->affectedField($row, $field) && $credit->value($row, $field, $proofs) === null));
+            if ($missing !== []) {
+                $excluded[] = ['stat_id' => $row->id, 'reason' => 'formula_field_authority_unavailable', 'fields' => $missing, 'field_authority' => $credit->publicProof($row, $proofs, $missing)];
+
+                continue;
+            }
             $sum += $this->productionScore($row, $group);
+            $used++;
+            if ($evidence = $credit->publicProof($row, $proofs, $dependencies)) {
+                $authority[] = $evidence;
+            }
         }
-
-        $average = $sum / max(1, $rows->count());
+        $this->productionCoverage = ['eligible_rows' => $rows->count(), 'used_rows' => $used,
+            'excluded_rows' => $excluded, 'field_authority' => $authority,
+            'dependency_scope' => $dependencies, 'lookback_semantics' => 'usable_observed_formula_games', 'unknown_fallback' => $used === 0];
+        if ($used === 0) {
+            return $this->unknownProductionMultiplier($position);
+        }
+        $average = $sum / $used;
         $baseline = max(1.0, (float) config("cfb.predictions.player_availability.production_baselines.{$group}", 6.0));
         $multiplier = $average / $baseline;
 
         if (! is_finite($multiplier) || $multiplier <= 0) {
+            $this->productionCoverage['unknown_fallback'] = true;
+
             return $this->unknownProductionMultiplier($position);
         }
 
@@ -323,6 +373,18 @@ class PlayerAvailabilityImpactService
         }
 
         return round(max(0.1, min(2.0, (float) config('cfb.predictions.player_availability.unknown_player_multiplier', 0.75))), 3);
+    }
+
+    private function productionDependencies(string $group): array
+    {
+        return match ($group) {
+            'QB' => ['passing_attempts', 'passing_yards', 'passing_touchdowns', 'rushing_attempts', 'rushing_yards', 'rushing_touchdowns'],
+            'RB' => ['rushing_attempts', 'rushing_yards', 'rushing_touchdowns', 'receptions', 'receiving_yards'],
+            'WR', 'TE' => ['receptions', 'receiving_targets', 'receiving_yards', 'receiving_touchdowns'],
+            'DL', 'LB', 'DB' => ['tackles_total', 'sacks', 'interceptions', 'passes_defended', 'fumbles_forced', 'fumbles_recovered'],
+            'K' => ['field_goals_attempted', 'field_goals_made', 'extra_points_attempted'],
+            default => ['passing_yards', 'rushing_yards', 'receiving_yards', 'tackles_total'],
+        };
     }
 
     protected function productionScore(object $row, string $group): float

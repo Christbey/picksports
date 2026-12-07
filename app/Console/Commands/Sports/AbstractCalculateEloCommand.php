@@ -8,6 +8,7 @@ use App\Exceptions\EloAdmissionRefused;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloEligibilityPolicy;
 use App\Services\Sports\Elo\EloLegacySeasonRollover;
+use App\Services\Sports\Elo\EloRefusalDiagnostic;
 use App\Services\Sports\Elo\EloSeasonRollover;
 use App\Services\Sports\Elo\EloSourceContext;
 use App\Services\Sports\Elo\EloWriterProtocol;
@@ -128,6 +129,12 @@ abstract class AbstractCalculateEloCommand extends Command
         return $this->requiredString(static::COMMAND_DESCRIPTION, 'COMMAND_DESCRIPTION must be defined.');
     }
 
+    private function reportAdmissionRefusal(EloAdmissionRefused $exception): void
+    {
+        EloRefusalDiagnostic::record(static::SPORT_NAME, static::COMMAND_NAME, $exception->reason);
+        $this->error(json_encode($exception->context(), JSON_THROW_ON_ERROR));
+    }
+
     public function handle(): int
     {
         if ($this->option('reset')) {
@@ -145,7 +152,7 @@ abstract class AbstractCalculateEloCommand extends Command
             }
             $coordinated = app(EloAdmissionMode::class)->managed($coordinatedSport, (new $teamModel)->getConnection());
         } catch (EloAdmissionRefused $exception) {
-            $this->error(json_encode($exception->context(), JSON_THROW_ON_ERROR));
+            $this->reportAdmissionRefusal($exception);
 
             return Command::FAILURE;
         } catch (\RuntimeException) {
@@ -199,7 +206,7 @@ abstract class AbstractCalculateEloCommand extends Command
                 try {
                     $this->applyRegressionTowardMean($validatedSeason);
                 } catch (EloAdmissionRefused $exception) {
-                    $this->error(json_encode($exception->context(), JSON_THROW_ON_ERROR));
+                    $this->reportAdmissionRefusal($exception);
 
                     return Command::FAILURE;
                 }
@@ -303,7 +310,7 @@ abstract class AbstractCalculateEloCommand extends Command
                 $result = $calculateElo->execute($game, skipIfExists: ! $this->option('reset'));
             } catch (EloAdmissionRefused $exception) {
                 $this->newLine();
-                $this->error(json_encode($exception->context(), JSON_THROW_ON_ERROR));
+                $this->reportAdmissionRefusal($exception);
 
                 return Command::FAILURE;
             }

@@ -38,7 +38,7 @@ class SportPlayerLeaderboardController extends Controller
             $cacheContext['observation_policy'] = CfbPlayerLeaderboardService::OBSERVATION_POLICY;
         }
         // Mutable configured proof must be independently reverified on each selected-scope read.
-        $freshCredit = $leaderboards->requiresFreshFieldAuthority($context, $queryFilters);
+        $freshCredit = $context->slug === 'cfb' && $leaderboards->requiresFreshFieldAuthority($context, $queryFilters);
         $data = $freshCredit ? $leaderboards->get($context, $queryFilters, $request->user())->all() : $cache->remember(
             SportsViewCache::SEGMENT_PLAYER_LEADERBOARDS,
             $cache->contextHash($cacheContext),

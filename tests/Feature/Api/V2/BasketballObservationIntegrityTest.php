@@ -140,7 +140,9 @@ it('preserves the existing cache key contract for nonbasketball leaderboard rows
     $cache = app(SportsViewCache::class);
     $key = $cache->contextHash(['sport' => 'nfl', 'filters' => ['season' => 2026, 'min_games' => 1]]);
     $cache->remember(SportsViewCache::SEGMENT_PLAYER_LEADERBOARDS, $key, 300, fn () => [['player_id' => 7, 'games_played' => 1, 'synthetic_cache_control' => true]]);
-    $this->mock(SportPlayerLeaderboardQuery::class)->shouldNotReceive('get');
+    $query = $this->mock(SportPlayerLeaderboardQuery::class);
+    $query->shouldNotReceive('get');
+    $query->shouldNotReceive('requiresFreshFieldAuthority');
     $this->getJson('/api/v2/sports/nfl/leaderboards/players?season=2026&min_games=1')->assertOk()->assertJsonPath('data.0.synthetic_cache_control', true);
 });
 

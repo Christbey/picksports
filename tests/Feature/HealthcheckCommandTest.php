@@ -86,6 +86,9 @@ it('records passing heartbeat checks when pipelines are fresh', function () {
         'ran_at' => now()->subHours(1),
     ]);
 
+    CommandHeartbeat::create(['sport' => 'nba', 'command' => 'sports:ensure-basketball-predictions nba --days-forward=7 --refresh-existing',
+        'status' => 'success', 'source' => 'worker', 'ran_at' => now()->subMinutes(30)]);
+
     artisan('healthcheck:run --sport=nba')->assertSuccessful();
 
     $types = [
@@ -161,3 +164,72 @@ it('checks canonical heartbeat commands only after both lifecycle switches retir
         ? ['nfl:generate-canonical-predictions%', 'nfl:evaluate-canonical-predictions%', 'nfl:run-pregame-pipeline%']
         : ['nfl:generate-predictions%', 'nfl:grade-predictions%']);
 })->with([[true, true], [true, false], [false, true], [false, false]]);
+
+it('keeps a newer model failure unhealthy until a successful recovery', function () {
+    $this->travelTo('2026-12-06 12:00:00');
+    $values = ['sport' => 'nfl', 'command' => 'nfl:calculate-elo --season=2026', 'source' => 'worker'];
+    CommandHeartbeat::create([...$values, 'status' => 'success', 'ran_at' => now()->subMinutes(20)]);
+    CommandHeartbeat::create([...$values, 'status' => 'failure', 'ran_at' => now()->subMinutes(5)]);
+    $checks = fn () => collect(app(HeartbeatHealthService::class)->evaluate(['nfl']))->firstWhere('check_type', 'heartbeat_model_pipeline');
+    expect($checks()['status'])->toBe('failing');
+    CommandHeartbeat::create([...$values, 'status' => 'success', 'ran_at' => now()->subMinute()]);
+    expect($checks()['status'])->toBe('passing');
+    $this->travelBack();
+});
+
+it('requires both Elo and metrics rather than letting a fresh metric hide a failed dependency', function () {
+    $this->travelTo('2026-12-06 12:00:00');
+    $base = ['sport' => 'cbb', 'source' => 'worker'];
+    CommandHeartbeat::create([...$base, 'command' => 'cbb:calculate-team-metrics --season=2027', 'status' => 'success', 'ran_at' => now()->subMinute()]);
+    $check = fn () => collect(app(HeartbeatHealthService::class)->evaluate(['cbb']))->firstWhere('check_type', 'heartbeat_model_pipeline');
+    expect($check()['status'])->toBe('failing');
+    CommandHeartbeat::create([...$base, 'command' => 'cbb:calculate-elo --season=2027', 'status' => 'success', 'ran_at' => now()->subMinutes(2)]);
+    expect($check()['status'])->toBe('passing');
+    CommandHeartbeat::create([...$base, 'command' => 'cbb:calculate-elo --season=2027', 'status' => 'failure', 'ran_at' => now()]);
+    expect($check()['status'])->toBe('failing');
+    $this->travelBack();
+});
+
+it('reports season-gated offseason work as not required without certifying stale data', function () {
+    $this->travelTo('2026-12-06 12:00:00');
+    $checks = app(HeartbeatHealthService::class)->evaluate(['wnba']);
+    foreach ($checks as $check) {
+        expect($check['status'])->toBe('passing')->and($check['metadata']['applicable'])->toBeFalse();
+    }
+    $this->travelBack();
+});
+
+it('checks completed canonical CFB worker execution instead of retired legacy model jobs', function () {
+    $this->travelTo('2026-12-06 12:00:00');
+    config(['prediction_lifecycle.canonical_pipeline.cfb' => true]);
+    $base = ['sport' => 'cfb', 'command' => 'cfb:run-pregame-pipeline --season=2026', 'status' => 'success'];
+    CommandHeartbeat::create([...$base, 'source' => 'schedule', 'ran_at' => now()->subMinute(), 'metadata' => ['state' => 'queued']]);
+    $check = fn () => collect(app(HeartbeatHealthService::class)->evaluate(['cfb']))->firstWhere('check_type', 'heartbeat_model_pipeline');
+    expect($check()['status'])->toBe('failing');
+    CommandHeartbeat::create([...$base, 'source' => 'worker', 'ran_at' => now(), 'metadata' => ['state' => 'complete']]);
+    expect($check()['status'])->toBe('passing');
+    $this->travelBack();
+});
+
+it('requires a fresh successful hourly NBA recovery rather than unrelated recent calculations', function () {
+    $this->travelTo('2026-12-06 12:00:00');
+    $base = ['sport' => 'nba', 'source' => 'worker'];
+    foreach (['nba:calculate-elo', 'nba:calculate-team-metrics'] as $command) {
+        CommandHeartbeat::create([...$base, 'command' => $command.' --season=2027', 'status' => 'success', 'ran_at' => now()->subMinutes(5)]);
+    }
+    $command = 'sports:ensure-basketball-predictions nba --days-forward=7 --refresh-existing';
+    CommandHeartbeat::create([...$base, 'command' => $command, 'status' => 'failure', 'ran_at' => now()->subMinute()]);
+    $check = fn () => collect(app(HeartbeatHealthService::class)->evaluate(['nba']))->firstWhere('check_type', 'heartbeat_model_pipeline');
+    expect($check()['status'])->toBe('failing');
+    CommandHeartbeat::create([...$base, 'command' => $command, 'status' => 'success', 'ran_at' => now()]);
+    expect($check()['status'])->toBe('passing');
+    $this->travel(1)->minutes();
+    CommandHeartbeat::create([...$base, 'command' => 'nba:calculate-elo --season=2027', 'status' => 'failure', 'ran_at' => now()]);
+    expect($check()['status'])->toBe('failing');
+    $this->travel(1)->minutes();
+    CommandHeartbeat::create([...$base, 'command' => $command, 'status' => 'success', 'ran_at' => now()]);
+    expect($check()['status'])->toBe('passing');
+    $this->travel(76)->minutes();
+    expect($check()['status'])->not->toBe('passing');
+    $this->travelBack();
+});

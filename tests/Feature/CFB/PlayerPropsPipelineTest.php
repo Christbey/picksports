@@ -7,6 +7,7 @@ use App\Actions\ESPN\CFB\SyncTeamStats;
 use App\Actions\GradePlayerProps;
 use App\Actions\OddsApi\CFB\SyncPlayerPropsForGames;
 use App\Models\CFB\Game;
+use App\Models\CFB\GameDataCheck;
 use App\Models\CFB\Player;
 use App\Models\CFB\PlayerProp;
 use App\Models\CFB\PlayerStat;
@@ -20,6 +21,8 @@ use App\Services\OddsApi\OddsApiService;
 use App\Support\CFB\CfbGameStart;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 
 require_once __DIR__.'/../../Fixtures/cfb_complete_box.php';
@@ -254,4 +257,43 @@ test('college yardage analysis applies one relative variability penalty', functi
         ->and($data['cfb_scoring_policy']['current_season_games'])->toBe(6)
         ->and($data['uncertainty_penalty'])->toBe($data['cfb_scoring_policy']['penalty'])
         ->and($data['uncertainty_penalty'])->toBeLessThan(3);
+});
+
+test('failed college detail replacement reports bounded source context and rolls back both stat cohorts', function () {
+    Storage::fake('local');
+    $this->game->update(['status' => 'STATUS_FINAL', 'home_score' => 24, 'away_score' => 17,
+        'game_date' => '2026-09-11', 'game_time' => '20:00:00',
+        ...CfbGameStart::attributes('2026-09-11T20:00:00Z', [], 'espn_scoreboard', $this->game->espn_event_id)]);
+    $payload = [...cfbCompleteBox($this->game), 'header' => ['id' => $this->game->espn_event_id, 'season' => ['year' => 2026], 'competitions' => [[
+        'date' => '2026-09-11T20:00:00Z', 'status' => ['type' => ['name' => 'STATUS_FINAL']],
+        'competitors' => [['homeAway' => 'home', 'team' => ['id' => $this->team->espn_id], 'score' => '24'],
+            ['homeAway' => 'away', 'team' => ['id' => $this->away->espn_id], 'score' => '17']],
+    ]]]];
+    $payload['boxscore']['players'][0]['statistics'][] = ['name' => 'receiving', 'labels' => ['REC', 'YDS', 'TD'],
+        'athletes' => [['athlete' => ['id' => '90003', 'displayName' => 'Private source name'], 'stats' => ['1', '1', '0']]]];
+    $stats = app(SyncPlayerStats::class);
+    $teams = app(SyncTeamStats::class);
+    expect($stats->execute($payload, $this->game))->toBe(3)->and($teams->execute($payload, $this->game))->toBe(2);
+    $beforePlayers = DB::table('cfb_player_stats')->where('game_id', $this->game->id)->orderBy('id')->get()->all();
+    $beforeTeams = DB::table('cfb_team_stats')->where('game_id', $this->game->id)->orderBy('id')->get()->all();
+    array_pop($payload['boxscore']['players'][0]['statistics']);
+    $service = Mockery::mock(EspnService::class);
+    $service->shouldReceive('getGame')->with($this->game->espn_event_id)->once()->andReturn($payload);
+    $plays = Mockery::mock(SyncPlays::class);
+    $plays->shouldNotReceive('execute');
+    $error = null;
+    try {
+        (new SyncGameDetails($service, $stats, $teams, $plays))->execute($this->game->espn_event_id);
+    } catch (DomainException $exception) {
+        $error = $exception;
+    }
+    expect($error)->toBeInstanceOf(DomainException::class);
+    $prefix = 'Complete CFB replacement was not admitted. ';
+    expect($error->getMessage())->toStartWith($prefix)->not->toContain('Private source name');
+    $context = json_decode(substr($error->getMessage(), strlen($prefix)), true, flags: JSON_THROW_ON_ERROR);
+    $check = GameDataCheck::where('game_id', $this->game->id)->where('component', 'boxscore')->latest('id')->firstOrFail();
+    expect($context)->toBe(['reason' => 'observed_player_fields_missing', 'game_id' => $this->game->id, 'source_hash' => $check->source_hash])
+        ->and($check->accepted_at)->toBeNull()
+        ->and(DB::table('cfb_player_stats')->where('game_id', $this->game->id)->orderBy('id')->get()->all())->toEqual($beforePlayers)
+        ->and(DB::table('cfb_team_stats')->where('game_id', $this->game->id)->orderBy('id')->get()->all())->toEqual($beforeTeams);
 });

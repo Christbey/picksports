@@ -64,7 +64,7 @@ class HeartbeatHealthService
                 'heartbeat_live_scoreboard',
                 'passing',
                 'Off-season. Live scoreboard heartbeat is not strictly required.',
-                ['in_season' => false]
+                ['in_season' => false, 'applicable' => false, 'data_freshness_assessed' => false]
             );
 
             return;
@@ -129,26 +129,42 @@ class HeartbeatHealthService
 
     protected function checkModelPipelineHeartbeat(string $sport): void
     {
-        $patterns = ["{$sport}:calculate-elo%"];
-
-        if (in_array($sport, SportCatalog::TEAM_METRICS, true)) {
-            $patterns[] = "{$sport}:calculate-team-metrics%";
-        }
-
         $inSeason = $this->isActiveSeason($sport);
-        $thresholds = $inSeason
-            ? ['warning' => 1440, 'failing' => 4320] // 24h / 72h
-            : ['warning' => 4320, 'failing' => 10080]; // 3d / 7d
+        $context = ['in_season' => $inSeason];
+        if (! $inSeason) {
+            $this->evaluateCommandFreshness($sport, 'heartbeat_model_pipeline', [], 1440, 4320, 'model pipeline', $context);
 
-        $this->evaluateCommandFreshness(
-            sport: $sport,
-            checkType: 'heartbeat_model_pipeline',
-            commandPatterns: $patterns,
-            warningAfterMinutes: $thresholds['warning'],
-            failingAfterMinutes: $thresholds['failing'],
-            label: 'model pipeline',
-            context: ['in_season' => $inSeason]
-        );
+            return;
+        }
+        if ($sport === 'cfb' && config('prediction_lifecycle.canonical_pipeline.cfb', false)) {
+            $this->evaluateCommandFreshness($sport, 'heartbeat_model_pipeline', ['cfb:run-pregame-pipeline%'], 1440, 4320,
+                'canonical model pipeline', [...$context, 'completed_worker_required' => true]);
+
+            return;
+        }
+        $dependencies = ['elo' => ["{$sport}:calculate-elo%"]];
+        if (in_array($sport, SportCatalog::TEAM_METRICS, true)) {
+            $dependencies['team_metrics'] = ["{$sport}:calculate-team-metrics%"];
+        }
+        if ($sport === 'nba') {
+            // The complete hourly owner acknowledges Elo, both metric rebuilds and forecast refresh.
+            $recovery = 'sports:ensure-basketball-predictions nba%--refresh-existing%';
+            foreach ($dependencies as &$patterns) {
+                $patterns[] = $recovery;
+            }
+            unset($patterns);
+            $dependencies = ['recovery' => [$recovery], ...$dependencies];
+        }
+        $results = [];
+        foreach ($dependencies as $name => $patterns) {
+            $results[$name] = $this->commandFreshness($sport, $patterns, $name === 'recovery' ? 75 : 1440, $name === 'recovery' ? 75 : 4320, str_replace('_', ' ', $name), $context);
+        }
+        $statuses = array_column($results, 'status');
+        $status = in_array('failing', $statuses, true) ? 'failing' : (in_array('warning', $statuses, true) ? 'warning' : 'passing');
+        $unhealthy = array_keys(array_filter($results, fn (array $result): bool => $result['status'] !== 'passing'));
+        $this->recordCheck($sport, 'heartbeat_model_pipeline', $status,
+            $status === 'passing' ? 'Model pipeline dependencies are healthy.' : 'Model pipeline has unhealthy dependencies: '.implode(', ', $unhealthy).'.',
+            [...$context, 'applicable' => true, 'dependencies' => $results, 'command_patterns' => array_merge(...array_values($dependencies))]);
     }
 
     protected function checkOddsHeartbeat(string $sport): void
@@ -215,73 +231,52 @@ class HeartbeatHealthService
         string $label,
         array $context = []
     ): void {
-        $latestSuccess = $this->latestHeartbeat($sport, $commandPatterns, 'success');
-        $latestFailure = $this->latestHeartbeat($sport, $commandPatterns, 'failure');
-
-        if (! $latestSuccess) {
-            $failureSuffix = $latestFailure
-                ? " Last failure: {$latestFailure->ran_at?->toDateTimeString()}."
-                : '';
-
-            $this->recordCheck(
-                $sport,
-                $checkType,
-                'failing',
-                "No successful {$label} heartbeat recorded.{$failureSuffix}",
-                array_merge($context, [
-                    'command_patterns' => $commandPatterns,
-                    'last_success_at' => null,
-                    'last_failure_at' => $latestFailure?->ran_at?->toDateTimeString(),
-                    'last_failure_error' => $latestFailure?->error,
-                    'warning_after_minutes' => $warningAfterMinutes,
-                    'failing_after_minutes' => $failingAfterMinutes,
-                ])
-            );
+        if (($context['in_season'] ?? true) === false) {
+            $this->recordCheck($sport, $checkType, 'passing', ucfirst($label).' is not scheduled in the off-season; data freshness is not certified.',
+                [...$context, 'applicable' => false, 'data_freshness_assessed' => false, 'command_patterns' => $commandPatterns]);
 
             return;
         }
+        $result = $this->commandFreshness($sport, $commandPatterns, $warningAfterMinutes, $failingAfterMinutes, $label, $context);
+        $this->recordCheck($sport, $checkType, $result['status'], $result['message'], $result['metadata']);
+    }
 
-        $ageMinutes = (int) abs(now()->diffInMinutes($latestSuccess->ran_at));
-
-        $status = 'passing';
-        if ($ageMinutes > $failingAfterMinutes) {
-            $status = 'failing';
-        } elseif ($ageMinutes > $warningAfterMinutes) {
-            $status = 'warning';
+    /** A dependency result is evaluated independently before the pipeline is aggregated. */
+    protected function commandFreshness(string $sport, array $commandPatterns, int $warningAfterMinutes, int $failingAfterMinutes, string $label, array $context = []): array
+    {
+        $completionRequired = (bool) ($context['completed_worker_required'] ?? false);
+        $latestSuccess = $this->latestHeartbeat($sport, $commandPatterns, 'success', $completionRequired);
+        $latestFailure = $this->latestHeartbeat($sport, $commandPatterns, 'failure', $completionRequired);
+        $metadata = [...$context, 'applicable' => true, 'command_patterns' => $commandPatterns,
+            'last_success_at' => $latestSuccess?->ran_at?->toDateTimeString(),
+            'last_failure_at' => $latestFailure?->ran_at?->toDateTimeString(),
+            'last_failure_error' => $latestFailure?->error,
+            'warning_after_minutes' => $warningAfterMinutes, 'failing_after_minutes' => $failingAfterMinutes];
+        if (! $latestSuccess) {
+            return ['status' => 'failing', 'message' => "No successful {$label} heartbeat recorded.".($latestFailure ? " Last failure: {$latestFailure->ran_at?->toDateTimeString()}." : ''), 'metadata' => $metadata];
         }
+        $age = (int) abs(now()->diffInMinutes($latestSuccess->ran_at));
+        $metadata['age_minutes'] = $age;
+        if ($latestFailure && ($latestFailure->ran_at->gt($latestSuccess->ran_at)
+            || ($latestFailure->ran_at->eq($latestSuccess->ran_at) && $latestFailure->id > $latestSuccess->id))) {
+            return ['status' => 'failing', 'message' => ucfirst($label).' failed after its last successful execution; recovery is unverified.', 'metadata' => $metadata];
+        }
+        $status = $age > $failingAfterMinutes ? 'failing' : ($age > $warningAfterMinutes ? 'warning' : 'passing');
+        $description = ['passing' => 'healthy', 'warning' => 'stale', 'failing' => 'overdue'][$status];
 
-        $message = match ($status) {
-            'passing' => ucfirst($label)." heartbeat is healthy. Last success {$ageMinutes} min ago.",
-            'warning' => ucfirst($label)." heartbeat is stale. Last success {$ageMinutes} min ago.",
-            'failing' => ucfirst($label)." heartbeat is overdue. Last success {$ageMinutes} min ago.",
-            default => ucfirst($label).' heartbeat status unknown.',
-        };
-
-        $this->recordCheck(
-            $sport,
-            $checkType,
-            $status,
-            $message,
-            array_merge($context, [
-                'command_patterns' => $commandPatterns,
-                'last_success_at' => $latestSuccess->ran_at?->toDateTimeString(),
-                'age_minutes' => $ageMinutes,
-                'last_failure_at' => $latestFailure?->ran_at?->toDateTimeString(),
-                'last_failure_error' => $latestFailure?->error,
-                'warning_after_minutes' => $warningAfterMinutes,
-                'failing_after_minutes' => $failingAfterMinutes,
-            ])
-        );
+        return ['status' => $status, 'message' => ucfirst($label)." heartbeat is {$description}. Last success {$age} min ago.", 'metadata' => $metadata];
     }
 
     /**
      * @param  array<int, string>  $commandPatterns
      */
-    protected function latestHeartbeat(string $sport, array $commandPatterns, string $status): ?CommandHeartbeat
+    protected function latestHeartbeat(string $sport, array $commandPatterns, string $status, bool $completedWorkerRequired = false): ?CommandHeartbeat
     {
         return CommandHeartbeat::query()
             ->where('sport', $sport)
             ->where('status', $status)
+            ->when($completedWorkerRequired, fn ($query) => $query->where('source', 'worker')
+                ->when($status === 'success', fn ($success) => $success->where('metadata->state', 'complete')))
             ->where('ran_at', '<=', now())
             ->where(function (Builder $query) use ($commandPatterns) {
                 foreach ($commandPatterns as $index => $pattern) {

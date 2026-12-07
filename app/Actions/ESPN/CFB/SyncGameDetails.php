@@ -64,7 +64,14 @@ class SyncGameDetails extends AbstractSummaryUpdatingSyncGameDetails
                 }
                 $counts = ['player_stats' => $this->syncPlayerStats->execute($payload, $game), 'team_stats' => $this->syncTeamStats->execute($payload, $game)];
                 if ($counts['player_stats'] < 1 || $counts['team_stats'] !== 2) {
-                    throw new \DomainException('Complete CFB replacement was not admitted.');
+                    $reason = $counts['player_stats'] < 1 ? $this->syncPlayerStats->replacementRefusalReason() : null;
+                    if (! in_array($reason, SyncPlayerStats::REPLACEMENT_REFUSAL_REASONS, true)) {
+                        $reason = $counts['player_stats'] < 1 ? 'player_projection_not_written' : 'team_projection_not_written';
+                    }
+                    $sourceHash = preg_match('/\A[a-f0-9]{64}\z/', (string) $check->source_hash) === 1 ? $check->source_hash : null;
+                    throw new \DomainException('Complete CFB replacement was not admitted. '.json_encode([
+                        'reason' => $reason, 'game_id' => (int) $game->id, 'source_hash' => $sourceHash,
+                    ], JSON_THROW_ON_ERROR));
                 }
                 $check->update(['accepted_at' => now()]);
 

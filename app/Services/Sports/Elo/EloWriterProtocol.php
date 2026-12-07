@@ -24,7 +24,7 @@ class EloWriterProtocol
 
     public function requireCapability(string $sport): void
     {
-        if (! config('elo_integrity.enabled', false) || ! $this->capabilities->supports($sport, 1)) {
+        if (! app(EloActivation::class)->enabled($sport) || ! $this->capabilities->supports($sport, 1)) {
             throw new RuntimeException('A complete coordinated Elo writer adapter is required; no legacy fallback is allowed.');
         }
     }
@@ -49,7 +49,7 @@ class EloWriterProtocol
             }
         }
 
-        $expected = config('elo_integrity.write_target_fingerprints.'.$sport);
+        $expected = app(EloActivation::class)->targetFingerprint($sport);
         if ($gate === null || $gate->mode !== 'active' || $gate->protocol_version !== 1
             || $gate->calculation_version !== $definition['version'] || $gate->configuration_hash !== $definition['configuration_hash']
             || ! is_string($gate->drain_reference) || trim($gate->drain_reference) === ''

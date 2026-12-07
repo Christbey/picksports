@@ -90,6 +90,9 @@ The local extraction preserved all 220 registered events. Before/after registrat
 
 ## Current Sport Pipelines
 
+Pipeline heartbeat health follows the active scheduled owner. Each in-season Elo and metric dependency must succeed; NBA requires a complete hourly recovery receipt within 75 minutes, and CFB canonical mode requires a completed worker pipeline rather than the retired standalone model job. A later failure remains unhealthy until a successful recovery. Season-gated inactive work is explicitly not required, without certifying retained data freshness. See [dashboard and pipeline health](docs/operations/dashboard-health-status.md).
+
+
 ### NBA
 
 - Basketball season arguments use the ending year: October 2026 through June 2027 is season `2027`.

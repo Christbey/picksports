@@ -9,6 +9,7 @@ use App\Models\CFB\Team;
 use App\Services\CFB\Data\CfbDataReadiness;
 use App\Services\CFB\Data\CfbGameDataValidator;
 use App\Services\CFB\Data\CfbSourceRevision;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 require_once __DIR__.'/../../Fixtures/cfb_complete_box.php';
@@ -21,7 +22,7 @@ it('resolves unknown source athletes and retains team credits without fake playe
     app(SyncPlayerStats::class)->execute($payload, $game);
     expect(Player::whereIn('espn_id', ['90001', '90002'])->count())->toBe(2)
         ->and(Player::where('espn_id', '-1')->exists())->toBeFalse()
-        ->and(PlayerStat::where('game_id', $game->id)->sum('passing_yards'))->toBe(600);
+        ->and((int) PlayerStat::where('game_id', $game->id)->sum('passing_yards'))->toBe(600);
     app(SyncPlayerStats::class)->execute($payload, $game);
     expect(PlayerStat::where('game_id', $game->id)->count())->toBe(2);
 });
@@ -34,7 +35,7 @@ it('preserves accepted rows when a candidate boxscore loses an athlete or is emp
     $payload['boxscore']['players'][0]['statistics'][0]['athletes'][0]['stats'][1] = '39';
     expect(app(SyncPlayerStats::class)->execute($payload, $game))->toBe(0);
     expect(app(SyncPlayerStats::class)->execute(['boxscore' => ['players' => []]], $game))->toBe(0);
-    expect(PlayerStat::where('game_id', $game->id)->sum('passing_yards'))->toBe(600);
+    expect((int) PlayerStat::where('game_id', $game->id)->sum('passing_yards'))->toBe(600);
 });
 
 it('does not change present team affiliation when importing an old game', function () {
@@ -79,3 +80,30 @@ it('resolves the real college football dependencies for the production repair co
     expect(app(SyncGameDetails::class))->toBeInstanceOf(SyncGameDetails::class);
     $this->artisan('cfb:repair-game-data', ['--game' => $game->id, '--max-games' => 1, '--dry-run' => true])->assertSuccessful();
 });
+
+it('explains refused CFB player replacements without changing retained observations', function (string $loss) {
+    Storage::fake('local');
+    $game = Game::factory()->create(['home_team_id' => Team::factory()->create()->id, 'away_team_id' => Team::factory()->create()->id]);
+    $payload = cfbCompleteBox($game);
+    $receiver = ['athlete' => ['id' => '90003', 'displayName' => 'Retained Receiver'], 'stats' => ['1', '1', '0']];
+    $payload['boxscore']['players'][0]['statistics'][] = ['name' => 'receiving', 'labels' => ['REC', 'YDS', 'TD'], 'athletes' => [$receiver]];
+    if ($loss === 'passing_category') {
+        $payload['boxscore']['players'][0]['statistics'][0]['athletes'][0]['stats'][1] = '297';
+        $payload['boxscore']['players'][0]['statistics'][0]['athletes'][] = ['athlete' => $receiver['athlete'], 'stats' => ['1/1', '3']];
+    }
+    $sync = app(SyncPlayerStats::class);
+    expect($sync->execute($payload, $game))->toBe(3)->and($sync->replacementRefusalReason())->toBeNull();
+    $before = DB::table('cfb_player_stats')->where('game_id', $game->id)->orderBy('id')->get()->all();
+    $partial = $payload;
+    if ($loss === 'missing_athlete') {
+        array_pop($partial['boxscore']['players'][0]['statistics']);
+    } else {
+        array_pop($partial['boxscore']['players'][0]['statistics'][0]['athletes']);
+        $partial['boxscore']['players'][0]['statistics'][0]['athletes'][0]['stats'][1] = '300';
+    }
+    expect(app(CfbGameDataValidator::class)->boxscore($partial, $game)['state'])->toBe('complete');
+    expect($sync->execute($partial, $game))->toBe(0)
+        ->and($sync->replacementRefusalReason())->toBe('observed_player_fields_missing')
+        ->and(DB::table('cfb_player_stats')->where('game_id', $game->id)->orderBy('id')->get()->all())->toEqual($before);
+    expect($sync->execute($payload, $game))->toBe(3)->and($sync->replacementRefusalReason())->toBeNull();
+})->with(['missing_athlete', 'passing_category']);

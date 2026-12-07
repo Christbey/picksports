@@ -6,12 +6,14 @@ use App\Models\NFL\Team;
 use App\Models\NFL\TeamStat;
 use App\Models\SportsGameContextReport;
 use App\Services\NFL\NflWebContextResearchService;
+use App\Services\NFL\OpenAiNflGameContextResearchClient;
 use App\Services\NFL\Research\EvidencePacket;
 use App\Services\NFL\Research\ResearchAnalysisContext;
 use App\Services\NFL\Research\ResearchClaimGrounding;
 use App\Services\NFL\Research\ResearchRefreshPolicy;
 use App\Services\NFL\Research\ResearchUncertaintyPolicy;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
 
 uses()->group('nfl', 'ai');
 
@@ -172,3 +174,132 @@ it('runs grounding through report persistence and holds a response containing a 
         ->and($report->raw_payload['analysis_context']['season_evidence']['season_type'])->toBe(2)
         ->and($report->risk_flags)->toContain('claim_grounding_failed');
 });
+
+it('retains stable private structural rejection reasons before invalid claims are dropped', function (mixed $row, string $reason) {
+    $result = app(ResearchClaimGrounding::class)->apply(['decision_research' => ['supporting' => [$row]]], groundedResearchInput());
+    $diagnostics = $result['analysis_quality']['grounding_diagnostics'];
+    expect($result['analysis_quality']['rejected_claims'])->toBe(1)
+        ->and($result['decision_research']['supporting'])->toBe([])
+        ->and($diagnostics['entries'][0]['section'])->toBe('supporting')
+        ->and($diagnostics['entries'][0]['index'])->toBe(0)
+        ->and($diagnostics['entries'][0]['reason'])->toBe($reason)
+        ->and(json_encode($diagnostics))->not->toContain('PRIVATE_CLAIM', 'PRIVATE_EXCERPT', 'PRIVATE_URL', 'PRIVATE_REFERENCE');
+})->with([
+    'unsupported reference' => [['claim' => 'PRIVATE_CLAIM', 'evidence_kind' => 'application', 'evidence_reference' => 'PRIVATE_REFERENCE'], 'unsupported_application_reference'],
+    'missing value' => [['claim' => 'PRIVATE_CLAIM', 'evidence_kind' => 'application', 'evidence_reference' => 'analysis_context.final_forecast.missing'], 'application_reference_missing_or_null'],
+    'malformed reference' => [['claim' => 'PRIVATE_CLAIM', 'evidence_kind' => 'application', 'evidence_reference' => []], 'malformed_application_reference'],
+    'missing identity' => [['claim' => 'PRIVATE_CLAIM', 'evidence_kind' => 'document'], 'document_identity_missing'],
+    'unknown document' => [['claim' => 'PRIVATE_CLAIM', 'evidence_kind' => 'document', 'document_id' => 999], 'document_not_in_packet'],
+    'wrong URL' => [['claim' => 'PRIVATE_CLAIM', 'document_id' => 7, 'source_url' => 'PRIVATE_URL', 'evidence_excerpt' => 'PRIVATE_EXCERPT'], 'document_url_mismatch'],
+    'short excerpt' => [['claim' => 'PRIVATE_CLAIM', 'document_id' => 7, 'source_url' => 'https://team.example/news', 'evidence_excerpt' => 'short'], 'document_excerpt_missing_or_short'],
+    'fabricated excerpt' => [['claim' => 'PRIVATE_CLAIM', 'document_id' => 7, 'source_url' => 'https://team.example/news', 'evidence_excerpt' => 'PRIVATE_EXCERPT'], 'document_excerpt_not_found'],
+    'malformed provenance' => [['claim' => 'PRIVATE_CLAIM', 'document_id' => 7, 'source_urls' => 'PRIVATE_URL', 'evidence_excerpt' => 'PRIVATE_EXCERPT'], 'malformed_document_provenance'],
+    'malformed row' => ['PRIVATE_CLAIM', 'malformed_claim'],
+]);
+
+it('bounds grounding diagnostics and drops oversized unresolved provenance without clearing the failure', function () {
+    $bad = [...groundedResearchClaim(), 'evidence_excerpt' => 'PRIVATE_EXCERPT'];
+    $rows = array_fill(0, 1200, $bad);
+    $rows['PRIVATE_KEY'] = $bad;
+    $input = ['decision_research' => ['supporting' => $rows, 'unresolved' => [[...$bad, 'evidence_excerpt' => str_repeat('PRIVATE_EXCERPT', 10000), 'blocking' => true]]]];
+    $grounder = app(ResearchClaimGrounding::class);
+    $first = $grounder->apply($input, groundedResearchInput());
+    $diagnostics = $first['analysis_quality']['grounding_diagnostics'];
+    expect($first['analysis_quality']['rejected_claims'])->toBe(1202)
+        ->and($first['decision_research']['supporting'])->toBe([])
+        ->and($first['decision_research']['unresolved'])->toBe([])
+        ->and(count($diagnostics['entries']))->toBe(ResearchClaimGrounding::MAX_DIAGNOSTIC_ENTRIES)
+        ->and($diagnostics['omitted_entries'])->toBeGreaterThan(0)
+        ->and(strlen(json_encode($diagnostics)))->toBeLessThanOrEqual(ResearchClaimGrounding::MAX_DIAGNOSTIC_BYTES)
+        ->and(json_encode($diagnostics))->not->toContain('PRIVATE_EXCERPT', 'PRIVATE_KEY', 'Jordan Love', 'https://')
+        ->and($grounder->apply($input, groundedResearchInput())['analysis_quality']['grounding_diagnostics'])->toBe($diagnostics);
+});
+
+it('records malformed sections as rejected rather than acknowledging clean research', function () {
+    $result = app(ResearchClaimGrounding::class)->apply(['facts' => 'PRIVATE_FACTS', 'decision_research' => 'PRIVATE_DECISIONS'], []);
+    expect($result['analysis_quality']['rejected_claims'])->toBe(2)
+        ->and(array_column($result['analysis_quality']['grounding_diagnostics']['entries'], 'reason'))->toBe(['malformed_section', 'malformed_section'])
+        ->and($result['facts'])->toBe([])->and($result['decision_research']['unresolved'])->toBe([]);
+});
+
+it('catalogs only bounded existing non-null application references accepted by the unchanged verifier', function () {
+    $input = groundedResearchInput();
+    $input['analysis_context']['market_blended'] = true;
+    $input['analysis_context']['final_forecast']['missing'] = null;
+    $input['synced_weather'] = ['wind_speed_mph' => 5, 'notes' => 'PRIVATE_VALUE'];
+    $grounder = app(ResearchClaimGrounding::class);
+    $catalog = $grounder->referenceCatalog($input);
+    expect($catalog['references'])->toContain('analysis_context.final_forecast.predicted_spread', 'analysis_context.season_evidence.teams.home.games', 'synced_weather.wind_speed_mph')
+        ->not->toContain('analysis_context.market_blended', 'analysis_context.final_forecast.missing')
+        ->and(json_encode($catalog))->not->toContain('PRIVATE_VALUE', 'Jordan Love', 'https://');
+    foreach ($catalog['references'] as $reference) {
+        $result = $grounder->apply(['facts' => [['claim' => 'Internal context', 'evidence_kind' => 'application', 'evidence_reference' => $reference]]], $input);
+        expect($result['analysis_quality']['verified_claims'])->toBe(1)->and($result['analysis_quality']['rejected_claims'])->toBe(0);
+    }
+    $input['analysis_context']['season_evidence'] = array_combine(array_map(fn ($i) => 'metric_'.$i, range(1, 2000)), range(1, 2000));
+    $bounded = $grounder->referenceCatalog($input);
+    expect($bounded['truncated'])->toBeTrue()->and(count($bounded['references']))->toBeLessThanOrEqual(ResearchClaimGrounding::MAX_REFERENCE_PATHS)
+        ->and(strlen(json_encode($bounded)))->toBeLessThanOrEqual(ResearchClaimGrounding::MAX_CATALOG_BYTES)
+        ->and($bounded['references'])->toContain('synced_weather.wind_speed_mph');
+});
+
+it('does not admit a provider web citation as a supplied document in either supported research mode', function (bool $web) {
+    config(['nfl_research.web_search_enabled' => $web]);
+    $agent = app(NflGameContextResearchAgent::class);
+    expect($agent->instructions())->toContain('grounding_reference_catalog.references');
+    if ($web) {
+        expect($agent->instructions())->toContain('web-search citation without an admitted document body');
+    } else {
+        expect(iterator_to_array((function () use ($agent) {
+            yield from $agent->tools();
+        })()))->toBe([]);
+    }
+    $row = [...groundedResearchClaim(), 'document_id' => 999, 'source_url' => 'https://provider.example/cited'];
+    $result = app(ResearchClaimGrounding::class)->apply(['facts' => [$row]], groundedResearchInput());
+    expect($result['facts'])->toBe([])->and($result['analysis_quality']['grounding_diagnostics']['entries'][0]['reason'])->toBe('document_not_in_packet');
+})->with([false, true]);
+
+it('persists bounded rejection diagnostics and supplies the matching catalog without rewriting historical reports', function (bool $web) {
+    Http::preventStrayRequests();
+    config(['nfl_research.web_search_enabled' => $web, 'ai.features.nfl_game_context_research.provider' => 'openai', 'ai.features.nfl_game_context_research.model' => 'gpt-5.6-luna']);
+    $this->travelTo('2026-12-06 12:00:00');
+    $game = Game::factory()->create(['home_team_id' => Team::factory(), 'away_team_id' => Team::factory(),
+        'season' => 2026, 'season_type' => 2, 'game_date' => '2026-12-08', 'game_time' => '01:15:00', 'status' => 'STATUS_SCHEDULED']);
+    $old = SportsGameContextReport::create(['sport' => 'nfl', 'game_id' => $game->id, 'status' => 'partial',
+        'prompt_version' => 'historical', 'input_hash' => str_repeat('a', 64), 'researched_at' => now()->subHour(),
+        'raw_payload' => ['analysis_quality' => ['version' => 1, 'rejected_claims' => 3], 'retained' => 'historical record']]);
+    $before = $old->fresh()->getAttributes();
+    $documents = [];
+    foreach (['home', 'away'] as $index => $side) {
+        $documents[] = ['id' => 7 + $index, 'team' => $game->{$side.'Team'}->abbreviation,
+            'url' => 'https://team.example/'.$side, 'text' => 'The official source confirms the submitted status.', 'title' => 'Official status', 'content_hash' => $side];
+    }
+    $this->partialMock(EvidencePacket::class, fn ($mock) => $mock->shouldReceive('forGame')->andReturn(['documents' => $documents, 'availability' => [], 'holds' => [], 'source_coverage' => []]));
+    $claim = fn ($index) => ['claim' => 'Submitted status is confirmed.', 'source_url' => $documents[$index]['url'],
+        'source_urls' => [$documents[$index]['url']], 'evidence_kind' => 'document', 'document_id' => $documents[$index]['id'],
+        'evidence_excerpt' => 'official source confirms the submitted status.', 'evidence_reference' => null,
+        'category' => 'injury', 'team_side' => $index === 0 ? 'home' : 'away', 'certainty' => 'confirmed'];
+    $decoded = ['analysis_contract_version' => 1, 'status' => 'ready', 'confidence' => 70, 'summary' => 'Synthetic research.',
+        'facts' => [$claim(0), $claim(1)], 'sources' => array_map(fn ($d) => ['url' => $d['url'], 'source_type' => 'official'], $documents),
+        'decision_research' => ['supporting' => [$claim(0), [...$claim(0), 'claim' => 'PRIVATE_REJECTED_CLAIM', 'evidence_excerpt' => 'PRIVATE_EXCERPT']],
+            'opposing' => [$claim(1)], 'unresolved' => [], 'prop_angles' => []]];
+    $this->mock(OpenAiNflGameContextResearchClient::class)->shouldReceive('research')->once()
+        ->withArgs(function (string $prompt, string $model): bool {
+            $input = json_decode(explode("Game packet:\n", $prompt, 2)[1], true, flags: JSON_THROW_ON_ERROR);
+            expect($prompt)->toContain('grounding_reference_catalog.references', 'web-search citation alone is not an admitted document')
+                ->and($input['grounding_reference_catalog'])->toBe(app(ResearchClaimGrounding::class)->referenceCatalog($input))
+                ->and($input['grounding_reference_catalog']['references'])->toContain('analysis_context.season_evidence.season_type');
+
+            return $model === 'gpt-5.6-luna';
+        })->andReturn(['structured' => $decoded, 'citation_urls' => array_column($documents, 'url'), 'provider' => 'openai', 'model' => 'gpt-5.6-luna',
+            'response_id' => 'synthetic-response', 'usage' => ['input' => 100, 'output' => 50, 'cached_input' => 0, 'reasoning' => 0],
+            'web_search_calls' => 0, 'usage_available' => true]);
+    $report = app(NflWebContextResearchService::class)->research($game)['report']->fresh();
+    $diagnostics = $report->raw_payload['analysis_quality']['grounding_diagnostics'];
+    expect($report->status)->toBe('partial')->and($report->risk_flags)->toContain('claim_grounding_failed')
+        ->and($diagnostics['entries'][0]['reason'])->toBe('document_excerpt_not_found')
+        ->and(json_encode($diagnostics))->not->toContain('PRIVATE_REJECTED_CLAIM', 'PRIVATE_EXCERPT', 'https://')
+        ->and($report->raw_payload['decision_research']['supporting'])->toHaveCount(1)
+        ->and($old->fresh()->getAttributes())->toBe($before);
+    Http::assertNothingSent();
+})->with([false, true]);

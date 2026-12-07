@@ -41,7 +41,7 @@ class EloBaselineAdmission
     public function apply(string $sport, int $season, string $type, array $ids, string $fingerprint, string $reviewReference, ?string $connectionName = null): array
     {
         [$definition, $ids] = $this->selection($sport, $season, $type, $ids);
-        if (! config('elo_integrity.enabled', false) || ! $this->capabilities->supports($sport, 1)) {
+        if (! app(EloActivation::class)->enabled($sport) || ! $this->capabilities->supports($sport, 1)) {
             throw new RuntimeException('Elo baseline apply requires a complete coordinated writer adapter.');
         }
         if (preg_match('/\A[a-f0-9]{64}\z/', $fingerprint) !== 1 || trim($reviewReference) === '' || strlen($reviewReference) > 191) {
@@ -180,7 +180,7 @@ class EloBaselineAdmission
             'configuration_hash' => $definition['configuration_hash'], 'target' => $target, 'items' => $items];
 
         return [...$payload, 'fingerprint' => $this->hasher->hash($payload),
-            'apply_available' => (bool) config('elo_integrity.enabled', false) && $this->capabilities->supports($sport, 1)
+            'apply_available' => app(EloActivation::class)->enabled($sport) && $this->capabilities->supports($sport, 1)
                 && $this->gateCoherent(SportEloWriterGate::on($connection->getName())->whereKey($sport)->first(), $definition)];
     }
 

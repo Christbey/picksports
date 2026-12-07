@@ -14,7 +14,7 @@ class EloAdmissionMode
         if (! in_array($sport, SportEloWriterGate::SPORTS, true)) {
             return false;
         }
-        if (config('elo_integrity.enabled', false)) {
+        if (app(EloActivation::class)->enabled($sport)) {
             return true;
         }
         $schema = $connection->getSchemaBuilder();

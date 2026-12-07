@@ -22,8 +22,25 @@ class SyncPlayerStats extends AbstractFootballSyncPlayerStats
 
     protected const PLAYER_STAT_MODEL_CLASS = PlayerStat::class;
 
+    public const REPLACEMENT_REFUSAL_REASONS = [
+        'source_validation_incomplete',
+        'conflicting_athlete_team_binding',
+        'observed_player_fields_missing',
+        'no_supported_player_observations',
+    ];
+
+    private ?string $replacementRefusalReason = null;
+
+    /** Diagnostic state only; it never supplies source or replacement authority. */
+    public function replacementRefusalReason(): ?string
+    {
+        return $this->replacementRefusalReason;
+    }
+
     public function execute(array $gameData, Model $game, bool $recordSource = true): int
     {
+        $this->replacementRefusalReason = null;
+
         return $game->getConnection()->transaction(function () use ($gameData, $game, $recordSource): int {
             $game = Game::whereKey($game->id)->lockForUpdate()->firstOrFail();
             $game->load(['homeTeam', 'awayTeam']);
@@ -32,7 +49,7 @@ class SyncPlayerStats extends AbstractFootballSyncPlayerStats
                 app(CfbSourceRevision::class)->record($game, 'boxscore', $gameData, $validation);
             }
             if ($validation['state'] !== 'complete') {
-                return 0;
+                return $this->refuseReplacement('source_validation_incomplete');
             }
             $athleteIds = collect($gameData['boxscore']['players'])->flatMap(fn ($team) => collect($team['statistics'])->flatMap(fn ($category) => collect($category['athletes'] ?? [])->pluck('athlete.id')))->filter();
             $players = Player::whereIn('espn_id', $athleteIds)->get()->keyBy('espn_id');
@@ -54,7 +71,7 @@ class SyncPlayerStats extends AbstractFootballSyncPlayerStats
                             continue;
                         }
                         if (isset($staged[$espnId]) && (int) $staged[$espnId]['team_id'] !== (int) $team->id) {
-                            return 0;
+                            return $this->refuseReplacement('conflicting_athlete_team_binding');
                         }
                         $staged[$espnId] = $this->mergeObservedValues($staged[$espnId] ?? [], ['team_id' => $team->id, ...$updates]);
                         if ($player !== null) {
@@ -64,10 +81,10 @@ class SyncPlayerStats extends AbstractFootballSyncPlayerStats
                 }
             }
             if (! $this->preservesObservedFields(PlayerStat::class, $game, collect($rows)->map(fn ($row, $id) => ['player_id' => $id, ...$row])->all(), ['player_id'], (new PlayerStat)->getFillable())) {
-                return 0;
+                return $this->refuseReplacement('observed_player_fields_missing');
             }
             if ($staged === []) {
-                return 0;
+                return $this->refuseReplacement('no_supported_player_observations');
             }
             app(CfbPlayerIdentityResolver::class)->resolve($gameData, $game);
             $players = Player::whereIn('espn_id', array_keys($staged))->get()->keyBy('espn_id');
@@ -85,5 +102,12 @@ class SyncPlayerStats extends AbstractFootballSyncPlayerStats
 
             return count($rows);
         });
+    }
+
+    private function refuseReplacement(string $reason): int
+    {
+        $this->replacementRefusalReason = $reason;
+
+        return 0;
     }
 }

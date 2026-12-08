@@ -67,7 +67,7 @@ abstract class AbstractSyncOddsForGames
                 continue;
             }
 
-            $extractedOddsData = $this->oddsApiService->extractOddsData($event);
+            $extractedOddsData = $this->extractOddsDataForGame($event, $game);
 
             $this->gameOddsSnapshotRecorder ??= app(GameOddsSnapshotRecorder::class);
             $this->gameOddsSnapshotRecorder->record(
@@ -103,6 +103,11 @@ abstract class AbstractSyncOddsForGames
             $this->effectiveSportKey($oddsSportKey),
             $daysAhead !== null ? max(1, $daysAhead) : null,
         )->count();
+    }
+
+    protected function extractOddsDataForGame(array $event, Model $game): array
+    {
+        return $this->oddsApiService->extractOddsData($event);
     }
 
     /**

@@ -1,5 +1,7 @@
 <?php
 
+// Temporary non-behavioral probe of routine CBB CI selection.
+
 use App\Actions\CBB\UpdateLivePrediction;
 use App\Actions\ESPN\CBB\SyncGameDetails;
 use App\Actions\ESPN\CBB\SyncGamesFromScoreboard;

@@ -14,6 +14,12 @@ Admission requires an independently verified, already applied v1 team-total qual
 
 Apply stages immutable candidate evidence, then locks and rechecks the SQL preimage. One compare-and-set changes only `away_linescores`, preserving displayValue-only shape, other period metadata and timestamps. Both application links and explicit v2 current qualification are committed atomically. Final callback-free SQL checks catch side effects. Failed SQL may leave unregistered candidate objects; those objects are not successful application receipts. Exact repeats acknowledge the existing verified decision with zero SQL mutation and no new objects.
 
+## Final-period sync absence contract
+
+The preserved November 28 shared ESPN review (`docs/production-readiness/frontend-espn-shared-ingestion-three-complete-2026-11-28.md`, line5, older commit `eda7139624bb31c56c10d744fb4c2e3bb6b5797d`) recorded different scoreboard/summary absence handling as an unproven source question, not a deployed fix. The details trait assignedNULL for absent `header.competitions[0].status.period`; the scoreboard-summary fallback preserved the stored value. Main scoreboard ingestion already skips business updates for an existing locked final game, so its nullable DTO alone does not prove a reachable final-row overwrite.
+
+CBB details now preserves a known period only when the fresh locked Game was already `STATUS_FINAL` and the actual incoming period is absent orNULL. Existing official-source admission runs first: an active correction still refuses a missing required observation rather than treating preserved metadata as qualified current evidence. Explicit source values retain their existing contract. Live games, newly created games and existingNULL periods remain unavailable; this prevention does not infer2, repair CBB7959, complete a detail stage, or broaden another sport's parser/status policy. The real stored-row mutation history for CBB7959 remains unproven.
+
 ## Recurrence and independent holds
 
 Every retained admission verifies the original v1 proof in its historical period context, the actual PDF/HTML bytes, unchanged current identity/finals/core pair, decision, physical target, v2 postimage and exact application links. An active correction never silently recreates v1 evidence from the corrected row.

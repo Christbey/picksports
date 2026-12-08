@@ -30,7 +30,17 @@ class SyncGameDetails extends AbstractSummaryUpdatingSyncGameDetails
 
     protected function filterSummaryAttributes(array $updates, array $gameData, Model $game): array
     {
-        return $game instanceof Game ? app(CbbOfficialPeriodCorrection::class)->filterSummary($game, $gameData, $updates, $this->periodObservation) : $updates;
+        if (! $game instanceof Game) {
+            return $updates;
+        }
+        // Validate the actual incoming source before preserving any stored metadata.
+        $updates = app(CbbOfficialPeriodCorrection::class)->filterSummary($game, $gameData, $updates, $this->periodObservation);
+        if ($game->status === 'STATUS_FINAL' && $game->getRawOriginal('period') !== null
+            && data_get($gameData, 'header.competitions.0.status.period') === null) {
+            $updates['period'] = $game->period;
+        }
+
+        return $updates;
     }
 
     public function execute(string $eventId): array

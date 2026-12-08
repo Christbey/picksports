@@ -21,6 +21,7 @@ class SelectionTest(unittest.TestCase):
             'tests/Integration/MySql/CbbDetailsTest.php': '<?php',
             'phpunit.mysql.xml': '<phpunit><testsuites><testsuite><directory>tests/Integration/MySql</directory></testsuite></testsuites></phpunit>',
             'docs/example.md': 'docs',
+            'docs/openapi-v2.json': '{}',
             'resources/js/pages/CBB/Game.vue': 'vue',
             'resources/js/pages/auth/Login.vue': 'auth',
             'database/migrations/example.php': 'migration',
@@ -42,7 +43,7 @@ class SelectionTest(unittest.TestCase):
         self.assertEqual(result['native'], ['tests/Integration/MySql/CbbDetailsTest.php'])
 
     def test_high_risk_and_unclassified_changes_get_full_suite(self):
-        for path in ['database/migrations/example.php', 'app/Models/CBB/Game.php', 'app/Actions/CBB/GeneratePrediction.php', 'app/Actions/ESPN/AbstractSyncGameDetails.php', 'ml/nfl/model.py', '.github/workflows/tests.yml', 'resources/js/pages/auth/Login.vue']:
+        for path in ['database/migrations/example.php', 'app/Models/CBB/Game.php', 'app/Actions/CBB/GeneratePrediction.php', 'app/Actions/ESPN/AbstractSyncGameDetails.php', 'ml/nfl/model.py', '.github/workflows/tests.yml', 'resources/js/pages/auth/Login.vue', 'docs/openapi-v2.json']:
             with self.subTest(path=path):
                 self.assertTrue(selector.plan([path], self.root)['full'])
 

@@ -21,6 +21,9 @@ def plan(paths, root=Path('.'), force=False):
         if not (root / path).is_file():
             result.update(full=True, reason='deleted or unavailable path: ' + path)
             continue
+        if path == 'docs/openapi-v2.json':
+            result.update(full=True, reason='public API contract change: ' + path)
+            continue
         if path.startswith(('docs/', 'outputs/')) or path in ('README.md', 'AGENTS.md'):
             continue
         if HIGH_RISK.search(path):

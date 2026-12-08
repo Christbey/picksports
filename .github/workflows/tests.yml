@@ -14,6 +14,9 @@ on:
       - master
       - workos
 
+  schedule:
+    - cron: '0 8 * * *'
+
   workflow_dispatch:
     inputs:
       package_owned_runtime:
@@ -33,6 +36,161 @@ permissions:
   contents: read
 
 jobs:
+  changes:
+    name: Select affected checks
+    runs-on: ubuntu-latest
+    outputs:
+      full: ${{ steps.plan.outputs.full }}
+      php: ${{ steps.plan.outputs.php }}
+      native: ${{ steps.plan.outputs.native }}
+      frontend: ${{ steps.plan.outputs.frontend }}
+      ml: ${{ steps.plan.outputs.ml }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - id: plan
+        run: python3 scripts/select-ci.py
+      - name: Explain selected coverage
+        run: cat ci-plan.json >> "$GITHUB_STEP_SUMMARY"
+
+  affected-native:
+    name: Affected MySQL contracts
+    needs: [changes]
+    if: needs.changes.outputs.full == 'false' && needs.changes.outputs.native == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: picksports_test_readiness
+          MYSQL_USER: picksports_test
+          MYSQL_PASSWORD: testing-disposable
+          MYSQL_ROOT_PASSWORD: testing-root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_URL: ''
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_SOCKET: ''
+      DB_DATABASE: picksports_test_readiness
+      DB_USERNAME: picksports_test
+      DB_PASSWORD: testing-disposable
+      PICKSPORTS_TEST_MYSQL_DATABASE: picksports_test_readiness
+      PICKSPORTS_TEST_MYSQL_AUX_SCHEMA: picksports_test_readiness_ai_aux
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql
+          tools: composer:v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: npm ci
+      - run: cp .env.example .env.testing
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --env=testing --no-interaction
+      - run: php artisan package:discover --ansi
+      - name: Prepare disposable transaction observation and explicit UTC defaults
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Scope: the per-job disposable MySQL service only.
+          docker exec -e MYSQL_PWD=testing-root '${{ job.services.mysql.id }}' \
+            mysql --user=root --batch --execute="
+            SELECT @@GLOBAL.time_zone AS fixture_previous_global_time_zone;
+            SET GLOBAL time_zone = '+00:00';
+            SELECT @@GLOBAL.time_zone AS fixture_required_global_time_zone;
+            SET GLOBAL lock_wait_timeout = 15;
+            SET GLOBAL log_bin_trust_function_creators = 1;
+            SELECT @@GLOBAL.log_bin_trust_function_creators AS fixture_trigger_creation_enabled;
+            SELECT @@GLOBAL.lock_wait_timeout AS fixture_metadata_lock_wait_timeout;
+            GRANT SELECT ON performance_schema.events_transactions_current TO 'picksports_test'@'%';
+            GRANT SELECT ON performance_schema.threads TO 'picksports_test'@'%';
+            UPDATE performance_schema.setup_instruments SET ENABLED='YES', TIMED='YES' WHERE NAME='transaction';
+            UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME='events_transactions_current';"
+          fixture_session_timezone="$(docker exec -e MYSQL_PWD=testing-disposable '${{ job.services.mysql.id }}' \
+            mysql --user=picksports_test --batch --skip-column-names --execute='SELECT @@SESSION.time_zone')"
+          test "$fixture_session_timezone" = '+00:00'
+          printf 'Fresh disposable app connection uses explicit %s\n' "$fixture_session_timezone"
+      - name: Build real main assets for native HTML response contracts
+        run: npm run build
+      - run: python3 scripts/select-ci.py
+      - name: Native schema safety preflight
+        run: php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml --group=mysql-schema-preflight --fail-on-empty-test-suite --compact
+      - name: Affected native tests and completeness proof
+        run: python3 scripts/run-affected-ci.py native
+      - name: Retain affected native coverage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: affected-native-results
+          path: |
+            ci-plan.json
+            storage/framework/testing/affected-native/*
+          if-no-files-found: error
+          retention-days: 7
+
+  affected-php:
+    name: Affected PHP tests
+    needs: [changes]
+    if: needs.changes.outputs.full == 'false' && needs.changes.outputs.php == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      XDEBUG_MODE: 'off'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: npm ci
+      - run: cp .env.example .env
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --no-interaction
+      - run: php artisan package:discover --ansi
+      - run: npm run build
+      - run: python3 scripts/select-ci.py
+      - run: python3 scripts/run-affected-ci.py php
+      - name: Retain affected PHP coverage evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: affected-php-results
+          path: |
+            ci-plan.json
+            storage/framework/testing/affected-php/*
+          if-no-files-found: error
+          retention-days: 7
+
   inventory-provenance:
     name: Review inventory provenance
     runs-on: ubuntu-latest
@@ -43,6 +201,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 -m unittest discover -s tests/scripts -p 'test_*.py'
+      - run: python3 -B scripts/test_select_ci.py
       - run: python3 scripts/test_ml_runtime_contract.py
       - run: python3 -B scripts/test_ml_release_provenance.py
       - run: python3 -B scripts/test_ml_owned_prefix.py
@@ -51,6 +210,8 @@ jobs:
       - run: python3 -B scripts/test_owned_runtime_envelope.py
 
   production-schema-runtime:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true'
     name: Production ML schema runtime
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -64,6 +225,8 @@ jobs:
       - run: php scripts/check-ml-schema-runtime.php
 
   mysql-integration:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true'
     name: MySQL 8.4 integrity and concurrency lane ${{ matrix.lane }}/17
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -278,7 +441,7 @@ jobs:
 
   mysql-ci:
     name: MySQL integrity completeness
-    needs: [mysql-integration]
+    needs: [changes, mysql-integration, affected-native]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -288,18 +451,35 @@ jobs:
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
+        if: needs.changes.outputs.full == 'true'
         with:
           pattern: mysql-ci-results-*
           path: mysql-ci-results
           merge-multiple: true
       - name: Verify all native contracts with one unique schema-preflight credit
+        if: needs.changes.outputs.full == 'true'
         shell: bash
         run: |
           set -o pipefail
           python scripts/verify-php-ci-results.py mysql-ci-results --shards=18 | tee -a "$GITHUB_STEP_SUMMARY"
           test '${{ needs.mysql-integration.result }}' = 'success'
 
+      - name: Verify selective coverage result
+        if: always()
+        env:
+          PLAN_RESULT: ${{ needs.changes.result }}
+          FULL: ${{ needs.changes.outputs.full }}
+          SELECTED: ${{ needs.changes.outputs.native }}
+          RESULT: ${{ needs.affected-native.result }}
+        run: |
+          test "$PLAN_RESULT" = success
+          if [ "$FULL" != true ]; then
+            if [ "$SELECTED" = true ]; then test "$RESULT" = success; else test "$RESULT" = skipped; fi
+          fi
+
   redis-pruning:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true'
     name: Redis queue pruning contracts
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -333,6 +513,8 @@ jobs:
         run: python3 scripts/test-redis-pruning.py
 
   browser-fixtures:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true' || needs.changes.outputs.frontend == 'true'
     name: Chromium synthetic user flows
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -416,6 +598,8 @@ jobs:
           retention-days: 7
 
   standalone-frontend:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true' || needs.changes.outputs.frontend == 'true'
     runs-on: ubuntu-latest
     env:
       APP_ENV: testing
@@ -450,6 +634,8 @@ jobs:
       - run: node --experimental-strip-types --test tests/frontend/*.test.mjs
 
   php:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true'
     name: PHP 8.5 shard ${{ matrix.shard }}/4
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -545,6 +731,8 @@ jobs:
           diff --unified docs/openapi-v2.json /tmp/openapi-v2.json
 
   php-sqlite:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true'
     name: PHP 8.5 SQLite integration lane ${{ matrix.lane }}/11
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -868,6 +1056,8 @@ jobs:
           retention-days: 7
 
   php-isolated:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true'
     name: PHP 8.5 isolated interoperability lane 11
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
@@ -1022,7 +1212,7 @@ jobs:
 
   ci:
     name: ci (8.5)
-    needs: [php, php-sqlite, php-isolated]
+    needs: [changes, php, php-sqlite, php-isolated, affected-php]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -1031,14 +1221,17 @@ jobs:
         with:
           python-version: '3.12'
       - name: Download all shard results
+        if: needs.changes.outputs.full == 'true'
         uses: actions/download-artifact@v4
         with:
           pattern: php-ci-results-*
           path: php-ci-results
           merge-multiple: true
       - name: Test suite-completeness guard
+        if: needs.changes.outputs.full == 'true'
         run: python -m unittest discover -s scripts -p 'test_verify_php_ci_results.py'
       - name: Verify complete PHP execution
+        if: needs.changes.outputs.full == 'true'
         shell: bash
         run: |
           set -o pipefail
@@ -1047,7 +1240,22 @@ jobs:
           test '${{ needs.php-sqlite.result }}' = 'success'
           test '${{ needs.php-isolated.result }}' = 'success'
 
+      - name: Verify selective coverage result
+        if: always()
+        env:
+          PLAN_RESULT: ${{ needs.changes.result }}
+          FULL: ${{ needs.changes.outputs.full }}
+          SELECTED: ${{ needs.changes.outputs.php }}
+          RESULT: ${{ needs.affected-php.result }}
+        run: |
+          test "$PLAN_RESULT" = success
+          if [ "$FULL" != true ]; then
+            if [ "$SELECTED" = true ]; then test "$RESULT" = success; else test "$RESULT" = skipped; fi
+          fi
+
   ml:
+    needs: [changes]
+    if: needs.changes.outputs.full == 'true' || needs.changes.outputs.ml == 'true'
     name: ${{ matrix.package }} ML tests
     runs-on: ubuntu-24.04-arm
     strategy:

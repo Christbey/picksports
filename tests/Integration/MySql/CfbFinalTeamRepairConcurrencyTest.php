@@ -1,8 +1,10 @@
 <?php
 
+use App\Models\CFB\Game;
 use App\Models\CFB\GameDataCheck;
 use App\Models\ProviderSourceFile;
 use App\Services\CFB\Data\CfbFinalTeamRepair;
+use App\Services\CFB\Data\CfbSourceRevision;
 use App\Services\CFB\Data\PlayerCredit\Inspection;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\QueryException;
@@ -20,7 +22,7 @@ it('qualifies native exact thirty-field outer commit contention rollback stale p
     expect($connection->getDriverName())->toBe('mysql')->and($connection->transactionLevel())->toBe(0);
     expect($connection->selectOne('SELECT @@transaction_isolation AS mode')->mode)->toBe('REPEATABLE-READ');
     [$game] = teamRepairFixture();
-    config(['database.connections.team_repair_peer' => $connection->getConfig()]);
+    config(['database.connections.team_repair_peer' => array_diff_key($connection->getConfig(), ['name' => true])]);
     $peer = DB::connection('team_repair_peer');
     expect($peer->getPdo())->not->toBe($connection->getPdo());
     $repair = app(CfbFinalTeamRepair::class);
@@ -70,6 +72,83 @@ it('qualifies native exact thirty-field outer commit contention rollback stale p
         expect(fn () => $repair->applyForOperator($game, $plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'own outer transaction');
     } finally {
         $connection->rollBack();
+        DB::purge('team_repair_peer');
+    }
+});
+
+it('blocks the actual source head writer behind the repair game lock and separates later equivalent readback', function () {
+    TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
+    [$game, $anchor, $payload] = teamRepairFixture();
+    $connection = $game->getConnection();
+    config(['database.connections.team_repair_peer' => array_diff_key($connection->getConfig(), ['name' => true])]);
+    $peer = DB::connection('team_repair_peer');
+    $peer->statement('SET SESSION innodb_lock_wait_timeout=1');
+    $peerGame = Game::on('team_repair_peer')->findOrFail(7045);
+    expect($peerGame->getConnection()->getPdo())->toBe($peer->getPdo())->not->toBe($connection->getPdo());
+    $repair = app(CfbFinalTeamRepair::class);
+    $plan = $repair->inspect($game, config('cfb_team_repairs.401874049.review_reference'));
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $attempted = false;
+    $blocked = false;
+    $dispatcher->listen(QueryExecuted::class, function ($event) use (&$attempted, &$blocked, $peerGame, $payload, $connection) {
+        if (! $attempted && $event->connection === $connection && $connection->transactionLevel() === 1 && $connection->getPdo()->inTransaction() && str_contains(strtolower($event->sql), '`cfb_team_stats`') && str_contains(strtolower($event->sql), 'for update')) {
+            $attempted = true;
+            try {
+                app(CfbSourceRevision::class)->record($peerGame, 'boxscore', [...$payload, 'synthetic_nonteam_revision' => 'peer blocked'], ['state' => 'complete', 'discrepancies' => [], 'evidence' => []]);
+            } catch (QueryException $e) {
+                $blocked = (int) ($e->errorInfo[1] ?? 0) === 1205;
+            }
+        }
+    });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        expect($repair->applyForOperator($game, $plan, $plan['fingerprint'])['fields_written'])->toBe(30);
+    } finally {
+        $connection->setEventDispatcher($original);
+    }
+    expect($attempted)->toBeTrue()->and($blocked)->toBeTrue()->and($peer->transactionLevel())->toBe(0);
+    $executed = $repair->currentProof($game);
+    $later = app(CfbSourceRevision::class)->record($peerGame, 'boxscore', [...$payload, 'synthetic_nonteam_revision' => 'peer after commit'], ['state' => 'complete', 'discrepancies' => [], 'evidence' => []]);
+    $proof = $repair->currentProof($game);
+    expect($proof)->not->toBeNull()->and($proof['execution_fingerprint'])->toBe($executed['execution_fingerprint'])
+        ->and($proof['receipt_id'])->toBe($executed['receipt_id'])->and($proof['document'])->toBe($executed['document'])
+        ->and($proof['current_equivalence']['current_observation']['check_id'])->toBe($later->id)
+        ->and($proof['document']['source']['raw']['check_id'])->toBe($anchor->id);
+    expect(fn () => $repair->applyForOperator($game, $plan, $plan['fingerprint']))->toThrow(RuntimeException::class);
+    DB::purge('team_repair_peer');
+});
+
+it('refuses a replaced physical PDO after locked reads before any team CAS and rolls back the captured owner', function () {
+    TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
+    [$game] = teamRepairFixture();
+    $connection = $game->getConnection();
+    $owner = $connection->getPdo();
+    config(['database.connections.team_repair_peer' => array_diff_key($connection->getConfig(), ['name' => true])]);
+    $peer = DB::connection('team_repair_peer');
+    $other = $peer->getPdo();
+    $before = $peer->table('cfb_team_stats')->where('game_id', 7045)->orderBy('id')->get()->toArray();
+    $repair = app(CfbFinalTeamRepair::class);
+    $plan = $repair->inspect($game, config('cfb_team_repairs.401874049.review_reference'));
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $swapped = false;
+    $dispatcher->listen(QueryExecuted::class, function ($event) use ($connection, $other, &$swapped) {
+        if (! $swapped && $event->connection === $connection && $connection->transactionLevel() === 1 && $connection->getPdo()->inTransaction() && str_contains(strtolower($event->sql), '`cfb_team_stats`') && str_contains(strtolower($event->sql), 'for update')) {
+            $swapped = true;
+            $connection->setPdo($other)->setReadPdo($other);
+        }
+    });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        expect(fn () => $repair->applyForOperator($game, $plan, $plan['fingerprint']))->toThrow(RuntimeException::class);
+        expect($swapped)->toBeTrue()->and($owner->inTransaction())->toBeFalse()
+            ->and($connection->getRawPdo())->toBeNull()->and($connection->transactionLevel())->toBe(0)
+            ->and($peer->table('cfb_team_stats')->where('game_id', 7045)->orderBy('id')->get()->toArray())->toEqual($before)
+            ->and($peer->table('cfb_game_data_checks')->where('component', 'team_repair')->count())->toBe(0);
+    } finally {
+        $connection->setEventDispatcher($original);
+        $connection->setPdo($owner)->setReadPdo($owner);
         DB::purge('team_repair_peer');
     }
 });

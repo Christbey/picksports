@@ -23,33 +23,47 @@ final class CfbTeamStatObservation
         $sections = data_get($payload, 'boxscore.teams');
         $this->need(is_array($sections) && count($sections) === 2, 'Two observed team sections required.');
         $cohort = $this->inspection->teamCohort($game);
-        $projection = [];
         foreach (['home', 'away'] as $side) {
-            $team = $game->{$side.'Team'};
-            $matches = collect($sections)->filter(fn ($r) => (string) data_get($r, 'team.id') === (string) $team->espn_id);
-            $competitors = collect(data_get($payload, 'header.competitions.0.competitors', []))->where('homeAway', $side);
-            $this->need($matches->count() === 1 && $competitors->count() === 1
-                && (string) data_get($competitors->first(), 'team.id') === (string) $team->espn_id
-                && (string) data_get($competitors->first(), 'score') === (string) $game->{$side.'_score'}, 'Team side/final differs.');
-            $opponent = $game->{$side === 'home' ? 'awayTeam' : 'homeTeam'};
-            $stats = app(CfbTeamStatProjection::class)->parse($matches->first()['statistics'] ?? [], $payload, (string) $team->espn_id, (string) $opponent->espn_id);
-            $row = collect($cohort)->firstWhere('team_id', $team->id);
-            $this->need(($row['team_type'] ?? null) === $side, 'Stored team side differs.');
-            foreach (CfbPlayerCreditTeamAdmission::MAP as $field => $key) {
-                $observed = $stats[$key] ?? null;
-                $projection[$team->id][$field] = $observed;
-            }
-            foreach (['total_yards', 'passing_yards', 'rushing_yards'] as $required) {
-                $this->need(is_numeric($projection[$team->id][$required]), 'Required raw team yard observation missing.');
-            }
-            $this->need($projection[$team->id]['total_yards'] === $projection[$team->id]['passing_yards'] + $projection[$team->id]['rushing_yards'], 'Raw team yards do not reconcile.');
+            $this->need(collect($cohort)->firstWhere('team_id', $game->{$side.'_team_id'})['team_type'] === $side, 'Stored team side differs.');
         }
+        $projection = $this->projectPayload($payload, app(CfbSourceAssessmentRecorder::class)->context($game),
+            ['home' => (string) $game->homeTeam->espn_id, 'away' => (string) $game->awayTeam->espn_id]);
         $this->need($this->inspection->rawHead($game)?->id === $head->id && $cohort === $this->inspection->teamCohort($game), 'Team observation drift.');
         $document = ['schema' => 'cfb-independent-team-projection-v1', 'context' => CfbOfficialPlayerCreditRepair::semanticContext($game->getRawOriginal()),
             'raw' => array_diff_key($raw, ['payload' => true]), 'raw_head_receipt_id' => $head->id, 'projection' => $projection, 'team_cohort' => $cohort,
             'authority_limit' => 'team_only_not_raw_boxscore_not_player_credit'];
 
         return $document;
+    }
+
+    /** Pure team facts only; callers authenticate source/context independently. */
+    public function projectPayload(array $payload, array $context, array $providers): array
+    {
+        $this->need(isset($providers['home'], $providers['away']) && $providers['home'] !== '' && $providers['away'] !== '' && $providers['home'] !== $providers['away'], 'Distinct source team identities required.');
+        $this->need((string) data_get($payload, 'header.id') === (string) $context['espn_event_id']
+            && (int) data_get($payload, 'header.season.year') === (int) $context['season']
+            && data_get($payload, 'header.competitions.0.status.type.name') === 'STATUS_FINAL' && $context['status'] === 'STATUS_FINAL', 'Final source event/season differs.');
+        $sections = data_get($payload, 'boxscore.teams');
+        $competitors = data_get($payload, 'header.competitions.0.competitors');
+        $this->need(is_array($sections) && count($sections) === 2 && is_array($competitors) && count($competitors) === 2, 'Two observed teams and sides required.');
+        $projection = [];
+        foreach (['home', 'away'] as $side) {
+            $id = (int) $context[$side.'_team_id'];
+            $matches = collect($sections)->filter(fn ($row) => (string) data_get($row, 'team.id') === $providers[$side]);
+            $sides = collect($competitors)->where('homeAway', $side);
+            $this->need($matches->count() === 1 && $sides->count() === 1 && (string) data_get($sides->first(), 'team.id') === $providers[$side]
+                && (string) data_get($sides->first(), 'score') === (string) $context[$side.'_score'], 'Team side/final differs.');
+            $stats = app(CfbTeamStatProjection::class)->parse($matches->first()['statistics'] ?? [], $payload, $providers[$side], $providers[$side === 'home' ? 'away' : 'home']);
+            foreach (CfbPlayerCreditTeamAdmission::MAP as $field => $key) {
+                $projection[$id][$field] = $stats[$key] ?? null;
+            }
+            foreach (['total_yards', 'passing_yards', 'rushing_yards'] as $field) {
+                $this->need(is_int($projection[$id][$field]), 'Required typed yard observation missing.');
+            }
+            $this->need($projection[$id]['total_yards'] === $projection[$id]['passing_yards'] + $projection[$id]['rushing_yards'], 'Raw team yards do not reconcile.');
+        }
+
+        return $projection;
     }
 
     private function need(bool $ok, string $reason): void

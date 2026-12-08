@@ -1,8 +1,11 @@
 <?php
 
 use App\Models\CFB\TeamStat;
+use App\Models\ProviderSourceFile;
 use App\Services\CFB\Data\CfbSourceRevision;
+use App\Services\CFB\Data\CfbTeamStatObservation;
 use App\Services\CFB\Data\PlayerCredit\Inspection;
+use App\Services\Predictions\CanonicalPayloadHasher;
 
 require_once __DIR__.'/CfbPlayerCreditFixtures.php';
 
@@ -37,6 +40,13 @@ function teamRepairFixture(): array
     $raw = app(CfbSourceRevision::class)->record($game, 'boxscore', $payload, ['state' => 'complete', 'discrepancies' => [], 'evidence' => ['synthetic_team_repair' => true]]);
     $json = json_encode($payload, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION);
     config(['cfb_team_repairs.401874049.source_sha256' => hash('sha256', $json), 'cfb_team_repairs.401874049.source_bytes' => strlen($json)]);
+
+    $observation = app(CfbTeamStatObservation::class)->observe($game, $raw->id);
+    $file = ProviderSourceFile::where('provider', 'espn')->where('dataset', 'cfb_boxscore')->where('sha256', $raw->source_hash)->firstOrFail();
+    config(['cfb_team_repairs.401874049.reviewed_reference' => ['check_id' => $raw->id, 'receipt_id' => $observation['raw']['receipt_id'],
+        'file_id' => $file->id, 'validator_version' => '3', 'sha256' => $raw->source_hash, 'bytes' => strlen($json),
+        'context_sha256' => $observation['raw']['context_sha256'],
+        'projection_sha256' => app(CanonicalPayloadHasher::class)->hash($observation['projection'])]]);
 
     $proposal['raw_check_id'] = $raw->id;
 

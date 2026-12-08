@@ -237,3 +237,132 @@ it('refuses target provenance changes and later unknown raw source families rath
     app(CfbSourceRevision::class)->record($game, 'boxscore', ['unsupported' => true], ['state' => 'partial', 'discrepancies' => ['unsupported'], 'evidence' => []], validatorVersion: 'future-family');
     expect(fn () => $repair->inspect($game, teamRepairReference()))->toThrow(RuntimeException::class, 'Supported current');
 });
+
+function teamEquivalentObservation($game, array $payload, string $marker, array $validation = []): GameDataCheck
+{
+    $payload['unrelated_provider_observation'] = $marker;
+
+    return app(CfbSourceRevision::class)->record($game, 'boxscore', $payload,
+        ['state' => 'complete', 'discrepancies' => [], 'evidence' => ['synthetic_equivalent_team_source' => true], ...$validation]);
+}
+
+it('uses authenticated reference and independent equivalent current bytes for only the exact thirty team changes', function () {
+    [$game, $anchor, $payload] = teamRepairFixture();
+    $reference = config('cfb_team_repairs.401874049.reviewed_reference');
+    $current = teamEquivalentObservation($game, $payload, 'different nonteam bytes');
+    $repair = app(CfbFinalTeamRepair::class);
+    $plan = $repair->inspect($game, teamRepairReference());
+    expect($plan['source_pins']['reviewed_reference']['receipt_id'])->toBe($reference['receipt_id'])
+        ->and($plan['source_pins']['executed_observation']['check_id'])->toBe($current->id)
+        ->and($plan['source_pins']['executed_observation']['sha256'])->not->toBe($anchor->source_hash)
+        ->and($plan['current_readback'])->toBeNull();
+    $players = app(Inspection::class)->cohort($game);
+    expect($repair->applyForOperator($game, $plan, $plan['fingerprint'])['fields_written'])->toBe(30)
+        ->and(app(Inspection::class)->cohort($game))->toBe($players)
+        ->and($anchor->fresh()->accepted_at)->toBeNull()->and($current->fresh()->accepted_at)->toBeNull()
+        ->and(app(CfbPlayerCreditTeamAdmission::class)->currentProof($game))->toBeNull();
+});
+
+it('refuses a planned head after an equivalent source advance before staging and requires a fresh fingerprint', function () {
+    [$game, $anchor, $payload] = teamRepairFixture();
+    $repair = app(CfbFinalTeamRepair::class);
+    $plan = $repair->inspect($game, teamRepairReference());
+    teamEquivalentObservation($game, $payload, 'head advanced');
+    $objects = Storage::disk('credit-inspection')->allFiles();
+    $before = app(Inspection::class)->teamCohort($game);
+    expect(fn () => $repair->applyForOperator($game, $plan, $plan['fingerprint']))->toThrow(RuntimeException::class)
+        ->and(Storage::disk('credit-inspection')->allFiles())->toBe($objects)
+        ->and(app(Inspection::class)->teamCohort($game))->toBe($before);
+    expect($repair->inspect($game, teamRepairReference())['fingerprint'])->not->toBe($plan['fingerprint']);
+});
+
+it('keeps executed history immutable while new equivalent read evidence has its own binding and no authority to replay', function () {
+    [$game, $anchor, $payload] = teamRepairFixture();
+    $repair = app(CfbFinalTeamRepair::class);
+    $plan = $repair->inspect($game, teamRepairReference());
+    $repair->applyForOperator($game, $plan, $plan['fingerprint']);
+    $original = $repair->currentProof($game);
+    $oldReadback = $repair->inspect($game, teamRepairReference());
+    $current = teamEquivalentObservation($game, $payload, 'later player or nonteam evidence');
+    $files = ProviderSourceFile::count();
+    $checks = GameDataCheck::count();
+    $objects = Storage::disk('credit-inspection')->allFiles();
+    DB::enableQueryLog();
+    DB::flushQueryLog();
+    $proof = $repair->currentProof($game);
+    $queries = DB::getQueryLog();
+    DB::disableQueryLog();
+    expect($proof)->not->toBeNull()->and($proof['execution_fingerprint'])->toBe($original['execution_fingerprint'])
+        ->and($proof['receipt_id'])->toBe($original['receipt_id'])->and($proof['document'])->toBe($original['document'])
+        ->and($proof['current_equivalence']['current_observation']['check_id'])->toBe($current->id)
+        ->and($proof['document']['source']['raw']['check_id'])->toBe($anchor->id)
+        ->and(collect($queries)->contains(fn ($q) => preg_match('/\b(insert|update|delete|replace|for update)\b/i', $q['query'])))->toBeFalse();
+    expect(fn () => $repair->applyForOperator($game, $plan, $plan['fingerprint']))->toThrow(RuntimeException::class)
+        ->and(fn () => $repair->applyForOperator($game, $oldReadback, $oldReadback['fingerprint']))->toThrow(RuntimeException::class);
+    $fresh = $repair->inspect($game, teamRepairReference());
+    expect($fresh['fingerprint'])->toBe($plan['fingerprint'])->and($fresh['footprint']['team_rows_max'])->toBe(0)
+        ->and($fresh['source_pins']['executed_observation']['check_id'])->toBe($anchor->id)
+        ->and($fresh['current_readback']['scope'])->toBe('ephemeral_read_only_not_execution_reattachment')
+        ->and($fresh['current_readback']['binding_sha256'])->not->toBe($oldReadback['current_readback']['binding_sha256'])
+        ->and($repair->applyForOperator($game, $fresh, $fresh['fingerprint'])['rows_written'])->toBe(0)
+        ->and(ProviderSourceFile::count())->toBe($files)->and(GameDataCheck::count())->toBe($checks)
+        ->and(Storage::disk('credit-inspection')->allFiles())->toBe($objects);
+});
+
+it('authenticates the exact historical anchor even when its same check is later reobserved', function () {
+    [$game, $anchor, $payload] = teamRepairFixture();
+    $pinned = config('cfb_team_repairs.401874049.reviewed_reference.receipt_id');
+    teamEquivalentObservation($game, $payload, 'intermediate head');
+    $reused = app(CfbSourceRevision::class)->record($game, 'boxscore', $payload, ['state' => 'complete', 'discrepancies' => [], 'evidence' => ['later_reassessment' => true]]);
+    $plan = app(CfbFinalTeamRepair::class)->inspect($game, teamRepairReference());
+    expect($reused->id)->toBe($anchor->id)->and($plan['source_pins']['reviewed_reference']['receipt_id'])->toBe($pinned)
+        ->and($plan['source_pins']['executed_observation']['receipt_id'])->not->toBe($pinned);
+});
+
+it('refuses team differences missing optional observations and invalid required yards without fallback', function (string $kind) {
+    [$game, $anchor, $payload] = teamRepairFixture();
+    if ($kind === 'null_zero') {
+        $payload['boxscore']['teams'][0]['statistics'][] = ['name' => 'fumbles', 'displayValue' => '0'];
+    } elseif ($kind === 'yards') {
+        $payload['boxscore']['teams'][0]['statistics'][0]['displayValue'] = '999';
+    } else {
+        $payload['boxscore']['teams'][0]['statistics'][] = ['name' => 'rushingTouchdowns', 'displayValue' => '1'];
+    }
+    teamEquivalentObservation($game, $payload, $kind);
+    expect(fn () => app(CfbFinalTeamRepair::class)->inspect($game, teamRepairReference()))->toThrow(RuntimeException::class);
+})->with(['null_zero', 'yards', 'new_optional']);
+
+it('refuses independently tampered reference or current provenance and unknown global families', function (string $kind) {
+    [$game, $anchor, $payload] = teamRepairFixture();
+    $current = teamEquivalentObservation($game, $payload, 'current observation');
+    $reference = config('cfb_team_repairs.401874049.reviewed_reference');
+    if ($kind === 'reference_receipt') {
+        DB::table('cfb_source_assessment_revisions')->where('id', $reference['receipt_id'])->update(['receipt_hash' => str_repeat('a', 64)]);
+    } elseif ($kind === 'reference_body' || $kind === 'current_body') {
+        $check = $kind === 'reference_body' ? $anchor : $current;
+        Storage::disk('credit-inspection')->put($check->source_path, 'changed retained body');
+    } elseif ($kind === 'context') {
+        DB::table('cfb_games')->where('id', $game->id)->update(['home_score' => 31]);
+    } else {
+        app(CfbSourceRevision::class)->record($game, 'boxscore', [...$payload, 'unknown_family' => true], ['state' => 'complete', 'discrepancies' => [], 'evidence' => []], validatorVersion: 'future_unknown');
+    }
+    expect(fn () => app(CfbFinalTeamRepair::class)->inspect($game, teamRepairReference()))->toThrow(RuntimeException::class);
+})->with(['reference_receipt', 'reference_body', 'current_body', 'context', 'family']);
+
+it('refuses an incomplete latest assessment and does not borrow future equivalent evidence for historical proof', function () {
+    [$game, $anchor, $payload] = teamRepairFixture();
+    $repair = app(CfbFinalTeamRepair::class);
+    $plan = $repair->inspect($game, teamRepairReference());
+    $repair->applyForOperator($game, $plan, $plan['fingerprint']);
+    $asOf = now()->addSecond();
+    $this->travel(2)->seconds();
+    try {
+        teamEquivalentObservation($game, $payload, 'later observed facts');
+        expect($repair->currentProof($game))->not->toBeNull()->and($repair->currentProof($game, $asOf))->toBeNull();
+        teamEquivalentObservation($game, $payload, 'partial latest', ['state' => 'partial', 'discrepancies' => ['synthetic_incomplete'], 'evidence' => []]);
+        expect($repair->currentProof($game))->toBeNull()
+            ->and(fn () => $repair->inspect($game, teamRepairReference()))->toThrow(RuntimeException::class);
+    } finally {
+        $this->travelBack();
+    }
+});

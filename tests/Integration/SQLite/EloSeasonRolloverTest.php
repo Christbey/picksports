@@ -177,7 +177,13 @@ it('rolls exactly the reviewed CBB scope alongside current baselines and inactiv
     expect(Artisan::call('sports:rollover-elo', [...$arguments, '--apply' => true, '--fingerprint' => $plan['fingerprint']]))->toBe(0)
         ->and(SportEloSeasonInitialization::where('kind', 'season_rollover')->count())->toBe(2);
     $receipt = SportEloSeasonInitialization::where('kind', 'season_rollover')->firstOrFail();
-    expect($receipt->evidence['reviewed_selection'])->toBe($plan['selection'])
+    $selection = $receipt->evidence['reviewed_selection'];
+    $selectionKeys = array_keys($selection);
+    sort($selectionKeys, SORT_STRING);
+    expect($selectionKeys)->toBe(['entity_ids', 'entity_type', 'version']);
+    expect($selection['version'])->toBe($plan['selection']['version']);
+    expect($selection['entity_type'])->toBe($plan['selection']['entity_type']);
+    expect($selection['entity_ids'])->toBe($plan['selection']['entity_ids'])
         ->and($receipt->evidence['reviewed_plan_fingerprint'])->toBe($plan['fingerprint'])
         ->and([$current->fresh()->getRawOriginal(), $inactive->fresh()->getRawOriginal(), SportEloEntityHead::where('entity_id', $current->id)->firstOrFail()->getRawOriginal(), SportEloSeasonInitialization::where('entity_id', $current->id)->firstOrFail()->getRawOriginal()])->toBe($preserved);
     $again = $service->inspect('cbb', 2027, ['team' => '0'], [$home->id, $away->id]);

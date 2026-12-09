@@ -7,6 +7,7 @@ use App\Application\Predictions\Data\EventInputSnapshotData;
 use App\Application\Predictions\Data\PredictionMarketOutput;
 use App\Application\Predictions\Data\PredictionOutput;
 use App\Exceptions\Predictions\PredictionLifecycleException;
+use App\Services\Predictions\Basketball\EstablishedBasketballSnapshotClock;
 use Closure;
 
 /** Preserve established projections without running generators at read time. */
@@ -43,7 +44,7 @@ class EstablishedModelTransport
             throw new PredictionLifecycleException($label.' full-model sources cannot be available after capture.');
         }
 
-        return new EventInputSnapshotData(
+        $captured = new EventInputSnapshotData(
             schemaVersion: $schema,
             inputs: [...$snapshot->inputs, 'established_model' => [
                 'version' => $expectedSource,
@@ -61,6 +62,10 @@ class EstablishedModelTransport
             metadata: [...$snapshot->metadata, 'established_model_configuration' => 'frozen_release'],
             sqlClockToken: $snapshot->sqlClockToken,
         );
+
+        return EstablishedBasketballSnapshotClock::applies($captured, $sport)
+            ? app(EstablishedBasketballSnapshotClock::class)->record($captured, $sport)
+            : $captured;
     }
 
     /** @param array<string, mixed> $configuration */

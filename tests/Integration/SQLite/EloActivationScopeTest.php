@@ -4,8 +4,11 @@ use App\Actions\NBA\CalculateElo;
 use App\Actions\NBA\GenerateCanonicalPrediction;
 use App\Actions\NBA\GeneratePrediction;
 use App\Application\Predictions\Data\CalculationReleaseData;
+use App\Application\Predictions\Data\EventInputSnapshotData;
 use App\Exceptions\EloAdmissionRefused;
+use App\Exceptions\Predictions\PredictionLifecycleException;
 use App\Models\CalculationRun;
+use App\Models\CalculationRunAttempt;
 use App\Models\CanonicalPrediction;
 use App\Models\EventInputSnapshot;
 use App\Models\NBA\Game;
@@ -13,8 +16,17 @@ use App\Models\NBA\Prediction;
 use App\Models\NBA\Team;
 use App\Models\NBA\TeamMetric;
 use App\Models\SportEloWriterGate;
+use App\Models\SportEvent;
+use App\Services\CBB\Predictions\CbbFullModelReleaseDefinition;
+use App\Services\MLB\Predictions\MlbFullModelReleaseDefinition;
 use App\Services\NBA\Predictions\NbaCalculationReleaseRegistrar;
+use App\Services\NBA\Predictions\NbaCalculator;
+use App\Services\NBA\Predictions\NbaFullModelReleaseDefinition;
 use App\Services\NBA\Predictions\NbaInputSnapshotBuilder;
+use App\Services\NFL\Predictions\NflFullModelReleaseDefinition;
+use App\Services\Predictions\Basketball\EstablishedBasketballSnapshotClock;
+use App\Services\Predictions\CanonicalPayloadHasher;
+use App\Services\Predictions\EstablishedModelTransport;
 use App\Services\Sports\Elo\EloActivation;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloBaselineAdmission;
@@ -24,6 +36,9 @@ use App\Services\Sports\Elo\EloSqlClockToken;
 use App\Services\Sports\Elo\EloWriterProtocol;
 use App\Services\Sports\Elo\EloWriteTargetIdentity;
 use App\Services\Sports\SportEventIdentitySynchronizer;
+use App\Services\WCBB\Predictions\WcbbFullModelReleaseDefinition;
+use App\Services\WNBA\Predictions\WnbaFullModelReleaseDefinition;
+use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Tests\StandaloneEloTestCase;
@@ -237,3 +252,272 @@ it('still refuses a changed SQL read owner after real managed NBA full-model pre
         ->and(CanonicalPrediction::count())->toBe(0)
         ->and(Prediction::count())->toBe(0);
 });
+
+it('round trips the actual unfrozen managed NBA full-model hash without losing source clock precision', function (): void {
+    Carbon\Carbon::setTestNow();
+    CarbonImmutable::setTestNow();
+    [$game] = scopedNbaFullModelCaptureFixture();
+    $builder = new class extends NbaInputSnapshotBuilder
+    {
+        public ?EventInputSnapshotData $original = null;
+
+        public function build(SportEvent $event, CalculationReleaseData $release): EventInputSnapshotData
+        {
+            return $this->original = parent::build($event, $release);
+        }
+    };
+    app()->instance(NbaInputSnapshotBuilder::class, $builder);
+    $prediction = app(GenerateCanonicalPrediction::class)->execute($game, publish: false);
+    $snapshot = $prediction->calculationRun->inputSnapshot->fresh();
+    $original = $builder->original;
+    expect($original)->not->toBeNull()
+        ->and($original->latestSourceAvailableAt->format('u'))->not->toBe('000000')
+        ->and($snapshot->latest_source_available_at->format('u'))->toBe('000000');
+    $evidence = data_get($snapshot->metadata, 'elo_input_admission');
+    unset($evidence['admitted_at_utc']);
+    $reconstructed = app(CanonicalPayloadHasher::class)->hash([
+        'schema_version' => $snapshot->schema_version, 'phase' => $snapshot->phase,
+        'inputs' => $snapshot->inlineInputs(), 'source_timestamps' => $snapshot->source_timestamps,
+        'cutoff_at' => $snapshot->cutoff_at, 'latest_source_available_at' => $snapshot->latest_source_available_at,
+        'managed_input_provenance' => ['version' => 'managed-snapshot-provenance-v1',
+            'elo_input_admission' => $evidence, 'sql_clock_policy' => EloSqlClockPolicy::policy()],
+    ]);
+    $originalClockHash = app(CanonicalPayloadHasher::class)->hash([
+        'schema_version' => $snapshot->schema_version, 'phase' => $snapshot->phase,
+        'inputs' => $snapshot->inlineInputs(), 'source_timestamps' => $snapshot->source_timestamps,
+        'cutoff_at' => $original->cutoffAt, 'latest_source_available_at' => $original->latestSourceAvailableAt,
+        'managed_input_provenance' => ['version' => 'managed-snapshot-provenance-v1',
+            'elo_input_admission' => $evidence, 'sql_clock_policy' => EloSqlClockPolicy::policy()],
+    ]);
+    expect($originalClockHash)->toBe($snapshot->content_hash);
+    // The second carriers alone still cannot reconstruct the original instant.
+    expect($reconstructed)->not->toBe($snapshot->content_hash);
+    $restored = app(EstablishedBasketballSnapshotClock::class)->restore($snapshot);
+    foreach (['capturedAt', 'cutoffAt', 'latestSourceAvailableAt'] as $field) {
+        expect($restored->$field->utc()->format('Y-m-d\TH:i:s.u\Z'))
+            ->toBe($original->$field->utc()->format('Y-m-d\TH:i:s.u\Z'));
+    }
+    expect($restored->inputs)->toBe($snapshot->inlineInputs())
+        ->and($restored->sourceTimestamps)->toBe($original->sourceTimestamps)
+        ->and($restored->metadata)->toBe($original->metadata)
+        ->and($restored->sqlClockToken)->toBeNull()
+        ->and($original->sqlClockToken)->toBeInstanceOf(EloSqlClockToken::class)
+        ->and($snapshot->fresh()->content_hash)->toBe($originalClockHash);
+});
+
+/** Synthetic transport evidence only; full managed NBA admission is exercised separately above. */
+function establishedBasketballClockTransport(string $sport, bool $managed = true): EventInputSnapshotData
+{
+    $definition = match ($sport) {
+        'nba' => NbaFullModelReleaseDefinition::class,
+        'cbb' => CbbFullModelReleaseDefinition::class,
+        'wcbb' => WcbbFullModelReleaseDefinition::class,
+    };
+    $captured = CarbonImmutable::now('UTC')->subSecond();
+    $cutoff = $captured->addDays(2)->setMicrosecond(246813);
+    $evidence = ['policy' => 'guarded-team-input-closure-v2-utc-source', 'sport' => $sport,
+        'game_id' => 7, 'calculation_version' => 'synthetic-reviewed-version',
+        'configuration_hash' => str_repeat('b', 64), 'target_fingerprint' => str_repeat('c', 64),
+        'dependency_plan_hash' => str_repeat('d', 64),
+        'admitted_at_utc' => $captured->subMillisecond()->format('Y-m-d\TH:i:s.u\Z'),
+        'cutoff_at_utc' => $cutoff->format('Y-m-d\TH:i:s.u\Z'),
+        'heads' => [1 => ['rating' => '1500.0000'], 2 => ['rating' => '1490.0000']]];
+    $metadata = $managed ? ['elo_input_admission' => $evidence, 'elo_sql_clock_policy' => EloSqlClockPolicy::policy()] : [];
+    $input = new EventInputSnapshotData($definition::INPUT_SCHEMA_VERSION,
+        ['event' => ['game_id' => 7], 'home' => ['team_id' => 1, 'elo' => 1500], 'away' => ['team_id' => 2, 'elo' => 1490]],
+        $captured, $cutoff, $captured->subSecond(), ['metric' => $captured->subSecond()->toISOString()], 'verified',
+        metadata: $metadata, sqlClockToken: $managed ? app(EloSqlClockPolicy::class)->capture(DB::connection()) : null);
+    $keys = $definition::configurationKeys();
+    $frozen = collect($keys)->mapWithKeys(fn (string $key): array => [$key => config($key)])->all();
+    $release = new CalculationReleaseData('synthetic-clock-release', $sport, 'pregame', 'synthetic-calculator', 'rules',
+        '1.1.1', str_repeat('a', 40), str_repeat('b', 64), $definition::INPUT_SCHEMA_VERSION,
+        ['forecast' => ['source' => $definition::FORECAST_SOURCE, 'configuration' => $frozen]]);
+
+    return app(EstablishedModelTransport::class)->capture($input, $release, $sport,
+        $definition::INPUT_SCHEMA_VERSION, $definition::FORECAST_SOURCE, $keys,
+        fn (): array => ['model_version' => 'synthetic-clock-preview', 'predicted_spread' => 2.5,
+            'predicted_total' => 142.5, 'win_probability' => 0.625, 'confidence_score' => 60]);
+}
+
+function establishedBasketballClockHash(EventInputSnapshotData $data): string
+{
+    $admission = $data->metadata['elo_input_admission'];
+    unset($admission['admitted_at_utc']);
+
+    return app(CanonicalPayloadHasher::class)->hash([
+        'schema_version' => $data->schemaVersion, 'phase' => 'pregame', 'inputs' => $data->inputs,
+        'source_timestamps' => $data->sourceTimestamps, 'cutoff_at' => $data->cutoffAt,
+        'latest_source_available_at' => $data->latestSourceAvailableAt,
+        'managed_input_provenance' => ['version' => 'managed-snapshot-provenance-v1',
+            'elo_input_admission' => $admission, 'sql_clock_policy' => EloSqlClockPolicy::policy()],
+    ]);
+}
+
+function storedEstablishedBasketballClock(string $sport): array
+{
+    $data = establishedBasketballClockTransport($sport);
+    $event = SportEvent::factory()->create(['sport' => $sport]);
+    $stored = EventInputSnapshot::factory()->create(['sport_event_id' => $event->id, 'sport' => $sport,
+        'phase' => 'pregame', 'schema_version' => $data->schemaVersion, 'inputs' => $data->inputs,
+        'source_timestamps' => $data->sourceTimestamps, 'metadata' => $data->metadata,
+        'content_hash' => establishedBasketballClockHash($data), 'captured_at' => $data->capturedAt,
+        'cutoff_at' => $data->cutoffAt, 'latest_source_available_at' => $data->latestSourceAvailableAt,
+        'pregame_safety_status' => 'verified', 'object_uri' => null])->fresh();
+
+    return [$data, $stored];
+}
+
+it('preserves original established basketball transport instants through native storage in each application zone', function (string $sport, string $zone): void {
+    config(['app.timezone' => $zone]);
+    [$original, $stored] = storedEstablishedBasketballClock($sport);
+    $before = $stored->getAttributes();
+    $restored = app(EstablishedBasketballSnapshotClock::class)->restore($stored);
+    expect($original->latestSourceAvailableAt->format('u'))->not->toBe('000000')
+        ->and($original->cutoffAt->format('u'))->toBe('246813')
+        ->and(establishedBasketballClockHash($restored))->toBe($stored->content_hash);
+    foreach (['capturedAt', 'cutoffAt', 'latestSourceAvailableAt'] as $field) {
+        expect($restored->$field->utc()->format('Y-m-d\TH:i:s.u\Z'))
+            ->toBe($original->$field->utc()->format('Y-m-d\TH:i:s.u\Z'));
+    }
+    expect($stored->fresh()->getAttributes())->toBe($before)
+        ->and($restored->inputs)->toBe($original->inputs)
+        ->and($restored->metadata)->toBe($original->metadata)
+        ->and($restored->sqlClockToken)->toBeNull();
+    app(EloSqlClockPolicy::class)->assertUnchanged($original->sqlClockToken, DB::connection());
+})->with([['nba', 'UTC'], ['nba', 'America/Chicago'], ['cbb', 'UTC'], ['cbb', 'America/Chicago'], ['wcbb', 'UTC'], ['wcbb', 'America/Chicago']]);
+
+it('refuses missing or altered established basketball frozen facts without changing the original row', function (string $sport, string $change): void {
+    [$original, $stored] = storedEstablishedBasketballClock($sport);
+    $before = $stored->getAttributes();
+    $corrupt = clone $stored;
+    $inputs = $stored->inlineInputs();
+    $metadata = $stored->metadata;
+    if ($change === 'historical_missing_clock') {
+        unset($inputs['established_basketball_snapshot_clock']);
+        $corrupt->forceFill(['inputs' => $inputs]);
+    } elseif ($change === 'fractional_fact') {
+        $inputs['established_basketball_snapshot_clock']['captured_at_utc'] = $original->capturedAt->utc()->addMicrosecond()->format('Y-m-d\TH:i:s.u\Z');
+        $corrupt->forceFill(['inputs' => $inputs]);
+    } elseif ($change === 'admission') {
+        $metadata['elo_input_admission']['admitted_at_utc'] = CarbonImmutable::parse($metadata['elo_input_admission']['admitted_at_utc'])->subMicrosecond()->format('Y-m-d\TH:i:s.u\Z');
+        $corrupt->forceFill(['metadata' => $metadata]);
+    } else {
+        $corrupt->setRawAttributes([...$corrupt->getAttributes(), 'latest_source_available_at' => '2000-01-01 00:00:00'], true);
+    }
+    expect(fn () => app(EstablishedBasketballSnapshotClock::class)->restore($corrupt))
+        ->toThrow(PredictionLifecycleException::class);
+    expect($stored->fresh()->getAttributes())->toBe($before)
+        ->and(DB::connection()->transactionLevel())->toBe(0);
+})->with(['nba', 'cbb', 'wcbb'])->with(['historical_missing_clock', 'fractional_fact', 'admission', 'sql_wall']);
+
+it('keeps unmanaged established basketball captures on their existing representation', function (string $sport): void {
+    $data = establishedBasketballClockTransport($sport, managed: false);
+    expect(array_key_exists('established_basketball_snapshot_clock', $data->inputs))->toBeFalse()
+        ->and($data->sqlClockToken)->toBeNull();
+})->with(['nba', 'cbb', 'wcbb']);
+
+it('rolls back real managed NBA persistence corruption before claiming a run or invoking the calculator', function (): void {
+    [$game] = scopedNbaFullModelCaptureFixture();
+    $before = scopedEloRows();
+    $originalDispatcher = EventInputSnapshot::getEventDispatcher();
+    EventInputSnapshot::setEventDispatcher(clone $originalDispatcher);
+    EventInputSnapshot::created(function (EventInputSnapshot $snapshot): void {
+        $inputs = $snapshot->inlineInputs();
+        $inputs['established_model']['outputs']['predicted_total'] += 1;
+        DB::table('event_input_snapshots')->where('id', $snapshot->id)->update(['inputs' => json_encode($inputs, JSON_THROW_ON_ERROR)]);
+    });
+    $calculator = Mockery::mock(NbaCalculator::class);
+    $calculator->shouldNotReceive('calculate');
+    app()->instance(NbaCalculator::class, $calculator);
+    try {
+        expect(fn () => app(GenerateCanonicalPrediction::class)->execute($game, publish: false))
+            ->toThrow(PredictionLifecycleException::class, 'content hash differs');
+    } finally {
+        EventInputSnapshot::setEventDispatcher($originalDispatcher);
+    }
+    expect(EventInputSnapshot::count())->toBe(0)
+        ->and(CalculationRun::count())->toBe(0)
+        ->and(CanonicalPrediction::count())->toBe(0)
+        ->and(scopedEloRows())->toBe($before);
+});
+
+it('does not impose the established basketball clock contract on other full-model transports', function (string $definition, string $sport): void {
+    $base = establishedBasketballClockTransport('nba', managed: false);
+    $token = app(EloSqlClockPolicy::class)->capture(DB::connection());
+    $input = new EventInputSnapshotData($definition::INPUT_SCHEMA_VERSION,
+        $base->inputs, $base->capturedAt, $base->cutoffAt, $base->latestSourceAvailableAt, $base->sourceTimestamps,
+        $base->pregameSafetyStatus, metadata: $base->metadata, sqlClockToken: $token);
+    $keys = $definition::configurationKeys();
+    $frozen = collect($keys)->mapWithKeys(fn (string $key): array => [$key => config($key)])->all();
+    $release = new CalculationReleaseData('synthetic-other-sport-release', $sport, 'pregame', 'synthetic-calculator', 'rules',
+        '1.1.0', str_repeat('a', 40), str_repeat('b', 64), $definition::INPUT_SCHEMA_VERSION,
+        ['forecast' => ['source' => $definition::FORECAST_SOURCE, 'configuration' => $frozen]]);
+    $captured = app(EstablishedModelTransport::class)->capture($input, $release, $sport,
+        $definition::INPUT_SCHEMA_VERSION, $definition::FORECAST_SOURCE, $keys,
+        fn (): array => ['model_version' => 'synthetic-other-preview', 'predicted_spread' => 2.5,
+            'predicted_total' => 142.5, 'win_probability' => 0.625]);
+    expect(array_key_exists('established_basketball_snapshot_clock', $captured->inputs))->toBeFalse()
+        ->and($captured->sqlClockToken)->toBe($token)
+        ->and(data_get($captured->inputs, 'established_model.version'))->toBe($definition::FORECAST_SOURCE);
+})->with([
+    [MlbFullModelReleaseDefinition::class, 'mlb'],
+    [WnbaFullModelReleaseDefinition::class, 'wnba'],
+]);
+
+it('leaves the independent NFL capture and clock contract outside established basketball', function (): void {
+    $base = establishedBasketballClockTransport('nba', managed: false);
+    $input = new EventInputSnapshotData(NflFullModelReleaseDefinition::INPUT_SCHEMA_VERSION,
+        ['established_model' => ['version' => NflFullModelReleaseDefinition::FORECAST_SOURCE]],
+        $base->capturedAt, $base->cutoffAt, $base->latestSourceAvailableAt,
+        sqlClockToken: app(EloSqlClockPolicy::class)->capture(DB::connection()));
+    expect(EstablishedBasketballSnapshotClock::applies($input, 'nfl'))->toBeFalse();
+});
+
+it('refuses an entire stripped clock envelope from the actual managed NBA producer before claiming any run', function (): void {
+    [$game] = scopedNbaFullModelCaptureFixture();
+    $before = scopedEloRows();
+    $builder = new class extends NbaInputSnapshotBuilder
+    {
+        public function build(SportEvent $event, CalculationReleaseData $release): EventInputSnapshotData
+        {
+            $data = parent::build($event, $release);
+            $inputs = $data->inputs;
+            unset($inputs['established_basketball_snapshot_clock']);
+
+            return new EventInputSnapshotData($data->schemaVersion, $inputs, $data->capturedAt,
+                $data->cutoffAt, $data->latestSourceAvailableAt, $data->sourceTimestamps,
+                $data->pregameSafetyStatus, $data->objectUri, $data->metadata, $data->sqlClockToken);
+        }
+    };
+    app()->instance(NbaInputSnapshotBuilder::class, $builder);
+    expect(fn () => app(GenerateCanonicalPrediction::class)->execute($game, publish: false))
+        ->toThrow(PredictionLifecycleException::class, 'requires its original UTC6 clock envelope');
+    expect(EventInputSnapshot::count())->toBe(0)
+        ->and(CalculationRun::count())->toBe(0)
+        ->and(CalculationRunAttempt::count())->toBe(0)
+        ->and(CanonicalPrediction::count())->toBe(0)
+        ->and(scopedEloRows())->toBe($before);
+});
+
+it('preserves a genuinely pre-envelope fractional snapshot while refusing to infer its lost clock', function (string $sport): void {
+    [$captured, $current] = storedEstablishedBasketballClock($sport);
+    $inputs = $captured->inputs;
+    unset($inputs['established_basketball_snapshot_clock']);
+    // Synthetic old-producer fixture built from known original facts, not recovered production clocks.
+    $oldData = new EventInputSnapshotData($captured->schemaVersion, $inputs, $captured->capturedAt,
+        $captured->cutoffAt, $captured->latestSourceAvailableAt, $captured->sourceTimestamps,
+        $captured->pregameSafetyStatus, $captured->objectUri, $captured->metadata, $captured->sqlClockToken);
+    $legacy = EventInputSnapshot::factory()->create(['sport_event_id' => $current->sport_event_id, 'sport' => $sport,
+        'phase' => 'pregame', 'schema_version' => $oldData->schemaVersion, 'inputs' => $inputs,
+        'source_timestamps' => $oldData->sourceTimestamps, 'metadata' => $oldData->metadata,
+        'content_hash' => establishedBasketballClockHash($oldData), 'captured_at' => $oldData->capturedAt,
+        'cutoff_at' => $oldData->cutoffAt, 'latest_source_available_at' => $oldData->latestSourceAvailableAt,
+        'pregame_safety_status' => 'verified', 'object_uri' => null])->fresh();
+    $before = $legacy->getAttributes();
+    expect($oldData->latestSourceAvailableAt->format('u'))->not->toBe('000000')
+        ->and($legacy->latest_source_available_at->format('u'))->toBe('000000');
+    expect(fn () => app(EstablishedBasketballSnapshotClock::class)->restore($legacy))
+        ->toThrow(PredictionLifecycleException::class, 'requires its original UTC6 clock envelope');
+    expect($legacy->fresh()->getAttributes())->toBe($before)
+        ->and(EventInputSnapshot::count())->toBe(2);
+})->with(['nba', 'cbb', 'wcbb']);

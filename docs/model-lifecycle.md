@@ -650,6 +650,14 @@ Release invalidation removes eligibility without editing canonical predictions o
 
 The live-retirement contract file is explicitly included in MySQL contracts to exercise release relations and CFB JSON snapshot paths on both supported engines. Retired-release history is retained; invalidation is a separate lifecycle transition.
 
+## Managed established basketball snapshot clocks
+
+New managed full-model captures for NBA, CBB and WCBB retain an explicit `established-basketball-snapshot-clock-v1` envelope in their hashed inputs. It records the original capture, cutoff, latest-source and Elo-admission UTC6 facts before the ORM writes application-wall second carriers. Full-model capture can legitimately follow Elo admission; the envelope preserves both instants and requires admission before or at capture, and capture before kickoff. The transient admitted SQL clock token is retained and remains subject to the existing owner checks.
+
+Before claiming a run or invoking a calculator, the writer rereads the persisted JSON and verifies the original envelope, exact SQL wall carriers, chronology, admitted ratings and managed content hash. A mismatch refuses inside the existing snapshot transaction. Native JSON values are not normalized or silently rehashed. Restoring a stored envelope is a pure read and does not create a token, fresh admission or current-head authority.
+
+This contract does not retrofit historical snapshots or infer discarded fractional seconds. A historical row without its original envelope cannot be restored through this contract; its existing inputs, hash, runs and predictions remain unchanged. Unmanaged and legacy basketball paths, and NFL, MLB and WNBA transport behavior, retain their existing contracts. No release approval, formula or activation policy changes accompany the clock representation.
+
 ## NFL verified training lineage registration
 
 `nfl:register-canonical-training-lineage {artifact}` inspects an existing registered NFL numeric bundle and completed training run. Inspection verifies the exact compiled feature schema, ordered feature list, source package and immutable CSV content. It materializes verified local cache files but does not upload archives, write registry rows, train, approve, promote, or activate a model.

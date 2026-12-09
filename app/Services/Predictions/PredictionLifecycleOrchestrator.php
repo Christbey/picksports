@@ -18,6 +18,7 @@ use App\Models\EventInputSnapshot;
 use App\Models\SportEloWriterGate;
 use App\Models\SportEvent;
 use App\Services\NFL\Predictions\NflPersistedInputIntegrity;
+use App\Services\Predictions\Basketball\EstablishedBasketballSnapshotClock;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloFixedScale;
 use App\Services\Sports\Elo\EloSqlClockPolicy;
@@ -294,6 +295,12 @@ class PredictionLifecycleOrchestrator
                 // readers verify, before claiming a run or calculating/publishing.
                 $stored->refresh();
                 app(NflPersistedInputIntegrity::class)->assert($stored);
+            }
+            if ($phase === 'pregame' && EstablishedBasketballSnapshotClock::applies($snapshot, $event->sport)) {
+                // Validate the real stored JSON and second-precision clock carriers before
+                // claiming any run. This never reconstructs an older row's missing facts.
+                $stored->refresh();
+                app(EstablishedBasketballSnapshotClock::class)->restore($stored);
             }
             $this->assertClock($clock, $event);
 

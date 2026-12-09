@@ -33,3 +33,56 @@ it('selects WCBB detail gaps without repeatedly requiring disabled play ingestio
     Queue::assertPushed(FetchGameDetails::class, 2);
     Queue::assertNotPushed(FetchGameDetails::class, fn ($job) => $job->uniqueId() === $complete->espn_event_id);
 });
+
+it('only dispatches observed active or final WCBB detail gaps', function (string $status, bool $selected) {
+    Queue::fake();
+    Http::preventStrayRequests();
+    $game = Game::factory()->for(Team::factory(), 'homeTeam')->for(Team::factory(), 'awayTeam')->create([
+        'status' => $status,
+        'game_date' => now()->toDateString(),
+        'home_score' => null,
+        'away_score' => null,
+    ]);
+
+    $this->artisan('espn:sync-wcbb-game-details', ['--lookback-days' => 7, '--days-forward' => 1])->assertSuccessful();
+
+    Queue::assertPushed(FetchGameDetails::class, $selected ? 1 : 0);
+    if ($selected) {
+        Queue::assertPushed(FetchGameDetails::class, fn ($job) => $job->uniqueId() === $game->espn_event_id);
+    }
+})->with([
+    'final' => ['STATUS_FINAL', true],
+    'full time' => ['STATUS_FULL_TIME', true],
+    'in progress' => ['STATUS_IN_PROGRESS', true],
+    'halftime' => ['STATUS_HALFTIME', true],
+    'end period' => ['STATUS_END_PERIOD', true],
+    'scheduled' => ['STATUS_SCHEDULED', false],
+    'postponed' => ['STATUS_POSTPONED', false],
+    'canceled' => ['STATUS_CANCELED', false],
+]);
+
+it('does not let future WCBB fixtures consume the newest-first dispatch budget', function () {
+    Queue::fake();
+    Http::preventStrayRequests();
+    Game::factory()->for(Team::factory(), 'homeTeam')->for(Team::factory(), 'awayTeam')->create(['status' => 'STATUS_SCHEDULED', 'game_date' => now()->addDay()]);
+    Game::factory()->for(Team::factory(), 'homeTeam')->for(Team::factory(), 'awayTeam')->create(['status' => 'STATUS_POSTPONED', 'game_date' => now()->addDay()]);
+    $final = Game::factory()->for(Team::factory(), 'homeTeam')->for(Team::factory(), 'awayTeam')->create(['status' => 'STATUS_FINAL', 'game_date' => now()->subDay(), 'home_score' => null, 'away_score' => null]);
+
+    $this->artisan('espn:sync-wcbb-game-details', [
+        '--lookback-days' => 7, '--days-forward' => 1, '--latest' => true, '--limit' => 1,
+    ])->assertSuccessful();
+
+    Queue::assertPushed(FetchGameDetails::class, 1);
+    Queue::assertPushed(FetchGameDetails::class, fn ($job) => $job->uniqueId() === $final->espn_event_id);
+});
+
+it('keeps explicit WCBB event recovery independent of sweep eligibility', function () {
+    Queue::fake();
+    Http::preventStrayRequests();
+    $game = Game::factory()->for(Team::factory(), 'homeTeam')->for(Team::factory(), 'awayTeam')->create(['status' => 'STATUS_POSTPONED', 'game_date' => now()->addDays(14)]);
+
+    $this->artisan('espn:sync-wcbb-game-details', ['eventId' => $game->espn_event_id])->assertSuccessful();
+
+    Queue::assertPushed(FetchGameDetails::class, 1);
+    Queue::assertPushed(FetchGameDetails::class, fn ($job) => $job->uniqueId() === $game->espn_event_id);
+});

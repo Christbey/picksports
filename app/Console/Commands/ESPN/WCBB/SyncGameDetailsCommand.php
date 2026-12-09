@@ -3,8 +3,10 @@
 namespace App\Console\Commands\ESPN\WCBB;
 
 use App\Console\Commands\ESPN\AbstractSyncMissingPlayerStatsGameDetailsCommand;
+use App\DataTransferObjects\ESPN\GameData;
 use App\Jobs\ESPN\WCBB\FetchGameDetails;
 use App\Models\WCBB\Game;
+use Illuminate\Database\Eloquent\Collection;
 
 class SyncGameDetailsCommand extends AbstractSyncMissingPlayerStatsGameDetailsCommand
 {
@@ -15,6 +17,14 @@ class SyncGameDetailsCommand extends AbstractSyncMissingPlayerStatsGameDetailsCo
     protected const GAME_MODEL_CLASS = Game::class;
 
     protected const GAME_DETAILS_JOB_CLASS = FetchGameDetails::class;
+
+    protected function pendingGames(): Collection
+    {
+        // Filter before the shared dispatch limit; future fixtures have no box scores yet.
+        return parent::pendingGames()
+            ->whereIn('status', [...GameData::finalStatuses(), ...GameData::inProgressStatuses()])
+            ->values();
+    }
 
     protected function whereMissingDetails($query, string $gameModel): void
     {

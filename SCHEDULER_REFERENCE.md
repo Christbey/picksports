@@ -146,7 +146,7 @@ An explicitly empty core play feed (zero count, pages, page index, and items) is
 
 ### WCBB
 
-Detail sweeps recover missing player or team box scores and missing final scores. WCBB play ingestion is disabled, so an absent play feed does not make a complete box score pending again. The existing seven-day sweep horizon and batch limits remain in effect; older source gaps require a bounded, explicit recovery before metrics are recalculated. A partial schedule score cannot clear or mix a previously observed final score pair; a complete observed pair can still correct it.
+Detail sweeps recover missing player or team box scores and missing final scores. Sweep eligibility is limited to observed active/final statuses before the dispatch limit; scheduled, postponed and canceled fixtures do not consume the newest-first budget. An explicit event-ID import retains its existing independent operator path. WCBB play ingestion is disabled, so an absent play feed does not make a complete box score pending again. The existing seven-day sweep horizon and batch limits remain in effect; older source gaps require a bounded, explicit recovery before metrics are recalculated. A partial schedule score cannot clear or mix a previously observed final score pair; a complete observed pair can still correct it.
 
 - Active October–April, with ending-year seasons, worker-dispatched daily scoreboard imports, and the same five-minute pregame coverage check.
 

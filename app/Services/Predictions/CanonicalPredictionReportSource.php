@@ -4,6 +4,7 @@ namespace App\Services\Predictions;
 
 use App\DataTransferObjects\ESPN\GameData;
 use App\Services\Api\V2\CanonicalSportPredictionQuery;
+use App\Services\CBB\Predictions\CbbEvaluationIdentityAdjudication;
 use App\Services\Predictions\Basketball\BasketballBacktestForecastSource;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
@@ -60,7 +61,14 @@ class CanonicalPredictionReportSource
                     : CanonicalPredictionEvaluator::SCORING_VERSION)
                 ->whereHas('eventResult', fn ($result) => $result->where('status', 'official')
                     ->whereColumn('sport_event_results.home_score', $sport.'_games.home_score')
-                    ->whereColumn('sport_event_results.away_score', $sport.'_games.away_score')));
+                    ->whereColumn('sport_event_results.away_score', $sport.'_games.away_score')
+                    ->when($sport === 'cbb', fn ($current) => $current
+                        ->where(function ($cases): void {
+                            $cases->whereNotIn('sport_event_results.sport_event_id', app(CbbEvaluationIdentityAdjudication::class)->equivalentEventIds())
+                                ->orWhere(function ($case): void {
+                                    app(CbbEvaluationIdentityAdjudication::class)->constrainEvaluationResult($case);
+                                });
+                        }))));
     }
 
     /** Preserve the existing report cohort while requiring selected current evaluations. */

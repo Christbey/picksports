@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\CachesJsonArrayCasts;
+use App\Services\CBB\Predictions\CbbEvaluationIdentityAdjudication;
 use App\Support\Models\GuardsCoreEvidenceMutations;
 use App\Support\SportCatalog;
 use Database\Factories\CanonicalPredictionFactory;
@@ -302,9 +303,9 @@ class CanonicalPrediction extends Model
     }
 
     /** Keep frozen CBB selections from being relabelled by mutable matchup slots. */
-    public function scopeMatchingCbbIdentity(Builder $query): void
+    public function scopeMatchingCbbIdentity(Builder $query, bool $adjudications = false): void
     {
-        $query->where(function (Builder $identity): void {
+        $query->where(function (Builder $identity) use ($adjudications): void {
             $identity->where('predictions.sport', '!=', 'cbb')
                 ->orWhere('predictions.phase', '!=', 'pregame')
                 ->orWhereHas('calculationRun.inputSnapshot', function (Builder $snapshot): void {
@@ -313,6 +314,9 @@ class CanonicalPrediction extends Model
                             ->whereColumn('event_input_snapshots.inputs->away->team_id', 'cbb_games.away_team_id');
                     });
                 });
+            if ($adjudications) {
+                app(CbbEvaluationIdentityAdjudication::class)->extendIdentityQuery($identity);
+            }
         });
     }
 

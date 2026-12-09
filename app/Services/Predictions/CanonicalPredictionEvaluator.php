@@ -8,6 +8,7 @@ use App\Models\PredictionEvaluation;
 use App\Models\PredictionMarket;
 use App\Models\SportEvent;
 use App\Models\SportEventResult;
+use App\Services\CBB\Predictions\CbbEvaluationIdentityAdjudication;
 use App\Services\CBB\Predictions\CbbForecastResultIdentity;
 use App\Services\CBB\Predictions\CbbPregameMarketSnapshot;
 use App\Services\CFB\Predictions\CfbCandidateReview;
@@ -72,6 +73,7 @@ class CanonicalPredictionEvaluator
                 'result' => $result->result_hash,
                 'scoring_version' => $scoringVersion,
                 ...($prediction->sport === 'cfb' ? ['cfb_comparison' => $metrics['market_comparison']['cfb_comparison']] : []),
+                ...isset($metrics['market_comparison']['identity_adjudication']) ? ['identity_adjudication' => $metrics['market_comparison']['identity_adjudication']] : [],
             ]);
 
             $existing = PredictionEvaluation::query()
@@ -79,6 +81,11 @@ class CanonicalPredictionEvaluator
                 ->lockForUpdate()->first();
 
             if ($existing !== null) {
+                $this->sealCbbIdentity($prediction, $result, $metrics);
+                if (isset($metrics['market_comparison']['identity_adjudication'])) {
+                    $this->sealAdjudicatedEvaluation($existing);
+                }
+
                 return $existing;
             }
 
@@ -87,7 +94,7 @@ class CanonicalPredictionEvaluator
                 ->orderByDesc('evaluation_revision')
                 ->lockForUpdate()->first();
 
-            return PredictionEvaluation::query()->create([
+            $evaluation = PredictionEvaluation::query()->create([
                 'canonical_prediction_id' => $prediction->getKey(),
                 'sport_event_id' => $prediction->sport_event_id,
                 'sport_event_result_id' => $result->getKey(),
@@ -108,6 +115,12 @@ class CanonicalPredictionEvaluator
                 'market_comparison' => $metrics['market_comparison'],
                 'evaluated_at' => now(),
             ]);
+            $this->sealCbbIdentity($prediction, $result, $metrics);
+            if (isset($metrics['market_comparison']['identity_adjudication'])) {
+                $this->sealAdjudicatedEvaluation($evaluation);
+            }
+
+            return $evaluation;
         });
     }
 
@@ -126,22 +139,100 @@ class CanonicalPredictionEvaluator
         (new \Illuminate\Database\Eloquent\Collection($nfl->all()))->loadMissing('calculationRun.inputSnapshot');
         $evaluations = PredictionEvaluation::query()->whereIn('canonical_prediction_id', $predictions->pluck('id'))
             ->whereIn('sport_event_result_id', $results->pluck('id'))
-            ->get(['canonical_prediction_id', 'sport_event_result_id', 'scoring_version'])
+            ->get(['canonical_prediction_id', 'sport_event_result_id', 'scoring_version', 'market_comparison'])
             ->keyBy(fn ($evaluation) => $evaluation->canonical_prediction_id.':'.$evaluation->sport_event_result_id.':'.$evaluation->scoring_version);
         $byEvent = $results->keyBy('sport_event_id');
 
         return $predictions->filter(function ($prediction) use ($evaluations, $byEvent): bool {
             $result = $byEvent->get($prediction->sport_event_id);
 
-            return $result !== null && $evaluations->has($prediction->id.':'.$result->id.':'.$this->scoringVersion($prediction));
+            if ($result === null || ! $evaluations->has($prediction->id.':'.$result->id.':'.$this->scoringVersion($prediction))) {
+                return false;
+            }
+            if ($prediction->sport === 'cbb') {
+                try {
+                    $identity = app(CbbForecastResultIdentity::class)->scores($prediction, $result);
+                    $proof = $identity['identity_adjudication'] ?? null;
+                    $evaluation = $evaluations->get($prediction->id.':'.$result->id.':'.$this->scoringVersion($prediction));
+                    if ($proof !== null && $this->hasher->hash($proof) !== $this->hasher->hash($evaluation->market_comparison['identity_adjudication'] ?? [])) {
+                        return false;
+                    }
+                } catch (\Throwable) {
+                    return false;
+                }
+            }
+
+            return true;
         })->pluck('id')->values();
+    }
+
+    /** Callback-free final new-grade barrier; exact types/list order, unordered JSON object keys only. */
+    private function sealAdjudicatedEvaluation(PredictionEvaluation $evaluation): void
+    {
+        $c = $evaluation->getConnection();
+        $pdo = $c->getRawPdo();
+        if (! $pdo instanceof \PDO || ! $pdo->inTransaction() || $c->transactionLevel() < 1
+            || ($c->getRawReadPdo() !== null && $c->getRawReadPdo() !== $pdo)) {
+            throw new PredictionLifecycleException('Adjudicated evaluation owner changed.');
+        }
+        $q = $pdo->prepare('SELECT * FROM prediction_evaluations WHERE id=? LIMIT 2');
+        $q->execute([$evaluation->id]);
+        $rows = $q->fetchAll(\PDO::FETCH_ASSOC);
+        $expected = $evaluation->getRawOriginal();
+        if (count($rows) !== 1 || array_diff_key($rows[0], $expected) !== []) {
+            throw new PredictionLifecycleException('Adjudicated evaluation row shape changed.');
+        }
+        foreach ($expected as $field => $value) {
+            $actual = $rows[0][$field] ?? null;
+            if (in_array($field, ['actuals', 'errors', 'market_comparison'], true)) {
+                $value = $this->storedEvaluationJson($value);
+                $actual = $this->storedEvaluationJson($actual);
+            }
+            if ($actual !== $value) {
+                throw new PredictionLifecycleException('Adjudicated evaluation postimage changed.');
+            }
+        }
+    }
+
+    private function storedEvaluationJson(?string $value): string
+    {
+        $sort = function ($v, int $depth = 0) use (&$sort) {
+            if ($depth > 64) {
+                throw new PredictionLifecycleException('Evaluation JSON depth exceeded.');
+            }
+            if ($v instanceof \stdClass) {
+                $properties = get_object_vars($v);
+                ksort($properties, SORT_STRING);
+                $v = new \stdClass;
+                foreach ($properties as $key => $child) {
+                    $v->{$key} = $sort($child, $depth + 1);
+                }
+            } elseif (is_array($v)) {
+                $v = array_map(fn ($child) => $sort($child, $depth + 1), $v);
+            }
+
+            return $v;
+        };
+
+        return serialize($sort($value === null ? null : json_decode($value, false, 64, JSON_THROW_ON_ERROR)));
+    }
+
+    private function sealCbbIdentity(CanonicalPrediction $prediction, SportEventResult $result, array $metrics): void
+    {
+        $expected = $metrics['market_comparison']['identity_adjudication'] ?? null;
+        if ($expected !== null) {
+            $actual = app(CbbEvaluationIdentityAdjudication::class)->equivalent($prediction, $result, true);
+            if ($actual !== $expected) {
+                throw new PredictionLifecycleException('Evaluation identity authority changed before commit.');
+            }
+        }
     }
 
     /** @return array{actuals:array<string,mixed>,errors:array<string,mixed>,market_comparison:array<string,mixed>} */
     private function score(CanonicalPrediction $prediction, SportEventResult $result): array
     {
         $identity = $prediction->sport === 'cbb'
-            ? app(CbbForecastResultIdentity::class)->scores($prediction, $result)
+            ? app(CbbForecastResultIdentity::class)->scores($prediction, $result, true)
             : ['home_score' => $result->home_score, 'away_score' => $result->away_score];
         $homeScore = $identity['home_score'];
         $awayScore = $identity['away_score'];
@@ -202,6 +293,10 @@ class CanonicalPredictionEvaluator
                 'approval_status' => 'tracking_only'];
         }
 
+        if (isset($identity['identity_adjudication'])) {
+            $marketComparison['identity_adjudication'] = $identity['identity_adjudication'];
+        }
+
         $teamErrors = [];
         foreach (['home' => $homeScore, 'away' => $awayScore] as $side => $score) {
             $market = $prediction->markets->first(fn ($m) => $m->market_type === 'team_total' && $m->selection === $side);
@@ -215,7 +310,8 @@ class CanonicalPredictionEvaluator
 
         return [
             'actuals' => [
-                ...($prediction->sport === 'cbb' ? ['home_team_id' => $identity['home_team_id'], 'away_team_id' => $identity['away_team_id']] : []),
+                ...($prediction->sport === 'cbb' ? ['home_team_id' => $identity['home_team_id'], 'away_team_id' => $identity['away_team_id'],
+                    ...isset($identity['identity_adjudication']) ? ['actual_home_team_id' => $identity['actual_home_team_id'], 'actual_away_team_id' => $identity['actual_away_team_id']] : []] : []),
                 'home_score' => $homeScore,
                 'away_score' => $awayScore,
                 'home_margin' => $actualHomeMargin,

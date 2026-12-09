@@ -14,6 +14,7 @@ use App\Models\SportEvent;
 use App\Models\SportEventResult;
 use App\Models\WCBB\Game as WcbbGame;
 use App\Models\WNBA\Game as WnbaGame;
+use App\Services\CBB\Predictions\CbbEvaluationIdentityAdjudication;
 use App\Services\NFL\Predictions\NflCanonicalPregameEvidenceBoundary;
 use App\Support\Sports\CanonicalEventStart;
 use Carbon\CarbonImmutable;
@@ -89,12 +90,12 @@ class CanonicalTeamGameEvaluator
             if ($eligible->isEmpty()) {
                 continue;
             }
-            $predictions = CanonicalPrediction::query()->select(['predictions.id', 'predictions.sport_event_id', 'predictions.sport', 'predictions.calculation_run_id'])
+            $predictions = CanonicalPrediction::query()->select(['predictions.id', 'predictions.sport_event_id', 'predictions.sport', 'predictions.calculation_run_id', 'predictions.publication_state', 'predictions.phase'])
                 ->join('sport_events', 'sport_events.id', '=', 'predictions.sport_event_id')
                 ->whereIn('predictions.sport_event_id', $eligible->keys())->where('predictions.sport', $sport)
                 ->where('predictions.id', function ($query) use ($sport): void {
                     $query->from('predictions as candidate')->select('candidate.id')->whereColumn('candidate.sport_event_id', 'predictions.sport_event_id')
-                        ->where('candidate.sport', $sport)->where('candidate.phase', 'pregame')->whereIn('candidate.publication_state', ['published', 'superseded'])
+                        ->where('candidate.sport', $sport)->where('candidate.phase', 'pregame')->whereIn('candidate.publication_state', $sport === 'cbb' ? ['published', 'superseded', 'withdrawn'] : ['published', 'superseded'])
                         ->whereNotNull('candidate.published_at')->whereColumn('candidate.published_at', '<=', 'sport_events.starts_at')
                         ->when($sport === 'nfl', fn ($query) => app(NflCanonicalPregameEvidenceBoundary::class)->apply($query, 'candidate'))
                         ->orderByDesc('candidate.revision')->limit(1);
@@ -107,6 +108,11 @@ class CanonicalTeamGameEvaluator
             $current = $this->evaluator->currentEvaluationPredictionIds($predictions, $results);
             $results = $results->keyBy('sport_event_id');
             foreach ($predictions as $prediction) {
+                if ($sport === 'cbb' && $prediction->publication_state === 'withdrawn') {
+                    app(CbbEvaluationIdentityAdjudication::class)->withdrawn($prediction);
+
+                    continue;
+                }
                 $game = $eligible->get($prediction->sport_event_id);
                 $result = $results->get($prediction->sport_event_id);
                 if ($result === null || $result->status !== 'official' || $result->home_score !== (int) $game->home_score
@@ -124,6 +130,26 @@ class CanonicalTeamGameEvaluator
 
     private function predictionForGame(Model $game, string $sport): ?CanonicalPrediction
     {
+        $candidate = $this->selectedForGame($game, $sport);
+        if ($sport === 'cbb' && $candidate?->publication_state === 'withdrawn') {
+            app(CbbEvaluationIdentityAdjudication::class)->withdrawn($candidate);
+
+            return null;
+        }
+
+        return $candidate;
+    }
+
+    public function reviewedUngradable(Model $game): ?array
+    {
+        $candidate = $this->selectedForGame($game, 'cbb');
+
+        return $candidate?->publication_state === 'withdrawn'
+            ? app(CbbEvaluationIdentityAdjudication::class)->withdrawn($candidate) : null;
+    }
+
+    private function selectedForGame(Model $game, string $sport): ?CanonicalPrediction
+    {
         $event = $this->eligibleEvent($game, $sport);
         if ($event === null) {
             return null;
@@ -137,7 +163,7 @@ class CanonicalTeamGameEvaluator
             ->where('sport_event_id', $event->getKey())
             ->where('sport', $sport)
             ->where('phase', 'pregame')
-            ->whereIn('publication_state', ['published', 'superseded'])
+            ->whereIn('publication_state', $sport === 'cbb' ? ['published', 'superseded', 'withdrawn'] : ['published', 'superseded'])
             ->whereNotNull('published_at')
             ->where('published_at', '<=', $start)
             ->when($sport === 'nfl', fn ($query) => app(NflCanonicalPregameEvidenceBoundary::class)->apply($query))

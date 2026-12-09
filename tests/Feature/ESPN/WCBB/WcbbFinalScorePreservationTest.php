@@ -18,7 +18,7 @@ beforeEach(function () {
     $this->home = Team::factory()->create(['espn_id' => '99101']);
     $this->away = Team::factory()->create(['espn_id' => '99102']);
     $this->game = Game::factory()->create(['espn_event_id' => '409995201', 'home_team_id' => $this->home->id,
-        'away_team_id' => $this->away->id, 'season' => 2027, 'status' => 'STATUS_FINAL', 'home_score' => 70, 'away_score' => 60]);
+        'away_team_id' => $this->away->id, 'season' => 2027, 'season_type' => 2, 'status' => 'STATUS_FINAL', 'home_score' => 70, 'away_score' => 60]);
 });
 
 function wcbbScorePayload(mixed $home, mixed $away, string $status = 'STATUS_FINAL'): array
@@ -117,3 +117,79 @@ it('retains the known full-time pair when a summary omits the scores', function 
     wcbbScoreDetails(wcbbScorePayload(null, null, 'STATUS_FULL_TIME'));
     expect($this->game->fresh()->home_score)->toBe(70)->and($this->game->fresh()->away_score)->toBe(60);
 });
+
+it('refuses a complete final pair with missing or mismatched summary identity before child stats and rolls back the source mutation', function (string $mutation) {
+    $payload = wcbbScorePayload('71', '61');
+    $payload['competitions'][0]['neutralSite'] = true;
+    match ($mutation) {
+        'event_missing' => $payload['id'] = null,
+        'season_missing' => $payload['season'] = null,
+        'season_wrong' => $payload['season']['year'] = 2026,
+        'season_float' => $payload['season']['year'] = 2027.0,
+        'type_wrong' => $payload['season']['type'] = 3,
+        'type_malformed' => $payload['season']['type'] = 'regular',
+        'home_wrong' => $payload['competitions'][0]['competitors'][0]['team']['id'] = '99103',
+        'sides_swapped' => $payload['competitions'][0]['competitors'] = [
+            ['homeAway' => 'home', 'team' => ['id' => '99102'], 'score' => '71'],
+            ['homeAway' => 'away', 'team' => ['id' => '99101'], 'score' => '61'],
+        ],
+        'duplicate_side' => $payload['competitions'][0]['competitors'][1]['homeAway'] = 'home',
+        'missing_team' => $payload['competitions'][0]['competitors'][0]['team'] = [],
+        'competition_missing' => $payload['competitions'][0]['id'] = null,
+        'competition_wrong' => $payload['competitions'][0]['id'] = '409995202',
+        'extra_competition' => $payload['competitions'][] = $payload['competitions'][0],
+        'extra_competitor' => $payload['competitions'][0]['competitors'][] = ['homeAway' => 'away', 'team' => ['id' => '99102'], 'score' => '61'],
+    };
+    $provider = Mockery::mock(EspnService::class);
+    $provider->shouldReceive('getGame')->once()->with('409995201')->andReturn(['header' => $payload]);
+    $players = Mockery::mock(SyncPlayerStats::class);
+    $teams = Mockery::mock(SyncTeamStats::class);
+    $plays = Mockery::mock(SyncPlays::class);
+    foreach ([$players, $teams, $plays] as $child) {
+        $child->shouldNotReceive('execute');
+    }
+    $before = DB::table('wcbb_games')->where('id', $this->game->id)->first();
+    $events = DB::table('sport_events')->orderBy('id')->get()->all();
+    expect(fn () => (new SyncGameDetails($provider, $players, $teams, $plays))->execute('409995201'))
+        ->toThrow(InvalidArgumentException::class, 'WCBB final summary identity does not match the current game.');
+    expect(DB::table('wcbb_games')->where('id', $this->game->id)->first())->toEqual($before)
+        ->and(DB::table('sport_events')->orderBy('id')->get()->all())->toEqual($events);
+    Http::assertNothingSent();
+})->with(['event_missing', 'season_missing', 'season_wrong', 'season_float', 'type_wrong', 'type_malformed', 'home_wrong', 'sides_swapped', 'duplicate_side', 'missing_team', 'competition_missing', 'competition_wrong', 'extra_competition', 'extra_competitor']);
+
+it('binds final scores to the current locked season and current team provider identity after acquisition', function (string $drift) {
+    $payload = wcbbScorePayload('71', '61');
+    $onFetch = function () use ($drift) {
+        if ($drift === 'team_provider') {
+            DB::table('wcbb_teams')->where('id', $this->home->id)->update(['espn_id' => '99103']);
+        } elseif ($drift === 'season') {
+            DB::table('wcbb_games')->where('id', $this->game->id)->update(['season' => 2026]);
+        } elseif ($drift === 'type') {
+            DB::table('wcbb_games')->where('id', $this->game->id)->update(['season_type' => 3]);
+        } else {
+            DB::table('wcbb_games')->where('id', $this->game->id)->update(['home_team_id' => $this->away->id, 'away_team_id' => $this->home->id]);
+        }
+    };
+    expect(fn () => wcbbScoreDetails($payload, $onFetch))->toThrow(InvalidArgumentException::class, 'WCBB final summary identity does not match the current game.');
+    expect($this->game->fresh()->home_score)->toBe(70)->and($this->game->fresh()->away_score)->toBe(60);
+})->with(['team_provider', 'season', 'type', 'sides']);
+
+it('requires identity for a complete live observation applied to a stored final but preserves ordinary live updates', function (bool $storedFinal) {
+    $this->game->update(['status' => $storedFinal ? 'STATUS_FINAL' : 'STATUS_IN_PROGRESS']);
+    $payload = wcbbScorePayload('0', '0', 'STATUS_IN_PROGRESS');
+    unset($payload['season']);
+    if ($storedFinal) {
+        expect(fn () => wcbbScoreDetails($payload))->toThrow(InvalidArgumentException::class);
+        expect($this->game->fresh()->home_score)->toBe(70)->and($this->game->fresh()->away_score)->toBe(60);
+    } else {
+        wcbbScoreDetails($payload);
+        expect($this->game->fresh()->home_score)->toBe(0)->and($this->game->fresh()->away_score)->toBe(0);
+    }
+})->with([true, false]);
+
+it('allows a fully identified final score recovery for a missing stored pair and for a new final transition', function (string $previousStatus) {
+    $this->game->update(['status' => $previousStatus, 'home_score' => null, 'away_score' => null]);
+    wcbbScoreDetails(wcbbScorePayload('71', '61'));
+    expect($this->game->fresh()->home_score)->toBe(71)->and($this->game->fresh()->away_score)->toBe(61)
+        ->and($this->game->fresh()->status)->toBe('STATUS_FINAL');
+})->with(['STATUS_FINAL', 'STATUS_SCHEDULED', 'STATUS_IN_PROGRESS']);

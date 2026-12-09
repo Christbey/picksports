@@ -9,7 +9,7 @@ use App\Models\SportEventResult;
 class CbbForecastResultIdentity
 {
     /** @return array{home_score:int,away_score:int,home_team_id:int,away_team_id:int} */
-    public function scores(CanonicalPrediction $prediction, SportEventResult $result): array
+    public function scores(CanonicalPrediction $prediction, SportEventResult $result, bool $current = false): array
     {
         $inputs = (array) $prediction->calculationRun?->inputSnapshot?->inputs;
         $home = (int) data_get($inputs, 'home.team_id');
@@ -41,6 +41,13 @@ class CbbForecastResultIdentity
         if ($home === $resultAway && $away === $resultHome) {
             return ['home_score' => $result->away_score, 'away_score' => $result->home_score,
                 'home_team_id' => $home, 'away_team_id' => $away];
+        }
+
+        $proof = app(CbbEvaluationIdentityAdjudication::class)->equivalent($prediction, $result, $current);
+        if ($proof !== null) {
+            return ['home_score' => $result->home_score, 'away_score' => $result->away_score,
+                'home_team_id' => $home, 'away_team_id' => $away, 'identity_adjudication' => $proof,
+                'actual_home_team_id' => $resultHome, 'actual_away_team_id' => $resultAway];
         }
 
         throw new PredictionLifecycleException('CBB result participants differ from the frozen forecast; evaluation held.');

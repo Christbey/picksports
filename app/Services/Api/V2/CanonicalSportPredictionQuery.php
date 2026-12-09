@@ -144,7 +144,7 @@ class CanonicalSportPredictionQuery
             ->when($sport === 'cfb', fn (Builder $query) => $query->with(
                 ['sportEvent.cfbGame.latestLiveSnapshot:cfb_live_prediction_snapshots.id,cfb_live_prediction_snapshots.game_id,status,projection,observed_at', 'sportEvent.cfbGame.weather']
             ))
-            ->matchingCbbIdentity()
+            ->matchingCbbIdentity($sport === 'cbb')
             ->when($sport === 'wcbb', fn (Builder $query) => $query->with('trackedWcbbSpread'))
             ->when($sport === 'mlb', function (Builder $query): void {
                 MlbGameStart::known($query, 'mlb_games');

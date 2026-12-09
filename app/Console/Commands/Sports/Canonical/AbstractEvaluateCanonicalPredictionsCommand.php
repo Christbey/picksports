@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands\Sports\Canonical;
 
+use App\Models\CBB\Game;
+use App\Services\Predictions\CanonicalTeamGameEvaluator;
 use Illuminate\Console\Command;
 
 abstract class AbstractEvaluateCanonicalPredictionsCommand extends Command
@@ -25,15 +27,27 @@ abstract class AbstractEvaluateCanonicalPredictionsCommand extends Command
         $evaluated = 0;
         $skipped = 0;
         $failures = 0;
+        $reviewedUngradable = 0;
         foreach ($query->get() as $game) {
             try {
-                $evaluator->execute($game) === null ? $skipped++ : $evaluated++;
+                if ($evaluator->execute($game) === null) {
+                    if ($game instanceof Game && app(CanonicalTeamGameEvaluator::class)->reviewedUngradable($game) !== null) {
+                        $reviewedUngradable++;
+                    }
+                    $skipped++;
+                } else {
+                    $evaluated++;
+                }
             } catch (\Throwable $exception) {
                 $failures++;
                 $this->error("Game {$game->getKey()}: {$exception->getMessage()}");
             }
         }
         $this->info("Canonical {$this->sportLabel()} evaluation complete: {$evaluated} evaluated, {$skipped} skipped, {$failures} failed.");
+
+        if ($reviewedUngradable > 0) {
+            $this->info("{$reviewedUngradable} reviewed withdrawn/ungradable forecasts (included in skipped; not graded).");
+        }
 
         return $failures === 0 ? self::SUCCESS : self::FAILURE;
     }

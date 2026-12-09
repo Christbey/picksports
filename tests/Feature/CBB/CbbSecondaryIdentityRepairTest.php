@@ -217,9 +217,15 @@ it('seals after wildcard committing listeners instead of trusting class listener
 });
 
 it('does not roll back a foreign PDO swapped by a committing callback', function () {
+    $connection = DB::connection();
+    $captured = $connection->getPdo();
+    $defaultName = DB::getDefaultConnection();
+    $peerName = 'cbb_secondary_foreign_owner_feature';
     if (DB::getDriverName() === 'mysql') {
         Team::factory()->create(['id' => 99999, 'espn_id' => '999999']);
-        $foreign = DB::build(DB::connection()->getConfig())->getPdo();
+        $foreign = DB::build([...$connection->getConfig(), 'name' => $peerName])->getPdo();
+        expect(DB::getDefaultConnection())->toBe($defaultName)->and(DB::connection())->toBe($connection)
+            ->and(DB::connection()->getRawPdo())->toBe($captured)->and($foreign)->not->toBe($captured);
         $foreign->beginTransaction();
         $foreign->exec("UPDATE cbb_teams SET mascot='foreign-marker' WHERE id=99999");
         $markerCountSql = "SELECT COUNT(*) FROM cbb_teams WHERE id=99999 AND mascot='foreign-marker'";
@@ -230,8 +236,6 @@ it('does not roll back a foreign PDO swapped by a committing callback', function
         $foreign->exec('INSERT INTO marker VALUES(7)');
         $markerCountSql = 'SELECT COUNT(*) FROM marker';
     }
-    $connection = DB::connection();
-    $captured = $connection->getPdo();
     $plan = $this->repair->inspect();
     $original = $connection->getEventDispatcher();
     $dispatcher = clone $original;
@@ -252,6 +256,9 @@ it('does not roll back a foreign PDO swapped by a committing callback', function
         $connection->setEventDispatcher($original);
         $foreign->rollBack();
         $connection->setPdo($captured);
+        DB::purge($peerName);
+        expect(DB::getDefaultConnection())->toBe($defaultName)->and(DB::connection())->toBe($connection)
+            ->and(DB::connection()->getRawPdo())->toBe($captured);
     }
 });
 

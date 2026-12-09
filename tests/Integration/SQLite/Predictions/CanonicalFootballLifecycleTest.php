@@ -36,6 +36,7 @@ use App\Services\NFL\Predictions\NflCalculationReleaseRegistrar;
 use App\Services\NFL\Predictions\NflCanonicalCutoverReadinessService;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
 use App\Services\OddsApi\GameOddsSnapshotRecorder;
+use App\Services\Predictions\CanonicalPayloadHasher;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -202,6 +203,7 @@ function prepareNflCanonicalReadinessFixture(array $fixture): void
         'captured_at' => now()->toIso8601String(), 'model_version' => 'fixture-recommendation-v1',
         'outputs' => ['predicted_spread' => 6.5, 'predicted_total' => 45.0, 'win_probability' => 0.65],
         'configuration' => ['minimum_spread_edge' => 2.0, 'moneyline_play_enabled' => false],
+        'configuration_hash' => app(CanonicalPayloadHasher::class)->hash(['minimum_spread_edge' => 2.0, 'moneyline_play_enabled' => false]),
         'model_metadata' => ['true_epa' => ['enabled' => true, 'applied' => true, 'reason' => 'applied'],
             'analysis_layer' => ['applied' => true, 'eligibility' => ['status' => 'candidate', 'eligible' => true, 'data_reasons' => []]]],
     ]);

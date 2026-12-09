@@ -26,6 +26,7 @@ use Tests\TestCase;
 // Keep their paths and identities; never unwind a test wrapper to simulate transaction ownership.
 $standaloneProducerFiles = [
     'Feature/CBB/CbbOddsIdentityCommitTest.php',
+    'Feature/CBB/CbbSecondaryIdentityRepairTest.php',
     'Feature/CBB/CbbEvaluationIdentityAdjudicationTest.php',
     'Feature/CFB/CfbFinalTeamRepairTest.php',
     'Feature/CFB/CfbPlayerCreditOperatorTest.php',

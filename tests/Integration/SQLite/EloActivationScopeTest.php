@@ -298,12 +298,28 @@ it('round trips the actual unfrozen managed NBA full-model hash without losing s
             ->toBe($original->$field->utc()->format('Y-m-d\TH:i:s.u\Z'));
     }
     expect($restored->inputs)->toBe($snapshot->inlineInputs())
-        ->and($restored->sourceTimestamps)->toBe($original->sourceTimestamps)
-        ->and($restored->metadata)->toBe($original->metadata)
+        ->and(establishedBasketballJsonOrder($restored->sourceTimestamps))->toBe(establishedBasketballJsonOrder($original->sourceTimestamps))
+        ->and(establishedBasketballJsonOrder($restored->metadata))->toBe(establishedBasketballJsonOrder($original->metadata))
         ->and($restored->sqlClockToken)->toBeNull()
         ->and($original->sqlClockToken)->toBeInstanceOf(EloSqlClockToken::class)
         ->and($snapshot->fresh()->content_hash)->toBe($originalClockHash);
 });
+
+/** Native JSON object key order is immaterial; scalar types and list order remain exact. */
+function establishedBasketballJsonOrder(mixed $value): mixed
+{
+    if (! is_array($value)) {
+        return $value;
+    }
+    foreach ($value as $key => $item) {
+        $value[$key] = establishedBasketballJsonOrder($item);
+    }
+    if (! array_is_list($value)) {
+        ksort($value, SORT_STRING);
+    }
+
+    return $value;
+}
 
 /** Synthetic transport evidence only; full managed NBA admission is exercised separately above. */
 function establishedBasketballClockTransport(string $sport, bool $managed = true): EventInputSnapshotData
@@ -380,8 +396,8 @@ it('preserves original established basketball transport instants through native 
             ->toBe($original->$field->utc()->format('Y-m-d\TH:i:s.u\Z'));
     }
     expect($stored->fresh()->getAttributes())->toBe($before)
-        ->and($restored->inputs)->toBe($original->inputs)
-        ->and($restored->metadata)->toBe($original->metadata)
+        ->and(establishedBasketballJsonOrder($restored->inputs))->toBe(establishedBasketballJsonOrder($original->inputs))
+        ->and(establishedBasketballJsonOrder($restored->metadata))->toBe(establishedBasketballJsonOrder($original->metadata))
         ->and($restored->sqlClockToken)->toBeNull();
     app(EloSqlClockPolicy::class)->assertUnchanged($original->sqlClockToken, DB::connection());
 })->with([['nba', 'UTC'], ['nba', 'America/Chicago'], ['cbb', 'UTC'], ['cbb', 'America/Chicago'], ['wcbb', 'UTC'], ['wcbb', 'America/Chicago']]);
@@ -521,3 +537,14 @@ it('preserves a genuinely pre-envelope fractional snapshot while refusing to inf
     expect($legacy->fresh()->getAttributes())->toBe($before)
         ->and(EventInputSnapshot::count())->toBe(2);
 })->with(['nba', 'cbb', 'wcbb']);
+
+it('compares native JSON object order without coercing scalar types or reordering lists', function (): void {
+    expect(establishedBasketballJsonOrder(['z' => ['b' => false, 'a' => null], 'a' => [1, '1']]))
+        ->toBe(establishedBasketballJsonOrder(['a' => [1, '1'], 'z' => ['a' => null, 'b' => false]]));
+    foreach ([[1, '1'], [1, 1.0], [false, 0], [null, 0], [[1, 2], [2, 1]]] as [$left, $right]) {
+        expect(establishedBasketballJsonOrder(['value' => $left]))
+            ->not->toBe(establishedBasketballJsonOrder(['value' => $right]));
+    }
+    expect(bin2hex(pack('E', establishedBasketballJsonOrder(['zero' => -0.0])['zero'])))
+        ->toBe(bin2hex(pack('E', -0.0)));
+});

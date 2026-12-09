@@ -16,12 +16,12 @@ use Illuminate\Support\Facades\DB;
 function cbbSecondaryFixture(): CbbSecondaryIdentityRepair
 {
     foreach ([135, 31, 72, 98] as $id) {
-        Team::factory()->create(['id' => $id]);
+        Team::factory()->create(['id' => $id, 'espn_id' => [135 => '96', 31 => '2803', 72 => '150', 98 => '61'][$id]]);
     }
     foreach ([[16372, 8363, '401921806', 135, 31, '00:30:00'], [16383, 8374, '401906786', 72, 98, '02:00:00']] as [$event, $id, $espn, $home, $away, $time]) {
         SportEvent::factory()->create(['id' => $event, 'sport' => 'cbb', 'season' => 2027, 'starts_at' => '2026-12-08 '.($id === 8363 ? '18:30:00' : '20:00:00')]);
         Game::factory()->create(['id' => $id, 'sport_event_id' => $event, 'season' => 2027, 'espn_event_id' => $espn, 'home_team_id' => $home, 'away_team_id' => $away,
-            'game_date' => '2026-12-09', 'game_time' => $time, 'odds_api_event_id' => config('cbb_secondary_identity_repair.provider_event_id')]);
+            'espn_uid' => 's:40~l:41~e:'.$espn, 'game_date' => '2026-12-09', 'game_time' => $time, 'odds_api_event_id' => config('cbb_secondary_identity_repair.provider_event_id')]);
         SportEventProviderMapping::create(['sport_event_id' => $event, 'provider' => 'espn', 'provider_event_id' => $espn, 'provider_uid' => 's:40~l:41~e:'.$espn]);
     }
     SportEventProviderMapping::forceCreate(['id' => 32073, 'sport_event_id' => 16372, 'provider' => 'odds_api', 'provider_event_id' => config('cbb_secondary_identity_repair.provider_event_id')]);

@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\CBB\Game;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
@@ -97,4 +98,73 @@ it('refuses a genuinely committed independent mapping preimage drift before any 
     expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class)
         ->and($this->peer->table('cbb_games')->find(8363)->odds_data)->not->toBeNull()
         ->and($this->peer->table('command_heartbeats')->count())->toBe(0);
+});
+
+it('overrides pending NEXT RC with its own RR and holds the real global secondary-alias index gap', function () {
+    $other = Game::factory()->create(['id' => 90000, 'home_team_id' => 135, 'away_team_id' => 31, 'espn_event_id' => '401999997', 'odds_api_event_id' => null]);
+    $plan = $this->repair->inspect();
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $pdo->exec('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+    expect($connection->selectOne('SELECT @@session.transaction_isolation isolation_level')->isolation_level)->toBe('REPEATABLE-READ');
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $checked = false;
+    $dispatcher->listen(QueryExecuted::class, function (QueryExecuted $event) use (&$checked, $pdo, $other) {
+        if ($checked || $event->connection !== DB::connection() || ! str_contains(strtolower($event->sql), 'select id from cbb_games where odds_api_event_id=') || ! str_contains(strtolower($event->sql), 'for update')) {
+            return;
+        }
+        $checked = true;
+        $rows = $pdo->query("SELECT t.ISOLATION_LEVEL,t.AUTOCOMMIT FROM performance_schema.events_transactions_current t JOIN performance_schema.threads c ON c.THREAD_ID=t.THREAD_ID WHERE c.PROCESSLIST_ID=CONNECTION_ID() AND t.STATE='ACTIVE' AND t.END_EVENT_ID IS NULL")->fetchAll(PDO::FETCH_ASSOC);
+        expect($rows)->toHaveCount(1)->and($rows[0]['ISOLATION_LEVEL'])->toBe('REPEATABLE READ')->and($rows[0]['AUTOCOMMIT'])->toBe('NO');
+        $blocked = false;
+        try {
+            $this->peer->table('cbb_games')->where('id', $other->id)->update(['odds_api_event_id' => config('cbb_secondary_identity_repair.provider_event_id')]);
+        } catch (QueryException $error) {
+            $blocked = (int) ($error->errorInfo[1] ?? 0) === 1205;
+        }
+        expect($blocked)->toBeTrue();
+    });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        expect($this->repair->apply($plan, $plan['fingerprint'])['outcome'])->toBe('applied')->and($checked)->toBeTrue();
+    } finally {
+        $connection->setEventDispatcher($original);
+    }
+    expect($this->peer->table('cbb_games')->find(90000)->odds_api_event_id)->toBeNull();
+});
+
+it('discards only the captured owner when BEGIN refuses after the owned NEXT pin', function () {
+    $plan = $this->repair->inspect();
+    $connection = DB::connection();
+    $captured = $connection->getPdo();
+    $connection->beforeStartingTransaction(function () {
+        throw new RuntimeException('Synthetic BEGIN refusal');
+    });
+    try {
+        expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class)
+            ->and($captured->inTransaction())->toBeFalse()->and($connection->getRawPdo())->toBeNull()
+            ->and($captured->query('SELECT odds_data FROM cbb_games WHERE id=8363')->fetchColumn())->not->toBeNull()
+            ->and((int) $captured->query('SELECT COUNT(*) FROM command_heartbeats')->fetchColumn())->toBe(0);
+    } finally {
+        // Explicit new test owner; no operator reconnect, rearm, reset, or data cleanup.
+        DB::purge();
+    }
+});
+
+it('refuses an actual RC transaction rearmed by a caller beforeStarting callback despite an RR session default', function () {
+    $plan = $this->repair->inspect();
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $connection->beforeStartingTransaction(function () use ($pdo) {
+        $pdo->exec('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+    });
+    try {
+        expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Actual active transaction is not owned repeatable read')
+            ->and($pdo->inTransaction())->toBeFalse()
+            ->and($connection->table('cbb_games')->find(8363)->odds_data)->not->toBeNull()
+            ->and($connection->table('command_heartbeats')->count())->toBe(0);
+    } finally {
+        DB::purge();
+    }
 });

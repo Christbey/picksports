@@ -19,6 +19,7 @@ return [
         'espn_8363_decoded_sha256' => 'dfc12acf29b6316ee118d674c8c4888846ffe1cce6ec09cf8461f676c5b489c3',
         'espn_8374_decoded_sha256' => '0a560a598e8edc5860e4bf618d0cc6f1b2e37ea5d09c0680b34e385cbf963711',
         'latest_odds_clock_delta_seconds' => 1020,
-        'old_forecasts_market_clean' => false,
+        'historical_market_clean_certified' => false,
+        'indirect_market_exposure' => 'unverified',
     ],
 ];

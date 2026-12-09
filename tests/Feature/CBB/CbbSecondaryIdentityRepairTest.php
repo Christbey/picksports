@@ -1,6 +1,11 @@
 <?php
 
+use App\Models\CBB\Game;
+use App\Models\CBB\Team;
+use App\Models\SportEvent;
+use App\Models\SportEventProviderMapping;
 use App\Services\CBB\Data\CbbSecondaryIdentityRepair;
+use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Support\SportsViewCache;
 use Illuminate\Database\Events\TransactionCommitted;
 use Illuminate\Database\Events\TransactionCommitting;
@@ -138,9 +143,10 @@ it('defaults the actual command to inspect and refuses mutation options without 
     expect(DB::table('command_heartbeats')->count())->toBe(0)->and(DB::table('cbb_games')->find(8363)->odds_data)->not->toBeNull();
 });
 
-it('rolls back a committing-listener drift after the framework postimage but before physical commit', function () {
+it('reports uncertainty and rolls back only captured work after a committing listener changes an unowned field', function () {
     $plan = $this->repair->inspect();
     $connection = DB::connection();
+    $pdo = $connection->getPdo();
     $original = $connection->getEventDispatcher();
     $dispatcher = clone $original;
     $dispatcher->listen(TransactionCommitting::class, function () {
@@ -148,17 +154,135 @@ it('rolls back a committing-listener drift after the framework postimage but bef
     });
     $connection->setEventDispatcher($dispatcher);
     try {
-        expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Final raw protected seal differs');
+        expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Commit acknowledgement uncertain');
+        expect($pdo->inTransaction())->toBeFalse()
+            ->and($pdo->query('SELECT odds_data FROM cbb_games WHERE id=8363')->fetchColumn())->not->toBeNull()
+            ->and((int) $pdo->query('SELECT sport_event_id FROM sport_event_provider_mappings WHERE id=32073')->fetchColumn())->toBe(16372)
+            ->and((int) $pdo->query('SELECT COUNT(*) FROM command_heartbeats')->fetchColumn())->toBe(0);
     } finally {
         $connection->setEventDispatcher($original);
+        // Reattach the verified closed synthetic PDO only for test teardown, never an operator retry.
+        $connection->setPdo($pdo);
     }
-    expect(DB::table('cbb_games')->find(8363)->odds_data)->not->toBeNull()
-        ->and((int) DB::table('sport_event_provider_mappings')->find(32073)->sport_event_id)->toBe(16372)
-        ->and(DB::table('command_heartbeats')->count())->toBe(0);
 });
 
 it('rejects a stale or invented native restore source without treating absent values as a replacement quote', function () {
     DB::table('game_odds_snapshots')->where('id', 104125)->update(['odds_data' => json_encode(['event_id' => config('cbb_secondary_identity_repair.provider_event_id'), 'commence_time' => '2026-12-09T02:00:00Z'])]);
     expect(fn () => $this->repair->inspect())->toThrow(RuntimeException::class)
         ->and(DB::table('command_heartbeats')->count())->toBe(0);
+});
+
+it('seals after wildcard committing listeners instead of trusting class listener order', function () {
+    $plan = $this->repair->inspect();
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $wildcardRan = false;
+    $dispatcher->listen('Illuminate\\Database\\Events\\Transaction*', function ($name, $payload) use (&$wildcardRan) {
+        if ($name === TransactionCommitting::class) {
+            $wildcardRan = true;
+            DB::table('cbb_games')->where('id', 8374)->update(['venue_name' => 'Wildcard tamper']);
+        }
+    });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Commit acknowledgement uncertain');
+        expect($wildcardRan)->toBeTrue()->and((int) $pdo->query('SELECT COUNT(*) FROM command_heartbeats')->fetchColumn())->toBe(0);
+    } finally {
+        $connection->setEventDispatcher($original);
+        $connection->setPdo($pdo);
+    }
+});
+
+it('does not roll back a foreign PDO swapped by a committing callback', function () {
+    if (DB::getDriverName() === 'mysql') {
+        Team::factory()->create(['id' => 99999, 'espn_id' => '999999']);
+        $foreign = DB::build(DB::connection()->getConfig())->getPdo();
+        $foreign->beginTransaction();
+        $foreign->exec("UPDATE cbb_teams SET mascot='foreign-marker' WHERE id=99999");
+        $markerCountSql = "SELECT COUNT(*) FROM cbb_teams WHERE id=99999 AND mascot='foreign-marker'";
+    } else {
+        $foreign = new PDO('sqlite::memory:');
+        $foreign->exec('CREATE TABLE marker(id INTEGER)');
+        $foreign->beginTransaction();
+        $foreign->exec('INSERT INTO marker VALUES(7)');
+        $markerCountSql = 'SELECT COUNT(*) FROM marker';
+    }
+    $connection = DB::connection();
+    $captured = $connection->getPdo();
+    $plan = $this->repair->inspect();
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $dispatcher->listen(TransactionCommitting::class, function () use ($connection, $foreign) {
+        $connection->setPdo($foreign);
+    });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Commit acknowledgement uncertain');
+        expect($foreign->inTransaction())->toBeTrue()->and((int) $foreign->query($markerCountSql)->fetchColumn())->toBe(1)
+            ->and($captured->inTransaction())->toBeFalse()
+            ->and($captured->query('SELECT odds_data FROM cbb_games WHERE id=8363')->fetchColumn())->not->toBeNull();
+    } finally {
+        $connection->setEventDispatcher($original);
+        $foreign->rollBack();
+        $connection->setPdo($captured);
+    }
+});
+
+it('retains an honest uncertain outcome when a committing callback physically commits early', function () {
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $plan = $this->repair->inspect();
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $dispatcher->listen(TransactionCommitting::class, function () use ($pdo) {
+        $pdo->commit();
+    });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Commit acknowledgement uncertain');
+        expect($pdo->inTransaction())->toBeFalse()->and($pdo->query('SELECT odds_data FROM cbb_games WHERE id=8363')->fetchColumn())->toBeNull()
+            ->and((int) $pdo->query('SELECT COUNT(*) FROM command_heartbeats')->fetchColumn())->toBe(1);
+    } finally {
+        $connection->setEventDispatcher($original);
+        $connection->setPdo($pdo);
+    }
+});
+
+it('refuses a third global Game claiming the reviewed secondary provider ID', function () {
+    Game::factory()->create(['home_team_id' => 135, 'away_team_id' => 31, 'espn_event_id' => '401999999', 'odds_api_event_id' => config('cbb_secondary_identity_repair.provider_event_id')]);
+    expect(fn () => $this->repair->inspect())->toThrow(RuntimeException::class, 'Global secondary alias claims differ')
+        ->and(DB::table('command_heartbeats')->count())->toBe(0);
+});
+
+it('requires reviewed current Team provider IDs rather than accepting whichever Team rows are present', function () {
+    DB::table('cbb_teams')->where('id', 72)->update(['espn_id' => '999']);
+    expect(fn () => $this->repair->inspect())->toThrow(RuntimeException::class, 'Reviewed team provider identities differ')
+        ->and(DB::table('command_heartbeats')->count())->toBe(0);
+});
+
+it('refuses an ESPN UID route to a foreign canonical event outside the two-event scope', function () {
+    $uid = DB::table('cbb_games')->where('id', 8374)->value('espn_uid');
+    DB::table('sport_event_provider_mappings')->where('provider', 'espn')->where('provider_event_id', '401906786')->update(['provider_uid' => null]);
+    SportEvent::factory()->create(['id' => 20000, 'sport' => 'cbb', 'season' => 2027]);
+    SportEventProviderMapping::create(['sport_event_id' => 20000, 'provider' => 'espn', 'provider_event_id' => '401999998', 'provider_uid' => $uid]);
+    expect(fn () => $this->repair->inspect())->toThrow(RuntimeException::class, 'Unexpected ESPN UID route')
+        ->and(DB::table('command_heartbeats')->count())->toBe(0);
+});
+
+it('requires restored native whole-row hashes to equal the original forward audit preimages', function () {
+    $plan = $this->repair->inspect();
+    $this->repair->apply($plan, $plan['fingerprint']);
+    $row = DB::table('command_heartbeats')->latest('id')->first();
+    $data = json_decode($row->metadata, true, flags: JSON_THROW_ON_ERROR);
+    unset($data['receipt_hash']);
+    $data['before_game_sha256'] = str_repeat('f', 64);
+    $data['receipt_hash'] = app(CanonicalPayloadHasher::class)->hash($data);
+    DB::table('command_heartbeats')->where('id', $row->id)->update(['metadata' => json_encode($data, JSON_THROW_ON_ERROR)]);
+    $undo = $this->repair->inspect();
+    expect(fn () => $this->repair->restore($undo, $undo['fingerprint']))->toThrow(RuntimeException::class, 'Restored native whole preimages differ')
+        ->and(DB::table('cbb_games')->find(8363)->odds_data)->toBeNull()
+        ->and((int) DB::table('sport_event_provider_mappings')->find(32073)->sport_event_id)->toBe(16383)
+        ->and(DB::table('command_heartbeats')->count())->toBe(1);
 });

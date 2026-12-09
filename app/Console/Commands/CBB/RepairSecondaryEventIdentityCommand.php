@@ -50,6 +50,13 @@ class RepairSecondaryEventIdentityCommand extends Command
             return ($result['cache_invalidation'] ?? null) === 'failed_after_commit_no_repair_retry' ? self::FAILURE : self::SUCCESS;
         } catch (Throwable $error) {
             $this->line(json_encode(['refused' => true, 'operation_entered' => $attempted,
+                'refusal_kind' => match (true) {
+                    str_starts_with($error->getMessage(), 'Actual transaction') || str_starts_with($error->getMessage(), 'Actual active transaction') => 'actual_transaction_profile_held_no_grants',
+                    str_starts_with($error->getMessage(), 'Commit acknowledgement uncertain') => 'commit_uncertain_independent_readback_required',
+                    $error->getMessage() === 'Prior audit authority differs.' => 'original_execution_target_or_policy_requires_new_review',
+                    $error->getMessage() === 'Prior committed postimage drifted.' => 'committed_case_postimage_changed_requires_new_review',
+                    default => 'reviewed_operation_refused',
+                },
                 'class_sha256' => hash('sha256', $error::class), 'reason_sha256' => hash('sha256', $error->getMessage()),
                 'no_automatic_retry' => true], JSON_THROW_ON_ERROR));
 

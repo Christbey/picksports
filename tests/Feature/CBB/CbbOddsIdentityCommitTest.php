@@ -1,0 +1,235 @@
+<?php
+
+use App\Actions\OddsApi\CBB\SyncOddsForGames;
+use App\Models\CBB\Game;
+use App\Models\CBB\Team;
+use App\Models\GameOddsSnapshot;
+use App\Models\MarketQuote;
+use App\Models\SportEvent;
+use App\Models\SportEventProviderMapping;
+use App\Services\CBB\CbbOddsWriteGuard;
+use App\Services\OddsApi\GameOddsSnapshotRecorder;
+use App\Services\OddsApi\OddsApiService;
+use App\Services\Sports\Exceptions\SportEventIdentityConflict;
+use App\Support\SportsViewCache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+
+beforeEach(function () {
+    $this->travelTo('2026-12-09 10:00:00');
+    Http::preventStrayRequests();
+});
+afterEach(fn () => $this->travelBack());
+
+function cbbOddsGame(?SportEvent $canonical = null, ?string $old = null): Game
+{
+    $start = now('UTC')->addDay()->setTime(18, 0);
+
+    return Game::factory()->create([
+        'espn_uid' => null, 'sport_event_id' => $canonical?->id,
+        'home_team_id' => Team::factory()->create(['school' => 'Home School', 'mascot' => 'Home', 'espn_id' => 10000 + Team::count() + 1])->id,
+        'away_team_id' => Team::factory()->create(['school' => 'Away School', 'mascot' => 'Away', 'espn_id' => 10000 + Team::count() + 1])->id,
+        'season' => 2027, 'season_type' => '2', 'status' => 'STATUS_SCHEDULED',
+        'game_date' => $start->toDateString(), 'game_time' => $start->format('H:i:s'),
+        'odds_api_event_id' => $old, 'odds_data' => null, 'odds_updated_at' => null,
+    ])->fresh();
+}
+
+function cbbOddsMap(SportEvent $event, string $provider, string $id): SportEventProviderMapping
+{
+    return SportEventProviderMapping::factory()->create(['sport_event_id' => $event->id, 'provider' => $provider, 'provider_event_id' => $id, 'provider_uid' => null]);
+}
+
+function cbbOddsPacket(string $id = 'incoming-alias'): array
+{
+    return ['id' => $id, 'home_team' => 'Home School Home', 'away_team' => 'Away School Away',
+        'commence_time' => now('UTC')->addDay()->setTime(18, 0)->toIso8601String(),
+        'bookmakers' => [['key' => 'test-book', 'title' => 'Test Book', 'last_update' => now()->toIso8601String(),
+            'markets' => [['key' => 'spreads', 'outcomes' => [
+                ['name' => 'Home School Home', 'point' => -2.5, 'price' => -110],
+                ['name' => 'Away School Away', 'point' => 2.5, 'price' => -110],
+            ]]],
+        ]]];
+}
+
+function cbbOddsAction(array $packet, ?GameOddsSnapshotRecorder $recorder = null): SyncOddsForGames
+{
+    $api = Mockery::mock(OddsApiService::class)->makePartial();
+    $api->shouldReceive('getOdds')->once()->with('basketball_ncaab')->andReturn([$packet]);
+    $api->shouldReceive('mappedEspnTeamName')->with('basketball_ncaab', 'Home School Home')->andReturn('Home School Home');
+    $api->shouldReceive('mappedEspnTeamName')->with('basketball_ncaab', 'Away School Away')->andReturn('Away School Away');
+
+    return new SyncOddsForGames($api, app(SportsViewCache::class), $recorder);
+}
+
+function cbbOddsPreservedRows(): array
+{
+    return collect(['cbb_games', 'sport_events', 'sport_event_provider_mappings', 'game_odds_snapshots', 'market_quotes', 'predictions'])
+        ->mapWithKeys(fn ($table) => [$table => DB::table($table)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all()])->all();
+}
+
+it('preserves unconfigured canonical identity while atomically storing normal CBB odds', function () {
+    $game = cbbOddsGame();
+    expect(cbbOddsAction(cbbOddsPacket())->execute())->toBe(1)
+        ->and($game->fresh()->sport_event_id)->toBeNull()
+        ->and($game->fresh()->odds_api_event_id)->toBe('incoming-alias')
+        ->and(GameOddsSnapshot::count())->toBe(1)
+        ->and(MarketQuote::count())->toBe(2)
+        ->and(SportEvent::count())->toBe(0)
+        ->and(SportEventProviderMapping::count())->toBe(0);
+    Http::assertNothingSent();
+});
+
+it('accepts a proved same-event alias without projecting canonical metadata or changing either mapping', function () {
+    $event = SportEvent::factory()->create(['sport' => 'cbb']);
+    $game = cbbOddsGame($event, 'old-alias');
+    cbbOddsMap($event, 'odds_api', 'old-alias');
+    cbbOddsMap($event, 'odds_api', 'incoming-alias');
+    $before = cbbOddsPreservedRows();
+    expect(cbbOddsAction(cbbOddsPacket())->execute())->toBe(1)
+        ->and($game->fresh()->odds_api_event_id)->toBe('incoming-alias');
+    $after = cbbOddsPreservedRows();
+    expect($after['sport_events'])->toBe($before['sport_events'])
+        ->and($after['sport_event_provider_mappings'])->toBe($before['sport_event_provider_mappings'])
+        ->and($after['predictions'])->toBe($before['predictions'])
+        ->and(GameOddsSnapshot::count())->toBe(1)->and(MarketQuote::count())->toBe(2);
+});
+
+it('keeps same-ID dedup and unmapped replacement behavior', function (bool $replace) {
+    $game = cbbOddsGame(null, $replace ? 'old-unmapped' : 'incoming-alias');
+    expect(cbbOddsAction(cbbOddsPacket())->execute())->toBe(1)
+        ->and(cbbOddsAction(cbbOddsPacket())->execute())->toBe(1)
+        ->and($game->fresh()->odds_api_event_id)->toBe('incoming-alias')
+        ->and(GameOddsSnapshot::count())->toBe(1)->and(MarketQuote::count())->toBe(2);
+})->with([false, true]);
+
+it('uses a uniquely mapped ESPN owner without implicitly attaching a null canonical pointer', function () {
+    $event = SportEvent::factory()->create(['sport' => 'cbb']);
+    $game = cbbOddsGame();
+    cbbOddsMap($event, 'espn', $game->espn_event_id);
+    cbbOddsMap($event, 'odds_api', 'incoming-alias');
+    $before = cbbOddsPreservedRows();
+    expect(cbbOddsAction(cbbOddsPacket())->execute())->toBe(1)
+        ->and($game->fresh()->sport_event_id)->toBeNull()
+        ->and(cbbOddsPreservedRows()['sport_events'])->toBe($before['sport_events'])
+        ->and(cbbOddsPreservedRows()['sport_event_provider_mappings'])->toBe($before['sport_event_provider_mappings']);
+});
+
+it('refuses incompatible owners before any snapshot or quote recorder is invoked', function (string $case) {
+    $event = SportEvent::factory()->create(['sport' => 'cbb']);
+    $foreign = SportEvent::factory()->create(['sport' => $case === 'wrong-sport' ? 'nba' : 'cbb']);
+    $game = cbbOddsGame($case === 'unknown-owner' ? null : $event, $case === 'old-conflict' ? 'old-alias' : null);
+    if ($case === 'old-conflict') {
+        cbbOddsMap($foreign, 'odds_api', 'old-alias');
+    } else {
+        cbbOddsMap($foreign, 'odds_api', 'incoming-alias');
+    }
+    $recorder = Mockery::mock(GameOddsSnapshotRecorder::class);
+    $recorder->shouldNotReceive('record');
+    $before = cbbOddsPreservedRows();
+    expect(fn () => cbbOddsAction(cbbOddsPacket(), $recorder)->execute())->toThrow(SportEventIdentityConflict::class);
+    expect(cbbOddsPreservedRows())->toBe($before);
+})->with(['foreign-owner', 'wrong-sport', 'unknown-owner', 'old-conflict']);
+
+it('refuses a competing Game claim even when the provider mapping is absent', function () {
+    $game = cbbOddsGame();
+    $other = cbbOddsGame(null, 'incoming-alias');
+    $before = cbbOddsPreservedRows();
+    expect(fn () => app(CbbOddsWriteGuard::class)->persist($game, 'incoming-alias', fn () => throw new LogicException('Recorder must not run.')))
+        ->toThrow(SportEventIdentityConflict::class);
+    expect(cbbOddsPreservedRows())->toBe($before)->and($other->fresh()->odds_api_event_id)->toBe('incoming-alias');
+});
+
+it('refuses matched context drift before local writes', function (string $field) {
+    $game = cbbOddsGame();
+    DB::table('cbb_games')->where('id', $game->id)->update([$field => $field === 'status' ? 'STATUS_IN_PROGRESS' : '20:00:00']);
+    $before = cbbOddsPreservedRows();
+    expect(fn () => app(CbbOddsWriteGuard::class)->persist($game, 'incoming-alias', fn () => throw new LogicException('Recorder must not run.')))
+        ->toThrow(SportEventIdentityConflict::class);
+    expect(cbbOddsPreservedRows())->toBe($before);
+})->with(['status', 'game_time']);
+
+it('rolls observations and projection back when local callbacks corrupt identity or refuse a save', function (string $case) {
+    $event = SportEvent::factory()->create(['sport' => 'cbb']);
+    $foreign = SportEvent::factory()->create(['sport' => 'cbb']);
+    $game = cbbOddsGame($event);
+    $mapping = cbbOddsMap($event, 'odds_api', 'incoming-alias');
+    $before = cbbOddsPreservedRows();
+    $original = Game::getEventDispatcher();
+    $dispatcher = clone $original;
+    Game::setEventDispatcher($dispatcher);
+    if ($case === 'refuse-save') {
+        $dispatcher->listen('eloquent.updating: '.Game::class, fn () => false);
+    } else {
+        $dispatcher->listen('eloquent.created: '.GameOddsSnapshot::class, function () use ($case, $game, $mapping, $foreign, $event) {
+            match ($case) {
+                'mapping' => DB::table('sport_event_provider_mappings')->where('id', $mapping->id)->update(['sport_event_id' => $foreign->id]),
+                'game' => DB::table('cbb_games')->where('id', $game->id)->update(['status' => 'STATUS_FINAL']),
+                'event' => DB::table('sport_events')->where('id', $event->id)->update(['status' => 'source-tamper']),
+                'throw' => throw new RuntimeException('synthetic quote boundary failure'),
+            };
+        });
+    }
+    try {
+        expect(fn () => cbbOddsAction(cbbOddsPacket())->execute())->toThrow(RuntimeException::class);
+    } finally {
+        Game::setEventDispatcher($original);
+    }
+    expect(cbbOddsPreservedRows())->toBe($before);
+})->with(['mapping', 'game', 'event', 'throw', 'refuse-save']);
+
+it('preserves the nonempty zero provider identifier when rejecting duplicate claims', function () {
+    $game = cbbOddsGame();
+    cbbOddsGame(null, '0');
+    $before = cbbOddsPreservedRows();
+    expect(fn () => app(CbbOddsWriteGuard::class)->persist($game, '0', fn () => throw new LogicException('must not run')))->toThrow(SportEventIdentityConflict::class);
+    expect(cbbOddsPreservedRows())->toBe($before);
+});
+
+it('refuses owned projection mutation and leaked callback frames while permitting balanced nesting', function (string $case) {
+    $game = cbbOddsGame();
+    $before = cbbOddsPreservedRows();
+    $original = Game::getEventDispatcher();
+    $dispatcher = clone $original;
+    Game::setEventDispatcher($dispatcher);
+    $entry = DB::transactionLevel();
+    $dispatcher->listen('eloquent.updating: '.Game::class, function (Game $saving) use ($case) {
+        if ($case === 'data') {
+            $saving->odds_data = ['unrelated' => 77];
+        }
+        if ($case === 'time') {
+            $saving->odds_updated_at = now()->addHour();
+        }
+        if ($case === 'leak') {
+            DB::beginTransaction();
+        }
+        if ($case === 'balanced') {
+            DB::transaction(fn () => DB::table('cbb_games')->where('id', $saving->id)->count());
+        }
+    });
+    try {
+        if ($case === 'balanced') {
+            expect(cbbOddsAction(cbbOddsPacket())->execute())->toBe(1)->and(GameOddsSnapshot::count())->toBe(1);
+        } else {
+            expect(fn () => cbbOddsAction(cbbOddsPacket())->execute())->toThrow(SportEventIdentityConflict::class);
+            expect(cbbOddsPreservedRows())->toBe($before);
+        }
+        expect(DB::transactionLevel())->toBe($entry);
+    } finally {
+        Game::setEventDispatcher($original);
+    }
+})->with(['data', 'time', 'leak', 'balanced']);
+
+it('refuses storage-distinct object versus list projection changes', function (bool $numeric) {
+    $game = cbbOddsGame();
+    $before = cbbOddsPreservedRows();
+    $intended = ['nested' => $numeric ? (object) ['0' => 'observed'] : []];
+    $changed = ['nested' => $numeric ? ['observed'] : (object) []];
+    expect(fn () => app(CbbOddsWriteGuard::class)->persist($game, 'typed-json', function (Game $locked) use ($intended, $changed): array {
+        $projection = ['odds_api_event_id' => 'typed-json', 'odds_data' => $intended, 'odds_updated_at' => now()->toImmutable()];
+        $locked->update(array_replace($projection, ['odds_data' => $changed]));
+
+        return $projection;
+    }))->toThrow(SportEventIdentityConflict::class, 'projection_changed');
+    expect(cbbOddsPreservedRows())->toBe($before);
+})->with([false, true]);

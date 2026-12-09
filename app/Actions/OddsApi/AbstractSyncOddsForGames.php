@@ -69,19 +69,7 @@ abstract class AbstractSyncOddsForGames
 
             $extractedOddsData = $this->extractOddsDataForGame($event, $game);
 
-            $this->gameOddsSnapshotRecorder ??= app(GameOddsSnapshotRecorder::class);
-            $this->gameOddsSnapshotRecorder->record(
-                $this->snapshotSportKey(),
-                $game,
-                $event,
-                $extractedOddsData,
-            );
-
-            $game->update([
-                'odds_api_event_id' => $event['id'],
-                'odds_data' => $extractedOddsData,
-                'odds_updated_at' => now(),
-            ]);
+            $this->persistMatchedOdds($game, $event, $extractedOddsData);
 
             $updated++;
         }
@@ -95,6 +83,24 @@ abstract class AbstractSyncOddsForGames
         }
 
         return $updated;
+    }
+
+    /** Local persistence hook; source acquisition and matching have already completed. */
+    protected function persistMatchedOdds(Model $game, array $event, array $extractedOddsData): void
+    {
+        $this->gameOddsSnapshotRecorder ??= app(GameOddsSnapshotRecorder::class);
+        $this->gameOddsSnapshotRecorder->record(
+            $this->snapshotSportKey(),
+            $game,
+            $event,
+            $extractedOddsData,
+        );
+
+        $game->update([
+            'odds_api_event_id' => $event['id'],
+            'odds_data' => $extractedOddsData,
+            'odds_updated_at' => now(),
+        ]);
     }
 
     public function actionableGameCount(?int $daysAhead, ?string $oddsSportKey): int

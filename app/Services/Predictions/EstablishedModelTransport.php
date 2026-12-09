@@ -59,6 +59,7 @@ class EstablishedModelTransport
             sourceTimestamps: [...$snapshot->sourceTimestamps, 'established_model_capture' => $capturedAt->toIso8601String()],
             pregameSafetyStatus: $snapshot->pregameSafetyStatus,
             metadata: [...$snapshot->metadata, 'established_model_configuration' => 'frozen_release'],
+            sqlClockToken: $snapshot->sqlClockToken,
         );
     }
 

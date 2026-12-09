@@ -1,16 +1,29 @@
 <?php
 
 use App\Actions\NBA\CalculateElo;
+use App\Actions\NBA\GenerateCanonicalPrediction;
+use App\Actions\NBA\GeneratePrediction;
+use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Exceptions\EloAdmissionRefused;
+use App\Models\CalculationRun;
+use App\Models\CanonicalPrediction;
+use App\Models\EventInputSnapshot;
 use App\Models\NBA\Game;
+use App\Models\NBA\Prediction;
 use App\Models\NBA\Team;
+use App\Models\NBA\TeamMetric;
 use App\Models\SportEloWriterGate;
+use App\Services\NBA\Predictions\NbaCalculationReleaseRegistrar;
+use App\Services\NBA\Predictions\NbaInputSnapshotBuilder;
 use App\Services\Sports\Elo\EloActivation;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\Elo\EloBaselineAdmission;
 use App\Services\Sports\Elo\EloSportRegistry;
+use App\Services\Sports\Elo\EloSqlClockPolicy;
+use App\Services\Sports\Elo\EloSqlClockToken;
 use App\Services\Sports\Elo\EloWriterProtocol;
 use App\Services\Sports\Elo\EloWriteTargetIdentity;
+use App\Services\Sports\SportEventIdentitySynchronizer;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Tests\StandaloneEloTestCase;
@@ -149,4 +162,78 @@ it('does not admit another sport merely because the NBA scope is enabled', funct
     expect(fn () => $admission->apply('nfl', 2027, 'team', [$team->id], $report['fingerprint'], 'synthetic-not-authorized'))
         ->toThrow(RuntimeException::class);
     expect(scopedEloRows())->toBe($before)->and($team->fresh()->getAttributes())->toBe($teamBefore);
+});
+
+function scopedNbaFullModelCaptureFixture(): array
+{
+    $game = admitScopedNbaFixture();
+    $game->forceFill([
+        'status' => 'STATUS_SCHEDULED', 'game_date' => now()->addDays(2)->utc()->toDateString(),
+        'game_time' => '18:00:00', 'home_score' => null, 'away_score' => null,
+    ])->save();
+    foreach ([$game->home_team_id, $game->away_team_id] as $teamId) {
+        TeamMetric::query()->create([
+            'team_id' => $teamId, 'season' => 2027, 'season_type' => 2,
+            'wins' => 28, 'losses' => 12, 'offensive_efficiency' => 115,
+            'defensive_efficiency' => 110, 'net_rating' => 5, 'tempo' => 100,
+            'strength_of_schedule' => 0, 'recent_form_rating' => 0,
+            'injury_adjusted_team_rating' => 1500, 'injury_total_adjustment' => 0,
+            'rest_travel_fatigue' => 0, 'calculation_date' => now()->toDateString(),
+        ]);
+    }
+    $event = app(SportEventIdentitySynchronizer::class)->sync('nba', $game->fresh());
+    config(['prediction_lifecycle.canonical_pipeline.nba' => true, 'prediction_lifecycle.canonical_reads.nba' => true]);
+    $release = app(NbaCalculationReleaseRegistrar::class)->register(
+        '1.1.1', effectiveAt: now()->subMinute()->toImmutable(),
+    );
+
+    return [$game->fresh(), $event->fresh(), $release];
+}
+
+it('preserves managed NBA clock admission through the actual full-model capture transport', function (): void {
+    [$game, $event, $release] = scopedNbaFullModelCaptureFixture();
+    $input = app(NbaInputSnapshotBuilder::class)->build(
+        $event, CalculationReleaseData::fromModel($release),
+    );
+
+    expect($input->sqlClockToken)->toBeInstanceOf(EloSqlClockToken::class)
+        ->and(data_get($input->metadata, 'elo_input_admission.sport'))->toBe('nba')
+        ->and(data_get($input->metadata, 'elo_sql_clock_policy.version'))->toBe('managed-source-sql-clock-v1')
+        ->and(EventInputSnapshot::count())->toBe(0)
+        ->and(CalculationRun::count())->toBe(0);
+    app(EloSqlClockPolicy::class)->assertUnchanged($input->sqlClockToken, DB::connection());
+
+    $prediction = app(GenerateCanonicalPrediction::class)->execute($game, publish: false);
+    expect($prediction->sport)->toBe('nba')
+        ->and($prediction->calculationRun->status)->toBe('succeeded')
+        ->and(data_get($prediction->calculationRun->inputSnapshot->metadata, 'elo_input_admission.sport'))->toBe('nba')
+        ->and(Prediction::count())->toBe(0);
+});
+
+it('still refuses a changed SQL read owner after real managed NBA full-model preview before snapshot persistence', function (): void {
+    [$game] = scopedNbaFullModelCaptureFixture();
+    $connection = DB::connection();
+    $originalRead = $connection->getRawReadPdo();
+    $foreignRead = new PDO('sqlite::memory:');
+    $realPreview = new GeneratePrediction;
+    $preview = Mockery::mock(GeneratePrediction::class)->makePartial();
+    $preview->shouldReceive('preview')->once()->andReturnUsing(function ($game) use ($connection, $foreignRead, $realPreview): array {
+        $result = $realPreview->preview($game);
+        expect($result)->toBeArray();
+        $connection->setReadPdo($foreignRead);
+
+        return $result;
+    });
+    app()->instance(GeneratePrediction::class, $preview);
+
+    try {
+        expect(fn () => app(GenerateCanonicalPrediction::class)->execute($game, publish: false))
+            ->toThrow(EloAdmissionRefused::class, 'sql_clock_connection_changed_requires_fresh_admission');
+    } finally {
+        $connection->setReadPdo($originalRead);
+    }
+    expect(EventInputSnapshot::count())->toBe(0)
+        ->and(CalculationRun::count())->toBe(0)
+        ->and(CanonicalPrediction::count())->toBe(0)
+        ->and(Prediction::count())->toBe(0);
 });

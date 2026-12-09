@@ -20,23 +20,21 @@ use Illuminate\Database\Connection;
 use Illuminate\Database\Events\TransactionBeginning;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Env;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Symfony\Component\Process\Process;
+use Tests\StandaloneDatabaseTestCase;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneDatabaseTestCase::class);
 
 beforeEach(function () {
     TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
     if (DB::connection()->getDriverName() !== 'mysql') {
         throw new RuntimeException('Coordinated Elo races require explicitly selected disposable MySQL.');
     }
-    Artisan::call('migrate:fresh', ['--force' => true]);
     Http::preventStrayRequests();
     Queue::fake();
     config(['database.connections.elo_writer_peer' => config('database.connections.mysql'), 'elo_integrity.enabled' => true]);

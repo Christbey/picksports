@@ -4,13 +4,12 @@ use App\Models\NFL\Game;
 use App\Models\NFL\Team;
 use App\Services\NFL\MatchupSamplePublication;
 use Illuminate\Support\Facades\DB;
-use Tests\TestCase;
+use Tests\StandaloneDatabaseTestCase;
 
-uses(TestCase::class);
+uses(StandaloneDatabaseTestCase::class);
 
 beforeEach(function () {
     expect(DB::connection()->getDriverName())->toBe('mysql');
-    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
     config(['database.connections.matchup_independent' => config('database.connections.mysql')]);
     $home = Team::factory()->create();
     $away = Team::factory()->create();

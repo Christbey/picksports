@@ -14,6 +14,28 @@ class NflGameContextResearchAgent implements Agent, HasStructuredOutput, HasTool
 {
     use Promptable;
 
+    /** @var array{document_ids: list<int>, references: list<string>}|null */
+    private ?array $groundingChoices = null;
+
+    /** Return a request-local agent; never mutate a container-owned instance. */
+    public function withGroundingChoices(?array $choices): self
+    {
+        if ($choices !== null) {
+            if (array_diff(array_keys($choices), ['document_ids', 'references']) !== []
+                || ! is_array($choices['document_ids'] ?? null) || ! array_is_list($choices['document_ids'])
+                || ! is_array($choices['references'] ?? null) || ! array_is_list($choices['references'])
+                || count($choices['document_ids']) > 12 || count($choices['references']) > 160
+                || array_any($choices['document_ids'], fn ($id) => ! is_int($id) || $id < 1)
+                || array_any($choices['references'], fn ($path) => ! is_string($path) || $path === '' || strlen($path) > 256)) {
+                throw new \InvalidArgumentException('Invalid research grounding choices.');
+            }
+        }
+        $agent = clone $this;
+        $agent->groundingChoices = $choices;
+
+        return $agent;
+    }
+
     public function instructions(): string
     {
         if (! config('nfl_research.web_search_enabled', false)) {
@@ -63,11 +85,17 @@ INSTRUCTIONS;
             'notes' => $schema->array()->items($schema->string())->max(6)->required(),
         ])->withoutAdditionalProperties()->required();
 
+        $documentId = fn () => $this->groundingChoices === null
+            ? $schema->integer()->nullable()->required()
+            : $schema->integer()->enum([null, ...$this->groundingChoices['document_ids']])->nullable()->required();
+        $reference = fn () => $this->groundingChoices === null
+            ? $schema->string()->nullable()->required()
+            : $schema->string()->enum([null, ...$this->groundingChoices['references']])->nullable()->required();
         $provenance = fn () => [
             'evidence_kind' => $schema->string()->enum(['document', 'application'])->required(),
-            'document_id' => $schema->integer()->nullable()->required(),
+            'document_id' => $documentId(),
             'evidence_excerpt' => $schema->string()->nullable()->required(),
-            'evidence_reference' => $schema->string()->nullable()->required(),
+            'evidence_reference' => $reference(),
         ];
 
         return [

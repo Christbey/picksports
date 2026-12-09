@@ -9,13 +9,12 @@ use App\Models\SportEventResult;
 use App\Services\Predictions\CanonicalPredictionEvaluator;
 use App\Services\Predictions\SportEventResultRecorder;
 use Illuminate\Support\Facades\DB;
-use Tests\TestCase;
+use Tests\StandaloneDatabaseTestCase;
 
-uses(TestCase::class);
+uses(StandaloneDatabaseTestCase::class);
 
 beforeEach(function () {
     expect(DB::connection()->getDriverName())->toBe('mysql');
-    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
     config(['database.connections.result_writer' => config('database.connections.mysql')]);
     $this->event = SportEvent::factory()->create(['sport' => 'nba']);
     $this->older = app(SportEventResultRecorder::class)->record($this->event, 108, 100, 'espn');

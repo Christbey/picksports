@@ -23,14 +23,14 @@ class OpenAiNflGameContextResearchClient
      *     web_search_calls:int
      * }
      */
-    public function research(string $prompt, string $model): array
+    public function research(string $prompt, string $model, ?array $groundingChoices = null): array
     {
         $apiKey = trim((string) config('ai.providers.openai.key'));
         if ($apiKey === '') {
             throw new RuntimeException('OpenAI is not configured for NFL game-context research.');
         }
 
-        $agent = app(NflGameContextResearchAgent::class);
+        $agent = app(NflGameContextResearchAgent::class)->withGroundingChoices($groundingChoices);
         $schema = (new ObjectSchema(
             $agent->schema(new JsonSchemaTypeFactory),
             'nfl_game_context_research',

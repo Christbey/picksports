@@ -7,28 +7,23 @@ use App\Models\User;
 use App\Services\ESPN\CFB\EspnService;
 use App\Services\Sports\SportsDateWindowService;
 use App\Support\CFB\CfbGameStart;
-use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Env;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Laravel\Sanctum\Sanctum;
+use Tests\StandaloneDatabaseTestCase;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneDatabaseTestCase::class);
 
 beforeEach(function () {
     TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
     expect(DB::connection()->getDriverName())->toBe('mysql');
-    expect(Artisan::call('migrate:fresh', ['--force' => true]))->toBe(0);
     config(['sports.business_timezone' => 'America/Chicago']);
     Http::preventStrayRequests();
 });
 
 afterEach(function () {
-    RefreshDatabaseState::$migrated = false;
-    RefreshDatabaseState::$inMemoryConnections = [];
     $this->travelBack();
 });
 

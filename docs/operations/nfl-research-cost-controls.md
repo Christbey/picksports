@@ -21,3 +21,18 @@ The prompt receives a bounded catalog of existing, non-null application-referenc
 Recovery starts with read-only ledger accounting and source readiness. A count-only rolling-window expiry is not full admission: monetary budgets, retry spacing, source freshness, provider cooldown, per-game locking and the actual pregame cutoff must also pass. Preserve unknown-cost reservations and failed attempts. If no legal slot occurs before kickoff, retain the historical partial report; never regenerate retrospective pregame evidence or count a game aging out of readiness as successful recovery. Qualify any implementation repair prospectively on an explicitly scoped eligible game through the ordinary guard, without resetting counters or increasing limits to obtain a passing result.
 
 Readiness coverage resolves the latest revision and report IDs before fetching their JSON payloads. This keeps payload reads on primary keys instead of nested historical `MAX(id)` subqueries. Older reports explicitly linked by the latest revision remain included; freshness, citations, data holds and paired-market requirements are unchanged. The read-only readiness command does not refresh research or prices.
+
+### Supplied-source provenance choices
+
+Supplied-source requests bind the structured schema's document IDs and application
+reference values to the exact request packet and bounded grounding catalog. The
+agent is cloned per request so choices cannot leak between games or worker calls.
+Empty catalogs allow only null. Web-research mode retains its existing schema.
+Both the Responses transport and SDK agent use the same request-local choices.
+
+These enums restrict foreign IDs and unsupported reference values; nullable fields
+and the flat response contract remain compatible. The bundled schema API cannot
+express evidence-kind-dependent object branches. Missing IDs, evidence-kind-specific reference verification, exact copied
+excerpts and actual claim support still require the unchanged post-generation
+grounder; the schema does not add a rejection policy for irrelevant fields. Schema validity does not establish readiness,
+clear availability/model-input conflicts, or authorize another paid attempt.

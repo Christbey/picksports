@@ -9,16 +9,15 @@ use App\Models\ProviderRefreshHead;
 use App\Services\ProviderData\Refresh\ProviderRefreshCoordinator;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Env;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Symfony\Component\Process\Process;
+use Tests\StandaloneDatabaseTestCase;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneDatabaseTestCase::class);
 require_once __DIR__.'/../../Support/ProviderRefreshFixture.php';
 
 beforeEach(function () {
@@ -26,7 +25,6 @@ beforeEach(function () {
     if (DB::connection()->getDriverName() !== 'mysql') {
         throw new RuntimeException('Refresh races require the guarded disposable MySQL target.');
     }
-    Artisan::call('migrate:fresh', ['--force' => true]);
     Http::preventStrayRequests();
     Queue::fake();
     config(['database.connections.refresh_peer' => config('database.connections.mysql')]);

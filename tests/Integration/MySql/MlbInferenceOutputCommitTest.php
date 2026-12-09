@@ -22,7 +22,6 @@ use App\Services\MLB\MlbTabularModelInferenceService;
 use App\Services\MLB\MlbTabularModelRunRegistrar;
 use App\Services\Predictions\CanonicalShadowInputs;
 use Carbon\CarbonImmutable;
-use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Env;
 use Illuminate\Support\Facades\DB;
@@ -30,18 +29,17 @@ use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Tests\StandaloneDatabaseTestCase;
 use Tests\Support\ObservedMlbDatasetFixture;
 use Tests\Support\ObservedMlbGameFixture;
 use Tests\Support\SyntheticMlbTabularBundleFixture;
 use Tests\Support\TestDatabaseSafety;
-use Tests\TestCase;
 
-uses(TestCase::class);
+uses(StandaloneDatabaseTestCase::class);
 
 beforeEach(function () {
     TestDatabaseSafety::assertSafe(config()->all(), app()->configurationIsCached(), Env::get('PICKSPORTS_TEST_MYSQL_DATABASE'), Env::get('PICKSPORTS_TEST_MYSQL_SOCKET'));
     expect(DB::connection()->getDriverName())->toBe('mysql');
-    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
     DB::connection()->statement("SET SESSION time_zone = '+00:00'");
     DB::connection()->statement('SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ');
     Carbon::setTestNow('2026-07-29T17:00:00Z');
@@ -66,8 +64,6 @@ afterEach(function () {
     }
     Carbon::setTestNow();
     CarbonImmutable::setTestNow();
-    RefreshDatabaseState::$migrated = false;
-    RefreshDatabaseState::$inMemoryConnections = [];
     File::deleteDirectory($this->mlbMlTestRoot);
 });
 

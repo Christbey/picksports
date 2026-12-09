@@ -9,7 +9,9 @@ use App\Models\SportEvent;
 use App\Models\SportEventProviderMapping;
 use App\Services\Sports\Exceptions\SportEventIdentityConflict;
 use Closure;
+use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Database\Connection;
+use Illuminate\Database\Events\TransactionCommitting;
 use Illuminate\Database\Query\Builder;
 use PDO;
 use Throwable;
@@ -35,34 +37,50 @@ final class CbbOddsWriteGuard
         $eventIds = $this->eventIds($expected, $mappings);
         $gameIds = $this->gameIds($connection, $matched->id, $references, $eventIds, false);
 
-        if ($connection->getDriverName() === 'mysql' && $depth === 0) {
-            // This immediately precedes our own BEGIN: no intervening source SELECT
-            // may consume the next-transaction setting. The session default is untouched.
-            $this->need($pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ') === 0, 'isolation_pin');
-        }
+        $nextArmed = false;
+        $marker = null;
         try {
-            $connection->transaction(function () use ($connection, $pdo, $read, $depth, $matched, $incomingId, $write, $expected, $references, $mappings, $eventIds, $gameIds): void {
-                $this->owner($connection, $pdo, $read, $depth + 1);
-                $events = $connection->table('sport_events')->whereIn('id', $eventIds)->orderBy('id')->lockForUpdate()->get()->map(fn ($row) => (array) $row)->all();
-                $this->need(count($events) === count($eventIds));
-                foreach ($events as $event) {
-                    $this->need($event['sport'] === 'cbb');
-                }
-                $games = $this->gameQuery($connection, $matched->id, $references, $eventIds)->lockForUpdate()->get()->keyBy('id');
-                $this->need($games->keys()->map(fn ($id) => (int) $id)->all() === $gameIds);
-                $this->need($games->count() === count($gameIds));
-                $before = (array) $games->get($matched->id);
-                $this->need($before !== [] && $this->context($before) === $expected, 'context_changed');
-                $this->need($this->mappings($connection, $references, true) === $mappings, 'mapping_changed');
-                $this->need($this->gameIds($connection, $matched->id, $references, $eventIds, true) === $gameIds, 'claim_changed');
-                $this->compatible($before, $incomingId, $mappings, $games->map(fn ($row) => (array) $row)->all());
+            if ($connection->getDriverName() === 'mysql' && $depth === 0) {
+                // The acknowledgement itself can be uncertain. Never reuse a
+                // possibly armed owner if BEGIN is not positively established.
+                $nextArmed = true;
+                $this->need($pdo->exec('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ') === 0, 'isolation_pin');
+            }
+            // Manual framing avoids Laravel transaction() rolling back a
+            // replacement PDO automatically when a fenced callback refuses.
+            $connection->beginTransaction();
+            $this->owner($connection, $pdo, $read, $depth + 1);
+            $nextArmed = false;
+            if ($connection->getDriverName() === 'mysql') {
+                $this->isolation($connection, $pdo, $depth + 1);
+            }
+            if ($depth > 0) {
+                $candidate = 'ps_cbb_odds_'.bin2hex(random_bytes(8));
+                $this->need($pdo->exec('SAVEPOINT '.$candidate) !== false, 'savepoint_unavailable');
+                $marker = $candidate;
+            }
+            $events = $connection->table('sport_events')->whereIn('id', $eventIds)->orderBy('id')->lockForUpdate()->get()->map(fn ($row) => (array) $row)->all();
+            $this->need(count($events) === count($eventIds));
+            foreach ($events as $event) {
+                $this->need($event['sport'] === 'cbb');
+            }
+            $games = $this->gameQuery($connection, $matched->id, $references, $eventIds)->lockForUpdate()->get()->keyBy('id');
+            $this->need($games->keys()->map(fn ($id) => (int) $id)->all() === $gameIds);
+            $this->need($games->count() === count($gameIds));
+            $before = (array) $games->get($matched->id);
+            $this->need($before !== [] && $this->context($before) === $expected, 'context_changed');
+            $this->need($this->mappings($connection, $references, true) === $mappings, 'mapping_changed');
+            $this->need($this->gameIds($connection, $matched->id, $references, $eventIds, true) === $gameIds, 'claim_changed');
+            $this->compatible($before, $incomingId, $mappings, $games->map(fn ($row) => (array) $row)->all());
 
-                // No observer/model hydration runs until all source-identity checks have passed.
-                $locked = $matched->newInstance([], true);
-                $locked->setConnection($connection->getName());
-                $locked->setRawAttributes($before, true);
-                $this->owner($connection, $pdo, $read, $depth + 1);
-                $projection = $write($locked);
+            // No observer/model hydration runs until all source-identity checks have passed.
+            $locked = $matched->newInstance([], true);
+            $locked->setConnection($connection->getName());
+            $locked->setRawAttributes($before, true);
+            $this->owner($connection, $pdo, $read, $depth + 1);
+            $projection = $write($locked);
+            $this->owner($connection, $pdo, $read, $depth + 1);
+            $seal = function () use ($connection, $pdo, $read, $depth, $matched, $incomingId, $references, $mappings, $eventIds, $gameIds, $events, $before, $locked, $projection): void {
                 $this->owner($connection, $pdo, $read, $depth + 1);
                 $after = (array) $connection->table('cbb_games')->where('id', $matched->id)->first();
                 $unowned = fn (array $row): array => array_diff_key($row, array_flip(['odds_api_event_id', 'odds_data', 'odds_updated_at', 'updated_at']));
@@ -72,16 +90,126 @@ final class CbbOddsWriteGuard
                 $this->need($connection->table('sport_events')->whereIn('id', $eventIds)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all() === $events);
                 $this->need($this->gameIds($connection, $matched->id, $references, $eventIds, true) === $gameIds, 'claim_changed');
                 $this->owner($connection, $pdo, $read, $depth + 1);
-            });
+            };
+            $seal();
+            if ($depth === 0) {
+                $this->commit($connection, $seal);
+            } else {
+                // The enclosing caller owns its later physical commit.
+                $connection->commit();
+            }
+
         } catch (Throwable $error) {
-            // Roll back our own operation and leaked child savepoints only. Never
-            // pretend an early physical commit or a foreign PDO can be undone.
-            if ($connection->getRawPdo() === $pdo && $pdo->inTransaction() && $connection->transactionLevel() > $depth) {
-                $connection->rollBack($depth);
+            // Bound cleanup to this operation. Never roll back a replacement
+            // PDO or the caller's entire inherited physical transaction.
+            if ($pdo->inTransaction()) {
+                if ($connection->getRawPdo() === $pdo && $connection->transactionLevel() > $depth) {
+                    $connection->rollBack($depth);
+                } elseif ($depth === 0) {
+                    $pdo->rollBack();
+                    $this->quarantine($connection, $pdo);
+                } elseif ($marker !== null) {
+                    $pdo->exec('ROLLBACK TO SAVEPOINT '.$marker);
+                    $pdo->exec('RELEASE SAVEPOINT '.$marker);
+                }
+            }
+            if ($nextArmed) {
+                try {
+                    if ($pdo->inTransaction()) {
+                        $pdo->rollBack();
+                    }
+                } finally {
+                    $this->quarantine($connection, $pdo);
+                }
             }
             throw $error;
         }
         $this->need($connection->getRawPdo() === $pdo && $connection->getRawReadPdo() === $read && $connection->transactionLevel() === $depth && $pdo->inTransaction() === ($depth > 0), 'owner_changed');
+    }
+
+    private function commit(Connection $connection, Closure $seal): void
+    {
+        $originalDispatcher = $connection->getEventDispatcher();
+        $dispatcher = new class($originalDispatcher, $connection, $seal) implements Dispatcher
+        {
+            public function __construct(private readonly ?Dispatcher $delegate, private readonly Connection $owner, private readonly Closure $verify) {}
+
+            public function dispatch($event, $payload = [], $halt = false)
+            {
+                $response = $this->delegate?->dispatch($event, $payload, $halt);
+                if ($event instanceof TransactionCommitting && $event->connection === $this->owner) {
+                    if ($this->owner->getEventDispatcher() !== $this) {
+                        throw new SportEventIdentityConflict('CBB odds write refused: committing_dispatcher_changed');
+                    }
+                    ($this->verify)();
+                }
+
+                return $response;
+            }
+
+            public function listen($events, $listener = null)
+            {
+                return $this->delegate?->listen($events, $listener);
+            }
+
+            public function hasListeners($eventName)
+            {
+                return $this->delegate?->hasListeners($eventName);
+            }
+
+            public function subscribe($subscriber)
+            {
+                return $this->delegate?->subscribe($subscriber);
+            }
+
+            public function until($event, $payload = [])
+            {
+                return $this->dispatch($event, $payload, true);
+            }
+
+            public function push($event, $payload = [])
+            {
+                return $this->delegate?->push($event, $payload);
+            }
+
+            public function flush($event)
+            {
+                return $this->delegate?->flush($event);
+            }
+
+            public function forget($event)
+            {
+                return $this->delegate?->forget($event);
+            }
+
+            public function forgetPushed()
+            {
+                return $this->delegate?->forgetPushed();
+            }
+        };
+        $connection->setEventDispatcher($dispatcher);
+        try {
+            $connection->commit();
+        } finally {
+            if ($connection->getEventDispatcher() === $dispatcher) {
+                if ($originalDispatcher === null) {
+                    $connection->unsetEventDispatcher();
+                } else {
+                    $connection->setEventDispatcher($originalDispatcher);
+                }
+            }
+        }
+    }
+
+    private function quarantine(Connection $connection, PDO $pdo): void
+    {
+        if ($connection->getRawReadPdo() === $pdo) {
+            $connection->setReadPdo(null);
+        }
+        if ($connection->getRawPdo() === $pdo) {
+            $connection->setPdo(null);
+            $connection->setReconnector(fn () => throw new SportEventIdentityConflict('CBB odds write refused: owner_quarantined'));
+        }
     }
 
     private function context(array $row): array
@@ -159,7 +287,7 @@ final class CbbOddsWriteGuard
         }
     }
 
-    /** No SESSION mutation; unknown inherited MySQL isolation is a refusal. */
+    /** No SESSION mutation; unknown actual MySQL transaction isolation is a refusal. */
     private function isolation(Connection $connection, PDO $pdo, int $depth): void
     {
         if ($connection->getDriverName() === 'sqlite') {

@@ -12,6 +12,7 @@ use App\Services\OddsApi\GameOddsSnapshotRecorder;
 use App\Services\OddsApi\OddsApiService;
 use App\Services\Sports\Exceptions\SportEventIdentityConflict;
 use App\Support\SportsViewCache;
+use Illuminate\Database\Events\TransactionCommitting;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
@@ -233,3 +234,89 @@ it('refuses storage-distinct object versus list projection changes', function (b
     }))->toThrow(SportEventIdentityConflict::class, 'projection_changed');
     expect(cbbOddsPreservedRows())->toBe($before);
 })->with([false, true]);
+
+it('seals after wildcard committing listeners and rolls the entire observation back', function () {
+    $game = cbbOddsGame();
+    $before = cbbOddsPreservedRows();
+    $connection = DB::connection();
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $connection->setEventDispatcher($dispatcher);
+    $dispatcher->listen('Illuminate\\Database\\Events\\*', function ($eventName, $events) use ($game) {
+        $event = $events[0] ?? null;
+        if ($event instanceof TransactionCommitting && $event->connection === DB::connection()) {
+            DB::table('cbb_games')->where('id', $game->id)->update(['odds_data' => json_encode(['late' => true])]);
+        }
+    });
+    try {
+        expect(fn () => cbbOddsAction(cbbOddsPacket())->execute())->toThrow(SportEventIdentityConflict::class, 'projection_changed');
+    } finally {
+        $connection->setEventDispatcher($original);
+    }
+    expect(cbbOddsPreservedRows())->toBe($before)->and(DB::transactionLevel())->toBe(0);
+});
+
+it('never rolls a replacement PDO back when a local writer loses ownership', function () {
+    $game = cbbOddsGame();
+    $before = cbbOddsPreservedRows();
+    $connection = DB::connection();
+    $captured = $connection->getPdo();
+    $peer = DB::build(config('database.connections.'.config('database.default')));
+    // A different physical owner, same disposable synthetic schema/config.
+    $foreign = $peer->getPdo();
+    $foreign->beginTransaction();
+    try {
+        expect(fn () => app(CbbOddsWriteGuard::class)->persist($game, 'never-committed', function (Game $locked) use ($connection, $foreign): array {
+            $projection = ['odds_api_event_id' => 'never-committed', 'odds_data' => [], 'odds_updated_at' => now()->toImmutable()];
+            $locked->update($projection);
+            $connection->setPdo($foreign);
+
+            return $projection;
+        }))->toThrow(SportEventIdentityConflict::class, 'owner_changed');
+        expect($foreign->inTransaction())->toBeTrue()->and($captured->inTransaction())->toBeFalse();
+    } finally {
+        if ($foreign->inTransaction()) {
+            $foreign->rollBack();
+        }
+        $connection->setPdo($captured);
+    }
+    expect(cbbOddsPreservedRows())->toBe($before);
+});
+
+it('bounds inherited owner-loss cleanup to its acknowledged marker without rolling the caller transaction back', function () {
+    $game = cbbOddsGame();
+    $connection = DB::connection();
+    $captured = $connection->getPdo();
+    $peer = DB::build(config('database.connections.'.config('database.default')));
+    $foreign = $peer->getPdo();
+    $foreign->beginTransaction();
+    $connection->beginTransaction();
+    DB::table('cbb_games')->where('id', $game->id)->update(['home_score' => 7]);
+    $game = $game->fresh();
+    try {
+        expect(fn () => app(CbbOddsWriteGuard::class)->persist($game, 'never-committed', function (Game $locked) use ($connection, $foreign): array {
+            $projection = ['odds_api_event_id' => 'never-committed', 'odds_data' => [], 'odds_updated_at' => now()->toImmutable()];
+            $locked->update($projection);
+            $connection->setPdo($foreign);
+
+            return $projection;
+        }))->toThrow(SportEventIdentityConflict::class, 'owner_changed');
+        $query = $captured->prepare('SELECT home_score, odds_api_event_id FROM cbb_games WHERE id=?');
+        $query->execute([$game->id]);
+        $row = $query->fetch(PDO::FETCH_ASSOC);
+        $query->closeCursor();
+        expect($captured->inTransaction())->toBeTrue()->and($foreign->inTransaction())->toBeTrue()
+            ->and((int) $row['home_score'])->toBe(7)->and($row['odds_api_event_id'])->toBeNull();
+    } finally {
+        // The caller, not the guard, explicitly ends its still-live outer owner.
+        // A changed Connection binding is a reconciliation boundary, not a
+        // claim that its framework counters were restored by the operation.
+        if ($captured->inTransaction()) {
+            $captured->rollBack();
+        }
+        if ($foreign->inTransaction()) {
+            $foreign->rollBack();
+        }
+        $connection->setPdo($captured);
+    }
+});

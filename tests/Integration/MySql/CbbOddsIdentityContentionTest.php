@@ -243,3 +243,49 @@ it('fails closed for an absent or inaccessible synthetic inherited witness witho
         ->toThrow(SportEventIdentityConflict::class, $denied ? 'isolation_unavailable' : 'isolation_unsupported');
     expect(GameOddsSnapshot::count())->toBe(0)->and(MarketQuote::count())->toBe(0)->and(DB::transactionLevel())->toBe(0);
 })->with([false, true]);
+
+it('refuses a before-starting callback replacing its next-transaction RR pin with RC', function () {
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $callbacks = new ReflectionProperty($connection, 'beforeStartingTransaction');
+    $original = $callbacks->getValue($connection);
+    $session = $pdo->query('SELECT @@session.transaction_isolation')->fetchColumn();
+    $connection->beforeStartingTransaction(function ($owner) use ($pdo) {
+        if ($owner->transactionLevel() === 0) {
+            $pdo->exec('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+        }
+    });
+    try {
+        expect(fn () => app(CbbOddsWriteGuard::class)->persist($this->game, 'never-written', fn () => throw new LogicException('writer must not run')))
+            ->toThrow(SportEventIdentityConflict::class, 'isolation_unsupported');
+        expect($connection->getPdo())->toBe($pdo)->and($connection->transactionLevel())->toBe(0)
+            ->and($pdo->inTransaction())->toBeFalse()
+            ->and($pdo->query('SELECT @@session.transaction_isolation')->fetchColumn())->toBe($session)
+            ->and($this->game->fresh()->odds_api_event_id)->toBeNull()
+            ->and(GameOddsSnapshot::count())->toBe(0)->and(MarketQuote::count())->toBe(0);
+    } finally {
+        $callbacks->setValue($connection, $original);
+    }
+});
+
+it('quarantines only the captured pending-pin owner when before-BEGIN fails', function () {
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $callbacks = new ReflectionProperty($connection, 'beforeStartingTransaction');
+    $original = $callbacks->getValue($connection);
+    $connection->beforeStartingTransaction(fn () => throw new RuntimeException('synthetic pre-BEGIN veto'));
+    try {
+        expect(fn () => app(CbbOddsWriteGuard::class)->persist($this->game, 'never-written', fn () => throw new LogicException('writer must not run')))
+            ->toThrow(RuntimeException::class, 'synthetic pre-BEGIN veto');
+        expect($connection->getRawPdo())->toBeNull()->and($pdo->inTransaction())->toBeFalse()
+            ->and($connection->transactionLevel())->toBe(0);
+        expect(fn () => $connection->select('SELECT 1'))->toThrow(SportEventIdentityConflict::class, 'owner_quarantined');
+    } finally {
+        $callbacks->setValue($connection, $original);
+        // Explicitly acquire a new synthetic test owner; never pretend the old
+        // possibly pending one-shot profile has been reset or rearmed.
+        DB::purge();
+    }
+    expect(GameOddsSnapshot::count())->toBe(0)->and(MarketQuote::count())->toBe(0)
+        ->and($this->game->fresh()->odds_api_event_id)->toBeNull();
+});

@@ -289,3 +289,41 @@ it('quarantines only the captured pending-pin owner when before-BEGIN fails', fu
     expect(GameOddsSnapshot::count())->toBe(0)->and(MarketQuote::count())->toBe(0)
         ->and($this->game->fresh()->odds_api_event_id)->toBeNull();
 });
+
+it('never commits or rolls back a new logical transaction opened on the same physical PDO', function () {
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $peer = DB::connection('cbb_odds_peer');
+    $id = $this->game->id;
+    try {
+        expect(fn () => app(CbbOddsWriteGuard::class)->persist($this->game, 'early-commit-unknown', function (Game $game) use ($pdo, $id): array {
+            $projection = ['odds_api_event_id' => 'early-commit-unknown', 'odds_data' => [], 'odds_updated_at' => now()->toImmutable()];
+            $game->update($projection);
+            // Unsupported early physical commit: its original effects cannot
+            // be undone. The new frame is explicitly a different logical owner.
+            $pdo->commit();
+            $pdo->beginTransaction();
+            $q = $pdo->prepare("UPDATE cbb_games SET odds_data=JSON_OBJECT('foreign',TRUE) WHERE id=?");
+            $q->execute([$id]);
+            $q->closeCursor();
+
+            return $projection;
+        }))->toThrow(SportEventIdentityConflict::class, 'owner_lineage_changed');
+        expect($pdo->inTransaction())->toBeTrue()->and($connection->getRawPdo())->toBe($pdo);
+        $q = $pdo->prepare('SELECT odds_data FROM cbb_games WHERE id=?');
+        $q->execute([$id]);
+        expect(json_decode($q->fetchColumn(), true))->toHaveKey('foreign');
+        $q->closeCursor();
+        // Independent owner sees only the original unsupported early commit,
+        // proving the callback's new frame was neither committed nor rolled back.
+        $row = $peer->table('cbb_games')->where('id', $id)->first();
+        expect($row->odds_api_event_id)->toBe('early-commit-unknown')
+            ->and(json_decode($row->odds_data, true))->toBe([]);
+    } finally {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        DB::purge();
+    }
+    expect(json_decode($peer->table('cbb_games')->where('id', $id)->value('odds_data'), true))->toBe([]);
+});

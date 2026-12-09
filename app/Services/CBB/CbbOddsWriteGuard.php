@@ -39,6 +39,7 @@ final class CbbOddsWriteGuard
 
         $nextArmed = false;
         $marker = null;
+        $transactionWitness = null;
         try {
             if ($connection->getDriverName() === 'mysql' && $depth === 0) {
                 // The acknowledgement itself can be uncertain. Never reuse a
@@ -52,13 +53,14 @@ final class CbbOddsWriteGuard
             $this->owner($connection, $pdo, $read, $depth + 1);
             $nextArmed = false;
             if ($connection->getDriverName() === 'mysql') {
-                $this->isolation($connection, $pdo, $depth + 1);
+                $transactionWitness = $this->transactionWitness($pdo);
+                $this->need($transactionWitness['ISOLATION_LEVEL'] === 'REPEATABLE READ', 'isolation_unsupported');
             }
-            if ($depth > 0) {
-                $candidate = 'ps_cbb_odds_'.bin2hex(random_bytes(8));
-                $this->need($pdo->exec('SAVEPOINT '.$candidate) !== false, 'savepoint_unavailable');
-                $marker = $candidate;
-            }
+
+            $candidate = 'ps_cbb_odds_'.bin2hex(random_bytes(8));
+            $this->need($pdo->exec('SAVEPOINT '.$candidate) !== false, 'savepoint_unavailable');
+            $marker = $candidate;
+
             $events = $connection->table('sport_events')->whereIn('id', $eventIds)->orderBy('id')->lockForUpdate()->get()->map(fn ($row) => (array) $row)->all();
             $this->need(count($events) === count($eventIds));
             foreach ($events as $event) {
@@ -80,8 +82,9 @@ final class CbbOddsWriteGuard
             $this->owner($connection, $pdo, $read, $depth + 1);
             $projection = $write($locked);
             $this->owner($connection, $pdo, $read, $depth + 1);
-            $seal = function () use ($connection, $pdo, $read, $depth, $matched, $incomingId, $references, $mappings, $eventIds, $gameIds, $events, $before, $locked, $projection): void {
+            $seal = function () use ($connection, $pdo, $read, $depth, $matched, $incomingId, $references, $mappings, $eventIds, $gameIds, $events, $before, $locked, $projection, $transactionWitness): void {
                 $this->owner($connection, $pdo, $read, $depth + 1);
+                $this->lineage($connection, $pdo, $transactionWitness);
                 $after = (array) $connection->table('cbb_games')->where('id', $matched->id)->first();
                 $unowned = fn (array $row): array => array_diff_key($row, array_flip(['odds_api_event_id', 'odds_data', 'odds_updated_at', 'updated_at']));
                 $this->need($unowned($after) === $unowned($before) && $after['odds_api_event_id'] === $incomingId, 'context_changed');
@@ -90,6 +93,7 @@ final class CbbOddsWriteGuard
                 $this->need($connection->table('sport_events')->whereIn('id', $eventIds)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all() === $events);
                 $this->need($this->gameIds($connection, $matched->id, $references, $eventIds, true) === $gameIds, 'claim_changed');
                 $this->owner($connection, $pdo, $read, $depth + 1);
+                $this->lineage($connection, $pdo, $transactionWitness);
             };
             $seal();
             if ($depth === 0) {
@@ -97,30 +101,44 @@ final class CbbOddsWriteGuard
             } else {
                 // The enclosing caller owns its later physical commit.
                 $connection->commit();
+                $this->owner($connection, $pdo, $read, $depth);
+                $this->lineage($connection, $pdo, $transactionWitness);
+                $this->need($pdo->exec('RELEASE SAVEPOINT '.$marker) !== false, 'savepoint_release');
+                $marker = null;
             }
 
         } catch (Throwable $error) {
-            // Bound cleanup to this operation. Never roll back a replacement
-            // PDO or the caller's entire inherited physical transaction.
+            // A same physical PDO is not evidence of the same logical transaction.
+            // Never commit/roll back a callback's newly opened transaction.
+            $owned = false;
             if ($pdo->inTransaction()) {
-                if ($connection->getRawPdo() === $pdo && $connection->transactionLevel() > $depth) {
-                    $connection->rollBack($depth);
-                } elseif ($depth === 0) {
-                    $pdo->rollBack();
-                    $this->quarantine($connection, $pdo);
-                } elseif ($marker !== null) {
-                    $pdo->exec('ROLLBACK TO SAVEPOINT '.$marker);
-                    $pdo->exec('RELEASE SAVEPOINT '.$marker);
+                try {
+                    if ($connection->getDriverName() === 'mysql') {
+                        $owned = $transactionWitness !== null && $this->transactionWitness($pdo) === $transactionWitness;
+                    } elseif ($marker !== null) {
+                        // This unique acknowledged marker cannot survive COMMIT;
+                        // it also bounds undo to our writes in an inherited frame.
+                        $owned = $pdo->exec('ROLLBACK TO SAVEPOINT '.$marker) !== false;
+                    }
+                } catch (Throwable) {
+                    $owned = false;
+                }
+                if ($owned) {
+                    if ($connection->getRawPdo() === $pdo && $connection->transactionLevel() > $depth) {
+                        $connection->rollBack($depth);
+                    } elseif ($depth === 0) {
+                        $pdo->rollBack();
+                        $this->quarantine($connection, $pdo);
+                    } elseif ($marker !== null) {
+                        $pdo->exec('ROLLBACK TO SAVEPOINT '.$marker);
+                        $pdo->exec('RELEASE SAVEPOINT '.$marker);
+                    }
                 }
             }
-            if ($nextArmed) {
-                try {
-                    if ($pdo->inTransaction()) {
-                        $pdo->rollBack();
-                    }
-                } finally {
-                    $this->quarantine($connection, $pdo);
-                }
+            // Keep a different/unknown active logical frame attached: even
+            // dropping its last PDO reference could roll it back implicitly.
+            if ($nextArmed && ! $pdo->inTransaction()) {
+                $this->quarantine($connection, $pdo);
             }
             throw $error;
         }
@@ -299,6 +317,12 @@ final class CbbOddsWriteGuard
         if ($depth === 0) {
             return;
         }
+        $witness = $this->transactionWitness($pdo);
+        $this->need($witness['ISOLATION_LEVEL'] === 'REPEATABLE READ', 'isolation_unsupported');
+    }
+
+    private function transactionWitness(PDO $pdo): array
+    {
         try {
             $statement = $pdo->query("SELECT t.THREAD_ID, t.EVENT_ID, t.ISOLATION_LEVEL, t.AUTOCOMMIT FROM performance_schema.events_transactions_current t JOIN performance_schema.threads c ON c.THREAD_ID=t.THREAD_ID WHERE c.PROCESSLIST_ID=CONNECTION_ID() AND t.STATE='ACTIVE' AND t.END_EVENT_ID IS NULL");
             $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
@@ -306,7 +330,16 @@ final class CbbOddsWriteGuard
         } catch (Throwable) {
             $this->need(false, 'isolation_unavailable');
         }
-        $this->need(count($rows) === 1 && $rows[0]['ISOLATION_LEVEL'] === 'REPEATABLE READ' && $rows[0]['AUTOCOMMIT'] === 'NO', 'isolation_unsupported');
+        $this->need(count($rows) === 1 && $rows[0]['AUTOCOMMIT'] === 'NO', 'isolation_unsupported');
+
+        return array_map('strval', $rows[0]);
+    }
+
+    private function lineage(Connection $connection, PDO $pdo, ?array $witness): void
+    {
+        if ($connection->getDriverName() === 'mysql') {
+            $this->need($witness !== null && $this->transactionWitness($pdo) === $witness, 'owner_lineage_changed');
+        }
     }
 
     private function projection(Connection $connection, PDO $pdo, Game $game, array $after, mixed $projection, string $incomingId): void

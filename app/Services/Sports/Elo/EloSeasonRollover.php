@@ -18,19 +18,19 @@ class EloSeasonRollover
         private readonly EloSourceContext $sources,
     ) {}
 
-    public function inspect(string $sport, int $season, array $factors): array
+    public function inspect(string $sport, int $season, array $factors, ?array $teamIds = null): array
     {
-        return $this->process($sport, $season, $factors, false);
+        return $this->process($sport, $season, $factors, false, teamIds: $teamIds);
     }
 
     /** Native admitted pipelines may request a rollover; operator apply supplies the reviewed exact plan. */
-    public function execute(string $sport, int $season, array $factors, ?string $expectedFingerprint = null): array
+    public function execute(string $sport, int $season, array $factors, ?string $expectedFingerprint = null, ?array $teamIds = null): array
     {
-        return $this->process($sport, $season, $factors, true, $expectedFingerprint);
+        return $this->process($sport, $season, $factors, true, $expectedFingerprint, $teamIds);
     }
 
     /** One explicit season transition; never infer or reconstruct missing intervening seasons. */
-    private function process(string $sport, int $season, array $factors, bool $apply, ?string $expectedFingerprint = null): array
+    private function process(string $sport, int $season, array $factors, bool $apply, ?string $expectedFingerprint = null, ?array $teamIds = null): array
     {
         if ($expectedFingerprint !== null && preg_match('/\A[a-f0-9]{64}\z/', $expectedFingerprint) !== 1) {
             throw new InvalidArgumentException('An exact reviewed rollover fingerprint is required.');
@@ -38,6 +38,15 @@ class EloSeasonRollover
         if ($season < 1900 || $season > (int) now()->year + 1 || $factors === []
             || array_diff(array_keys($factors), $sport === 'mlb' ? ['team', 'pitcher'] : ['team']) !== []) {
             throw new InvalidArgumentException('Select an explicit supported Elo rollover season and entity factors.');
+        }
+        if ($teamIds !== null) {
+            if ($sport !== 'cbb' || ! array_is_list($teamIds) || $teamIds === [] || count($teamIds) > 100
+                || count(array_unique($teamIds, SORT_REGULAR)) !== count($teamIds)
+                || array_filter($teamIds, fn ($id) => ! is_int($id) || $id < 1) !== []
+                || ($apply && $expectedFingerprint === null)) {
+                throw new InvalidArgumentException('Scoped rollover requires CBB, one to100 unique positive integer team IDs and an explicit apply fingerprint.');
+            }
+            sort($teamIds, SORT_NUMERIC);
         }
         $this->protocol->requireCapability($sport);
         $normalized = [];
@@ -51,7 +60,7 @@ class EloSeasonRollover
             throw new EloAdmissionRefused('elo_rollover_requires_standalone_entry', [], []);
         }
 
-        return $connection->transaction(function () use ($sport, $season, $normalized, $definition, $connection, $apply, $expectedFingerprint): array {
+        return $connection->transaction(function () use ($sport, $season, $normalized, $definition, $connection, $apply, $expectedFingerprint, $teamIds): array {
             $this->protocol->lockGate($connection, $sport, $definition);
             $name = $connection->getName();
             $this->sources->beginObservation();
@@ -59,10 +68,16 @@ class EloSeasonRollover
             foreach (array_keys($normalized) as $type) {
                 $previewDefinition = $this->registry->resolve($sport, $type);
                 $preview = $previewDefinition['entity_model']::on($name)->orderBy('id');
+                if ($teamIds !== null) {
+                    $preview->whereIn('id', $teamIds);
+                }
                 if ($type === 'pitcher') {
                     $preview->whereNotNull('elo_rating')->whereIn('position', ['P', 'SP', 'RP']);
                 }
                 $participants[$type] = $preview->limit(10001)->pluck('id')->all();
+                if ($teamIds !== null && array_map('intval', $participants[$type]) !== $teamIds) {
+                    throw new RuntimeException('Selected CBB team roster is missing or changed.');
+                }
                 if (count($participants[$type]) > 10000) {
                     throw new RuntimeException('Elo rollover preview budget exceeded.');
                 }
@@ -76,12 +91,18 @@ class EloSeasonRollover
                 }
                 $entityDefinition = $this->registry->resolve($sport, $type);
                 $query = $entityDefinition['entity_model']::on($name)->orderBy('id')->lockForUpdate();
+                if ($teamIds !== null) {
+                    $query->whereIn('id', $teamIds);
+                }
                 if ($type === 'pitcher') {
                     $query->whereNotNull('elo_rating')->whereIn('position', ['P', 'SP', 'RP']);
                 }
                 $entityIds = (clone $query)->limit(EloEligibilityPolicy::LIMITS['entities_per_type'] + 1)->toBase()->pluck('id');
                 if ($entityIds->count() > EloEligibilityPolicy::LIMITS['entities_per_type'] || ($type === 'team' && $entityIds->isEmpty())) {
                     throw new RuntimeException('Elo rollover entity budget exceeded or team roster unavailable; considered '.$entityIds->count().' '.$type.' entities.');
+                }
+                if ($teamIds !== null && $entityIds->map(fn ($id) => (int) $id)->all() !== $teamIds) {
+                    throw new RuntimeException('Locked selected CBB team roster changed.');
                 }
                 $entities = $entityDefinition['entity_model']::on($name)->whereIn('id', $entityIds->all())->orderBy('id')->lockForUpdate()->get();
                 if ($entities->count() !== $entityIds->count()) {
@@ -137,6 +158,9 @@ class EloSeasonRollover
                 'write_target_fingerprint' => config('elo_integrity.write_target_fingerprints.'.$sport),
                 'factors' => $normalized, 'items' => $planItems,
                 'locked_source_fingerprints' => array_map(fn (array $source): string => $this->hasher->hash($source), $locked['sources'])];
+            if ($teamIds !== null) {
+                $plan['selection'] = ['version' => 'cbb-explicit-team-scope-v1', 'entity_type' => 'team', 'entity_ids' => $teamIds];
+            }
             $fingerprint = $this->hasher->hash($plan);
             if ($expectedFingerprint !== null && ! hash_equals($expectedFingerprint, $fingerprint)) {
                 throw new RuntimeException('The reviewed Elo rollover plan changed; inspect the current plan again.');
@@ -163,6 +187,10 @@ class EloSeasonRollover
                     'prior_game_snapshot' => $head->getRelation('integrityInitialization')->evidence['game']
                         ?? $head->getRelation('integrityInitialization')->evidence['prior_game_snapshot'] ?? null,
                     'original_historical_model_provenance' => 'retained_as_previously_admitted'];
+                if ($teamIds !== null) {
+                    $evidence['reviewed_selection'] = $plan['selection'];
+                    $evidence['reviewed_plan_fingerprint'] = $fingerprint;
+                }
                 $payload = ['sport' => $sport, 'entity_type' => $item['type'], 'entity_id' => (int) $item['entity']->id,
                     'season' => $season, 'calculation_version' => $definition['version'], 'configuration_hash' => $definition['configuration_hash'],
                     'kind' => 'season_rollover', 'baseline_kind' => 'prior_admitted_head', 'rating_before' => $head->rating,

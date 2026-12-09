@@ -14,6 +14,7 @@ class RolloverEloCommand extends Command
         {--season= : Explicit immediately following admitted season}
         {--team-factor= : Explicit finite factor from zero to one; zero carries ratings forward}
         {--pitcher-factor= : Explicit MLB pitcher factor; MLB requires both entity factors}
+        {--team-ids= : CBB only, one to100 comma-separated explicit team IDs; omitted keeps whole-roster behavior}
         {--apply : Apply the exact reviewed current plan; default is dry run}
         {--fingerprint= : Exact current dry-run fingerprint required for apply}';
 
@@ -36,9 +37,31 @@ class RolloverEloCommand extends Command
             $factors['pitcher'] = $this->option('pitcher-factor');
         }
         try {
-            $result = $this->option('apply')
-                ? $rollover->execute($sport, $season, $factors, (string) $this->option('fingerprint'))
-                : $rollover->inspect($sport, $season, $factors);
+            $teamIds = null;
+            if ($this->option('team-ids') !== null) {
+                $input = $this->option('team-ids');
+                if ($sport !== 'cbb' || ! is_string($input) || strlen($input) > 2000
+                    || preg_match('/\A[1-9][0-9]*(?:,[1-9][0-9]*){0,99}\z/D', $input) !== 1) {
+                    throw new \InvalidArgumentException('Explicit CBB team ID list required.');
+                }
+                $teamIds = [];
+                foreach (explode(',', $input) as $id) {
+                    $parsed = filter_var($id, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+                    if ($parsed === false) {
+                        throw new \InvalidArgumentException('Positive representable team IDs required.');
+                    }
+                    $teamIds[] = $parsed;
+                }
+            }
+            if ($teamIds === null) {
+                $result = $this->option('apply')
+                    ? $rollover->execute($sport, $season, $factors, (string) $this->option('fingerprint'))
+                    : $rollover->inspect($sport, $season, $factors);
+            } else {
+                $result = $this->option('apply')
+                    ? $rollover->execute($sport, $season, $factors, (string) $this->option('fingerprint'), $teamIds)
+                    : $rollover->inspect($sport, $season, $factors, $teamIds);
+            }
         } catch (EloAdmissionRefused $exception) {
             $this->error(json_encode($exception->context(), JSON_THROW_ON_ERROR));
 

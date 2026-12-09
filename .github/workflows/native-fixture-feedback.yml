@@ -1,0 +1,142 @@
+name: Native fixture feedback experiment
+on:
+  push:
+    branches:
+      - codex/ci-native-fixture-feedback-20261209
+permissions:
+  contents: read
+jobs:
+  native8-feedback:
+    name: Native8 cold warm feedback (branch only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: picksports_test_readiness
+          MYSQL_USER: picksports_test
+          MYSQL_PASSWORD: testing-disposable
+          MYSQL_ROOT_PASSWORD: testing-root
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: mysql
+      DB_URL: ''
+      DB_HOST: 127.0.0.1
+      DB_PORT: '3306'
+      DB_SOCKET: ''
+      DB_DATABASE: picksports_test_readiness
+      DB_USERNAME: picksports_test
+      DB_PASSWORD: testing-disposable
+      PICKSPORTS_TEST_MYSQL_DATABASE: picksports_test_readiness
+      PICKSPORTS_TEST_MYSQL_AUX_SCHEMA: picksports_test_readiness_ai_aux
+      CACHE_STORE: array
+      SESSION_DRIVER: array
+      QUEUE_CONNECTION: sync
+      MAIL_MAILER: array
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: pdo_mysql
+          tools: composer:v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: composer install --no-interaction --no-scripts --prefer-dist --optimize-autoloader
+      - run: npm ci
+      - run: cp .env.example .env.testing
+      - run: mkdir -p bootstrap/cache storage/framework/{cache,sessions,testing,views} storage/logs
+      - run: php artisan key:generate --env=testing --no-interaction
+      - run: php artisan package:discover --ansi
+      - name: Prepare disposable transaction observation and explicit UTC defaults
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Scope: the per-job disposable MySQL service only.
+          docker exec -e MYSQL_PWD=testing-root '${{ job.services.mysql.id }}' \
+            mysql --user=root --batch --execute="
+            SELECT @@GLOBAL.time_zone AS fixture_previous_global_time_zone;
+            SET GLOBAL time_zone = '+00:00';
+            SELECT @@GLOBAL.time_zone AS fixture_required_global_time_zone;
+            SET GLOBAL lock_wait_timeout = 15;
+            SET GLOBAL log_bin_trust_function_creators = 1;
+            SELECT @@GLOBAL.log_bin_trust_function_creators AS fixture_trigger_creation_enabled;
+            SELECT @@GLOBAL.lock_wait_timeout AS fixture_metadata_lock_wait_timeout;
+            GRANT SELECT ON performance_schema.events_transactions_current TO 'picksports_test'@'%';
+            GRANT SELECT ON performance_schema.threads TO 'picksports_test'@'%';
+            UPDATE performance_schema.setup_instruments SET ENABLED='YES', TIMED='YES' WHERE NAME='transaction';
+            UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME='events_transactions_current';"
+          fixture_session_timezone="$(docker exec -e MYSQL_PWD=testing-disposable '${{ job.services.mysql.id }}' \
+            mysql --user=picksports_test --batch --skip-column-names --execute='SELECT @@SESSION.time_zone')"
+          test "$fixture_session_timezone" = '+00:00'
+          printf 'Fresh disposable app connection uses explicit %s\n' "$fixture_session_timezone"
+      - name: Build real main assets for native HTML response contracts
+        run: npm run build
+      - name: Native schema safety preflight
+        run: php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml --group=mysql-schema-preflight --fail-on-empty-test-suite --compact
+      - name: Discover threecase exact identities
+        run: |
+          mkdir -p storage/framework/testing/native8-feedback/threecase
+          php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml tests/Integration/MySql/ProviderRefreshConcurrencyTest.php tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php --filter='serializes independent first reservations|reserves and applies using current reads|refuses a previously unknown current predecessor' --list-tests-xml=storage/framework/testing/native8-feedback/threecase/full.xml --do-not-cache-result
+          cp storage/framework/testing/native8-feedback/threecase/full.xml storage/framework/testing/native8-feedback/threecase/planned-1.xml
+          python3 - <<'PYCOUNT'
+          import xml.etree.ElementTree as E
+          ids = [n.attrib['id'] for n in E.parse('storage/framework/testing/native8-feedback/threecase/full.xml').getroot().iter() if n.tag.rsplit('}', 1)[-1] == 'testMethod']
+          assert len(ids) == 3 and len(ids) == len(set(ids))
+          import hashlib, json
+          assert hashlib.sha256(json.dumps(ids, separators=(',', ':')).encode()).hexdigest() == '6c7b348239e0ecdcc37be80a4d1000acb56dfc14d0f3f2a34e6e6a3baa26573f'
+          print('Exact discovery: ' + str(len(ids)))
+          PYCOUNT
+      - name: Execute threecase existing cases
+        env:
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/native8-feedback/threecase/events-1.jsonl
+        run: php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml tests/Integration/MySql/ProviderRefreshConcurrencyTest.php tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php --filter='serializes independent first reservations|reserves and applies using current reads|refuses a previously unknown current predecessor' --bootstrap=scripts/php-ci-bootstrap.php --log-junit=storage/framework/testing/native8-feedback/threecase/junit-1.xml --log-events-text=storage/framework/testing/native8-feedback/threecase/phpunit-events.txt --stop-on-error --stop-on-failure --fail-on-empty-test-suite --do-not-cache-result --profile
+      - name: Verify threecase completeness
+        run: python3 scripts/verify-php-ci-results.py storage/framework/testing/native8-feedback/threecase --shards=1
+      - name: Upload threecase evidence immediately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native8-feedback-threecase
+          path: storage/framework/testing/native8-feedback/threecase
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Discover lane8 exact identities
+        run: |
+          mkdir -p storage/framework/testing/native8-feedback/lane8
+          php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml tests/Integration/MySql/ProviderRefreshConcurrencyTest.php tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php tests/Integration/MySql/CfbGenericWindowRecoveryTest.php tests/Integration/MySql/MlbInferenceOutputCommitTest.php tests/Integration/MySql/MatchupPublicationSnapshotTest.php tests/Integration/MySql/MlbCandidateSettlementSnapshotTest.php tests/Integration/MySql/ResultCorrectionSnapshotTest.php tests/Integration/MySql/PublicationEffectUpgradeTest.php --list-tests-xml=storage/framework/testing/native8-feedback/lane8/full.xml --do-not-cache-result
+          cp storage/framework/testing/native8-feedback/lane8/full.xml storage/framework/testing/native8-feedback/lane8/planned-1.xml
+          python3 - <<'PYCOUNT'
+          import xml.etree.ElementTree as E
+          ids = [n.attrib['id'] for n in E.parse('storage/framework/testing/native8-feedback/lane8/full.xml').getroot().iter() if n.tag.rsplit('}', 1)[-1] == 'testMethod']
+          assert len(ids) == 31 and len(ids) == len(set(ids))
+          import hashlib, json
+          assert hashlib.sha256(json.dumps(ids, separators=(',', ':')).encode()).hexdigest() == 'ba5db866b69cc2443cf2089c1c2e99c4db8d139a4027b3b79b686398d351533c'
+          print('Exact discovery: ' + str(len(ids)))
+          PYCOUNT
+      - name: Execute lane8 existing cases
+        env:
+          PICKSPORTS_PHP_CI_EVENTS: storage/framework/testing/native8-feedback/lane8/events-1.jsonl
+        run: php -d memory_limit=1536M vendor/bin/pest --configuration=phpunit.mysql.xml tests/Integration/MySql/ProviderRefreshConcurrencyTest.php tests/Integration/MySql/EloCoordinatedWriterConcurrencyTest.php tests/Integration/MySql/CfbGenericWindowRecoveryTest.php tests/Integration/MySql/MlbInferenceOutputCommitTest.php tests/Integration/MySql/MatchupPublicationSnapshotTest.php tests/Integration/MySql/MlbCandidateSettlementSnapshotTest.php tests/Integration/MySql/ResultCorrectionSnapshotTest.php tests/Integration/MySql/PublicationEffectUpgradeTest.php --bootstrap=scripts/php-ci-bootstrap.php --log-junit=storage/framework/testing/native8-feedback/lane8/junit-1.xml --log-events-text=storage/framework/testing/native8-feedback/lane8/phpunit-events.txt --stop-on-error --stop-on-failure --fail-on-empty-test-suite --do-not-cache-result --profile
+      - name: Verify lane8 completeness
+        run: python3 scripts/verify-php-ci-results.py storage/framework/testing/native8-feedback/lane8 --shards=1
+      - name: Upload lane8 evidence immediately
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native8-feedback-lane8
+          path: storage/framework/testing/native8-feedback/lane8
+          if-no-files-found: warn
+          retention-days: 7

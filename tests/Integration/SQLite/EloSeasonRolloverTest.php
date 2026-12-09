@@ -1,6 +1,7 @@
 <?php
 
 use App\Actions\MLB\CalculateElo;
+use App\Exceptions\EloAdmissionRefused;
 use App\Models\CBB\Team;
 use App\Models\NFL\EloRating;
 use App\Models\NFL\Game;
@@ -144,3 +145,119 @@ it('refuses stale roster context or factor fingerprints before an operator trans
         ->and(SportEloSeasonInitialization::where('kind', 'season_rollover')->count())->toBe(0)
         ->and(SportEloEntityHead::where('season', 2027)->count())->toBe(0);
 })->with([true, false]);
+
+function scopedCbbRolloverFixture(): array
+{
+    [$home, $away] = rolloverEloFixture('cbb');
+    $alreadyCurrent = Team::factory()->create(['elo_rating' => 1500]);
+    SportEloWriterGate::whereKey('cbb')->update(['mode' => 'admitting']);
+    $admission = app(EloBaselineAdmission::class);
+    $report = $admission->inspect('cbb', 2027, 'team', [$alreadyCurrent->id]);
+    $admission->apply('cbb', 2027, 'team', [$alreadyCurrent->id], $report['fingerprint'], 'synthetic-current-cohort');
+    SportEloWriterGate::whereKey('cbb')->update(['mode' => 'active']);
+    $inactive = Team::factory()->create(['elo_rating' => 1234]); // Not a game participant; no fabricated baseline.
+
+    return [$home, $away, $alreadyCurrent, $inactive];
+}
+
+it('rolls exactly the reviewed CBB scope alongside current baselines and inactive registry rows then permits real forward games', function () {
+    [$home, $away, $current, $inactive] = scopedCbbRolloverFixture();
+    $service = app(EloSeasonRollover::class);
+    $preserved = [$current->fresh()->getRawOriginal(), $inactive->fresh()->getRawOriginal(), SportEloEntityHead::where('entity_id', $current->id)->firstOrFail()->getRawOriginal(), SportEloSeasonInitialization::where('entity_id', $current->id)->firstOrFail()->getRawOriginal()];
+    expect(fn () => $service->inspect('cbb', 2027, ['team' => '0']))->toThrow(RuntimeException::class)
+        ->and(fn () => $service->inspect('cbb', 2027, ['team' => '0'], [$home->id, $current->id]))->toThrow(RuntimeException::class);
+    $arguments = ['sport' => 'cbb', '--season' => 2027, '--team-factor' => '0', '--team-ids' => $away->id.','.$home->id];
+    $before = [SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()];
+    expect(Artisan::call('sports:rollover-elo', $arguments))->toBe(0);
+    $plan = json_decode(Artisan::output(), true, flags: JSON_THROW_ON_ERROR);
+    expect($plan['dry_run'])->toBeTrue()->and($plan['selection']['entity_ids'])->toBe([$home->id, $away->id])
+        ->and([SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()])->toBe($before);
+    // An unrelated new registry row does not widen or invalidate an explicit scope.
+    Team::factory()->create(['elo_rating' => 1222]);
+    expect(Artisan::call('sports:rollover-elo', [...$arguments, '--apply' => true, '--fingerprint' => $plan['fingerprint']]))->toBe(0)
+        ->and(SportEloSeasonInitialization::where('kind', 'season_rollover')->count())->toBe(2);
+    $receipt = SportEloSeasonInitialization::where('kind', 'season_rollover')->firstOrFail();
+    expect($receipt->evidence['reviewed_selection'])->toBe($plan['selection'])
+        ->and($receipt->evidence['reviewed_plan_fingerprint'])->toBe($plan['fingerprint'])
+        ->and([$current->fresh()->getRawOriginal(), $inactive->fresh()->getRawOriginal(), SportEloEntityHead::where('entity_id', $current->id)->firstOrFail()->getRawOriginal(), SportEloSeasonInitialization::where('entity_id', $current->id)->firstOrFail()->getRawOriginal()])->toBe($preserved);
+    $again = $service->inspect('cbb', 2027, ['team' => '0'], [$home->id, $away->id]);
+    $stable = [SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()];
+    expect($service->execute('cbb', 2027, ['team' => '0'], $again['fingerprint'], [$home->id, $away->id])['changed_entities'])->toBe(0)
+        ->and([SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()])->toBe($stable);
+    $game = App\Models\CBB\Game::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $current->id, 'season' => 2027, 'season_type' => '2', 'status' => 'STATUS_FINAL', 'home_score' => 80, 'away_score' => 70, 'game_date' => '2026-12-01', 'game_time' => '18:00:00']);
+    (new App\Actions\CBB\CalculateElo)->execute($game);
+    expect(SportEloApplication::where('sport', 'cbb')->where('game_id', $game->id)->count())->toBe(1)
+        ->and(SportEloEntityHead::where('entity_id', $inactive->id)->exists())->toBeFalse();
+});
+
+it('refuses unsafe CBB scoped inputs without changing default rollover behavior or any ledger', function (string $problem) {
+    [$home, $away] = rolloverEloFixture('cbb');
+    $ids = match ($problem) {
+        'empty' => [], 'duplicate' => [$home->id, $home->id], 'zero' => [0], 'string' => [(string) $home->id],
+        'over budget' => range(1, 101), 'missing' => [$home->id, 999999], 'other sport' => [$home->id],
+    };
+    $before = [SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()];
+    expect(fn () => app(EloSeasonRollover::class)->inspect($problem === 'other sport' ? 'nfl' : 'cbb', 2027, ['team' => '0'], $ids))->toThrow($problem === 'missing' ? RuntimeException::class : InvalidArgumentException::class)
+        ->and([SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()])->toBe($before);
+})->with(['empty', 'duplicate', 'zero', 'string', 'over budget', 'missing', 'other sport']);
+
+it('binds selected IDs and factor to the reviewed CBB plan and requires an explicit fingerprint', function () {
+    [$home, $away] = rolloverEloFixture('cbb');
+    $service = app(EloSeasonRollover::class);
+    $single = $service->inspect('cbb', 2027, ['team' => '0'], [$home->id]);
+    expect(fn () => $service->execute('cbb', 2027, ['team' => '0'], null, [$home->id]))->toThrow(InvalidArgumentException::class)
+        ->and(fn () => $service->execute('cbb', 2027, ['team' => '0'], $single['fingerprint'], [$home->id, $away->id]))->toThrow(RuntimeException::class)
+        ->and(fn () => $service->execute('cbb', 2027, ['team' => '0.3'], $single['fingerprint'], [$home->id]))->toThrow(RuntimeException::class)
+        ->and(SportEloSeasonInitialization::where('kind', 'season_rollover')->count())->toBe(0);
+});
+
+it('keeps prior-season pending source closure mandatory in a selected CBB transition', function () {
+    [$home, $away] = rolloverEloFixture('cbb');
+    App\Models\CBB\Game::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $away->id, 'season' => 2026, 'season_type' => '2', 'status' => 'STATUS_FINAL', 'home_score' => 80, 'away_score' => 70, 'game_date' => '2026-03-01', 'game_time' => '18:00:00']);
+    $before = [SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()];
+    expect(fn () => app(EloSeasonRollover::class)->inspect('cbb', 2027, ['team' => '0'], [$home->id]))->toThrow(EloAdmissionRefused::class)
+        ->and([SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()])->toBe($before);
+});
+
+it('rolls a failed selected CBB persistence operation back without changing unselected baselines', function () {
+    [$home, $away, $current] = scopedCbbRolloverFixture();
+    $service = app(EloSeasonRollover::class);
+    $plan = $service->inspect('cbb', 2027, ['team' => '0.3'], [$home->id, $away->id]);
+    $before = [Team::get()->map->getRawOriginal()->all(), SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()];
+    $original = Team::getEventDispatcher();
+    $dispatcher = clone $original;
+    $dispatcher->listen('eloquent.saving: '.Team::class, function ($team) use ($away) {
+        if ($team->id === $away->id) {
+            throw new RuntimeException('selected fixture write failure');
+        }
+    });
+    Team::setEventDispatcher($dispatcher);
+    try {
+        expect(fn () => $service->execute('cbb', 2027, ['team' => '0.3'], $plan['fingerprint'], [$home->id, $away->id]))->toThrow(RuntimeException::class, 'selected fixture write failure');
+    } finally {
+        Team::setEventDispatcher($original);
+    }
+    expect([Team::get()->map->getRawOriginal()->all(), SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()])->toBe($before);
+});
+
+it('does not turn an unselected registry row into an exemption when it becomes a real CBB game participant', function () {
+    [$home, , , $inactive] = scopedCbbRolloverFixture();
+    $service = app(EloSeasonRollover::class);
+    $plan = $service->inspect('cbb', 2027, ['team' => '0'], [$home->id]);
+    $service->execute('cbb', 2027, ['team' => '0'], $plan['fingerprint'], [$home->id]);
+    $game = App\Models\CBB\Game::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $inactive->id, 'season' => 2027, 'season_type' => '2', 'status' => 'STATUS_FINAL', 'home_score' => 80, 'away_score' => 70, 'game_date' => '2026-12-01', 'game_time' => '18:00:00']);
+    $before = [Team::get()->map->getRawOriginal()->all(), SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()];
+    expect(fn () => (new App\Actions\CBB\CalculateElo)->execute($game))->toThrow(RuntimeException::class)
+        ->and(SportEloApplication::where('sport', 'cbb')->where('game_id', $game->id)->count())->toBe(0)
+        ->and([Team::get()->map->getRawOriginal()->all(), SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()])->toBe($before);
+});
+
+it('rejects malformed scoped CLI identities before touching a managed cohort', function () {
+    [$home] = rolloverEloFixture('cbb');
+    $before = [SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()];
+    foreach (['', '0', '01', '1,', '1, 2', '9999999999999999999999', $home->id.','.$home->id] as $ids) {
+        expect(Artisan::call('sports:rollover-elo', ['sport' => 'cbb', '--season' => 2027, '--team-factor' => '0', '--team-ids' => $ids]))->toBe(1);
+    }
+    expect(Artisan::call('sports:rollover-elo', ['sport' => 'nfl', '--season' => 2027, '--team-factor' => '0', '--team-ids' => (string) $home->id]))->toBe(1)
+        ->and([SportEloEntityHead::get()->toArray(), SportEloSeasonInitialization::get()->toArray()])->toBe($before);
+});

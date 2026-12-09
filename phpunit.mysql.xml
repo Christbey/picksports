@@ -30,6 +30,7 @@
             <file>tests/Feature/Sports/BasketballEpaCommandHooksTest.php</file>
             <file>tests/Feature/CBB/CbbModelComponentHeartbeatTest.php</file>
             <file>tests/Feature/CBB/CbbOddsIdentityCommitTest.php</file>
+            <file>tests/Feature/CBB/CbbSecondaryIdentityRepairTest.php</file>
             <file>tests/Feature/ESPN/CFB/SyncGameDetailsSelectionTest.php</file>
             <file>tests/Integration/SQLite/CfbPlayObservationTest.php</file>
             <file>tests/Integration/SQLite/CfbDetailsReceiptProducerTest.php</file>

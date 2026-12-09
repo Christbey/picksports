@@ -12,6 +12,7 @@ use App\Services\OddsApi\GameOddsSnapshotRecorder;
 use App\Services\OddsApi\OddsApiService;
 use App\Services\Sports\Exceptions\SportEventIdentityConflict;
 use App\Support\SportsViewCache;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\Events\TransactionCommitting;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -431,4 +432,56 @@ it('accepts one explicit alias only when the opposite raw side is independently 
     expect(cbbSelectionAction($packet, 'Home School Home', null)->execute())->toBe(1)
         ->and(GameOddsSnapshot::sole()->game_id)->toBe($game->id)
         ->and($game->fresh()->odds_api_event_id)->toBe('incoming-alias');
+});
+
+it('seals current rows without invoking a query listener armed by committing callbacks', function () {
+    $game = cbbOddsGame();
+    $before = cbbOddsPreservedRows();
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $connection->setEventDispatcher($dispatcher);
+    $armed = false;
+    $changed = false;
+    $dispatcher->listen(TransactionCommitting::class, function ($event) use ($connection, &$armed) {
+        if ($event->connection === $connection) {
+            $armed = true;
+        }
+    });
+    $dispatcher->listen(QueryExecuted::class, function ($event) use ($connection, $pdo, $game, &$armed, &$changed) {
+        if ($armed && ! $changed && $event->connection === $connection && str_starts_with(strtolower($event->sql), 'select *') && str_contains($event->sql, 'cbb_games')) {
+            $changed = true;
+            $q = $pdo->prepare('UPDATE cbb_games SET odds_data=? WHERE id=?');
+            $q->execute([json_encode(['late_query' => true]), $game->id]);
+            $q->closeCursor();
+        }
+    });
+    try {
+        expect(cbbOddsAction(cbbOddsPacket())->execute())->toBe(1);
+    } finally {
+        $connection->setEventDispatcher($original);
+    }
+    // MySQL JSON reorders object properties. Sort maps only, retaining list
+    // order and strict scalar types in the complete intended projection.
+    $sortMaps = function (mixed $value) use (&$sortMaps): mixed {
+        if (! is_array($value)) {
+            return $value;
+        }
+        if (! array_is_list($value)) {
+            ksort($value, SORT_STRING);
+        }
+
+        return array_map($sortMaps, $value);
+    };
+    $after = cbbOddsPreservedRows();
+    expect($armed)->toBeTrue()->and($changed)->toBeFalse()
+        ->and($game->fresh()->odds_api_event_id)->toBe('incoming-alias')
+        ->and($sortMaps($game->fresh()->odds_data))->toBe($sortMaps(app(OddsApiService::class)->extractOddsData(cbbOddsPacket())))
+        ->and(GameOddsSnapshot::count())->toBe(1)->and(MarketQuote::count())->toBe(2)
+        ->and($after['sport_events'])->toBe($before['sport_events'])
+        ->and($after['sport_event_provider_mappings'])->toBe($before['sport_event_provider_mappings'])
+        ->and($after['predictions'])->toBe($before['predictions'])
+        ->and(DB::transactionLevel())->toBe(0);
+
 });

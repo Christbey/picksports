@@ -85,13 +85,16 @@ final class CbbOddsWriteGuard
             $seal = function () use ($connection, $pdo, $read, $depth, $matched, $incomingId, $references, $mappings, $eventIds, $gameIds, $events, $before, $locked, $projection, $transactionWitness): void {
                 $this->owner($connection, $pdo, $read, $depth + 1);
                 $this->lineage($connection, $pdo, $transactionWitness);
-                $after = (array) $connection->table('cbb_games')->where('id', $matched->id)->first();
+                // Final reads must not dispatch QueryExecuted after materializing
+                // a row. All current reads below use only the captured owner PDO.
                 $unowned = fn (array $row): array => array_diff_key($row, array_flip(['odds_api_event_id', 'odds_data', 'odds_updated_at', 'updated_at']));
-                $this->need($unowned($after) === $unowned($before) && $after['odds_api_event_id'] === $incomingId, 'context_changed');
-                $this->projection($connection, $pdo, $locked, $after, $projection, $incomingId);
-                $this->need($this->mappings($connection, $references, true) === $mappings, 'mapping_changed');
-                $this->need($connection->table('sport_events')->whereIn('id', $eventIds)->orderBy('id')->get()->map(fn ($row) => (array) $row)->all() === $events);
-                $this->need($this->gameIds($connection, $matched->id, $references, $eventIds, true) === $gameIds, 'claim_changed');
+                $raw = $this->rawRows($connection, $pdo, $connection->table('cbb_games')->where('id', $matched->id)->limit(1)->lockForUpdate());
+                $this->need(count($raw) === 1 && $unowned($raw[0]) === $unowned($before) && $raw[0]['odds_api_event_id'] === $incomingId, 'context_changed');
+                $this->projection($connection, $pdo, $locked, $raw[0], $projection, $incomingId);
+                $this->need($this->rawRows($connection, $pdo, $this->mappingQuery($connection, $references, true)) === $mappings, 'mapping_changed');
+                $this->need($this->rawRows($connection, $pdo, $connection->table('sport_events')->whereIn('id', $eventIds)->orderBy('id')->lockForUpdate()) === $events);
+                $claims = $this->rawRows($connection, $pdo, $this->gameQuery($connection, $matched->id, $references, $eventIds)->select('id')->lockForUpdate());
+                $this->need(array_map('intval', array_column($claims, 'id')) === $gameIds, 'claim_changed');
                 $this->owner($connection, $pdo, $read, $depth + 1);
                 $this->lineage($connection, $pdo, $transactionWitness);
             };
@@ -230,6 +233,17 @@ final class CbbOddsWriteGuard
         }
     }
 
+    /** No Connection query dispatch, reconnect, model hydration or source callbacks. */
+    private function rawRows(Connection $connection, PDO $pdo, Builder $query): array
+    {
+        $statement = $pdo->prepare($query->toSql());
+        $this->need($statement->execute($connection->prepareBindings($query->getBindings())), 'final_read_refused');
+        $rows = $statement->fetchAll(PDO::FETCH_ASSOC);
+        $statement->closeCursor();
+
+        return $rows;
+    }
+
     private function context(array $row): array
     {
         return array_intersect_key($row, array_flip(['id', 'espn_event_id', 'espn_uid', 'sport_event_id', 'odds_api_event_id', 'home_team_id', 'away_team_id', 'season', 'season_type', 'game_date', 'game_time', 'status']));
@@ -249,11 +263,16 @@ final class CbbOddsWriteGuard
 
     private function mappings(Connection $connection, array $references, bool $lock): array
     {
+        return $this->mappingQuery($connection, $references, $lock)->get()->map(fn ($row) => (array) $row)->all();
+    }
+
+    private function mappingQuery(Connection $connection, array $references, bool $lock): Builder
+    {
         return $connection->table('sport_event_provider_mappings')->where(function ($query) use ($references): void {
             foreach ($references as [$provider, $id, $uid]) {
                 $query->orWhere(fn ($query) => $query->where('provider', $provider)->where(fn ($query) => $query->where('provider_event_id', $id)->when($uid !== null && $uid !== '', fn ($query) => $query->orWhere('provider_uid', $uid))));
             }
-        })->orderBy('id')->when($lock, fn ($query) => $query->lockForUpdate())->limit(9)->get()->map(fn ($row) => (array) $row)->all();
+        })->orderBy('id')->when($lock, fn ($query) => $query->lockForUpdate())->limit(9);
     }
 
     private function eventIds(array $game, array $mappings): array

@@ -320,3 +320,115 @@ it('bounds inherited owner-loss cleanup to its acknowledged marker without rolli
         $connection->setPdo($captured);
     }
 });
+
+function cbbWeakOddsGame(): Game
+{
+    $game = cbbOddsGame();
+    $game->homeTeam->update(['school' => 'Separate Northern College', 'mascot' => 'Falcons', 'abbreviation' => 'Home']);
+    $game->awayTeam->update(['school' => 'Separate Southern College', 'mascot' => 'Tigers', 'abbreviation' => 'Away']);
+
+    return $game->fresh();
+}
+
+function cbbSelectionPacket(string $home = 'Home School Home', string $away = 'Away School Away'): array
+{
+    $packet = cbbOddsPacket();
+    $packet['home_team'] = $home;
+    $packet['away_team'] = $away;
+    $packet['bookmakers'][0]['markets'][0]['outcomes'][0]['name'] = $home;
+    $packet['bookmakers'][0]['markets'][0]['outcomes'][1]['name'] = $away;
+
+    return $packet;
+}
+
+function cbbSelectionAction(array $packet, ?string $home = null, ?string $away = null, ?GameOddsSnapshotRecorder $recorder = null): SyncOddsForGames
+{
+    $api = Mockery::mock(OddsApiService::class)->makePartial();
+    $api->shouldReceive('getOdds')->once()->with('basketball_ncaab')->andReturn([$packet]);
+    $api->shouldReceive('mappedEspnTeamName')->with('basketball_ncaab', $packet['home_team'])->andReturn($home);
+    $api->shouldReceive('mappedEspnTeamName')->with('basketball_ncaab', $packet['away_team'])->andReturn($away);
+
+    return new SyncOddsForGames($api, app(SportsViewCache::class), $recorder);
+}
+
+it('prefers the unique exact pair over an earlier candidate that also passes the real fuzzy predicate', function () {
+    // Shape established by retained104043 replay: both unmapped, both fuzzy,
+    // only the later candidate exact on BOTH sides; not original-writer proof.
+    $weak = cbbWeakOddsGame();
+    $exact = cbbOddsGame();
+    $packet = cbbSelectionPacket();
+    $api = app(OddsApiService::class);
+    expect($api->fuzzyMatchTeams($packet['home_team'], $packet['away_team'], ['Separate Northern College', 'Falcons', 'Home'], ['Separate Southern College', 'Tigers', 'Away'], 85, null))->toBeTrue();
+    expect(cbbSelectionAction($packet)->execute())->toBe(1)
+        ->and($weak->fresh()->odds_api_event_id)->toBeNull()
+        ->and($exact->fresh()->odds_api_event_id)->toBe('incoming-alias')
+        ->and(GameOddsSnapshot::sole()->game_id)->toBe($exact->id);
+});
+
+it('never treats an absent mapped side as paired identity authority', function (bool $partial) {
+    cbbWeakOddsGame();
+    $packet = cbbSelectionPacket('Home School Home', 'Completely Unrelated Opponent');
+    $recorder = Mockery::mock(GameOddsSnapshotRecorder::class);
+    $recorder->shouldNotReceive('record');
+    $before = cbbOddsPreservedRows();
+    expect(cbbSelectionAction($packet, $partial ? 'Separate Northern College Falcons' : null, null, $recorder)->execute())->toBe(0);
+    expect(cbbOddsPreservedRows())->toBe($before);
+})->with([false, true]);
+
+it('holds ambiguous exact mapped or fuzzy pairs before any observation is recorded', function (string $tier) {
+    if ($tier === 'fuzzy') {
+        $weak = cbbWeakOddsGame();
+        cbbOddsGame()->update(['home_team_id' => $weak->home_team_id, 'away_team_id' => $weak->away_team_id]);
+    } else {
+        cbbOddsGame();
+        cbbOddsGame();
+    }
+    $packet = $tier === 'mapped' ? cbbSelectionPacket('Provider Home Label', 'Provider Away Label') : cbbSelectionPacket();
+    $recorder = Mockery::mock(GameOddsSnapshotRecorder::class);
+    $recorder->shouldNotReceive('record');
+    $before = cbbOddsPreservedRows();
+    expect(cbbSelectionAction($packet, $tier === 'mapped' ? 'Home School Home' : null, $tier === 'mapped' ? 'Away School Away' : null, $recorder)->execute())->toBe(0);
+    expect(cbbOddsPreservedRows())->toBe($before);
+})->with(['exact', 'mapped', 'fuzzy']);
+
+it('retains a unique complete mapped alias and unique full fuzzy pair', function (bool $mapped) {
+    $game = $mapped ? cbbOddsGame() : cbbWeakOddsGame();
+    $packet = $mapped ? cbbSelectionPacket('Provider Home Label', 'Provider Away Label') : cbbSelectionPacket();
+    expect(cbbSelectionAction($packet, $mapped ? 'Home School Home' : null, $mapped ? 'Away School Away' : null)->execute())->toBe(1)
+        ->and(GameOddsSnapshot::sole()->game_id)->toBe($game->id)
+        ->and($game->fresh()->odds_api_event_id)->toBe('incoming-alias');
+})->with([false, true]);
+
+it('holds a raw exact pair that contradicts a different fully validated declared pair', function (bool $partial) {
+    $exact = cbbOddsGame();
+    $mapped = cbbWeakOddsGame();
+    if ($partial) {
+        $mapped->update(['away_team_id' => $exact->away_team_id]);
+    }
+    $recorder = Mockery::mock(GameOddsSnapshotRecorder::class);
+    $recorder->shouldNotReceive('record');
+    $before = cbbOddsPreservedRows();
+    expect(cbbSelectionAction(cbbSelectionPacket(), 'Separate Northern College Falcons', $partial ? null : 'Separate Southern College Tigers', $recorder)->execute())->toBe(0);
+    expect(cbbOddsPreservedRows())->toBe($before);
+})->with([false, true]);
+
+it('refuses empty raw sides and keeps the existing six-hour time tolerance', function (string $case) {
+    $game = cbbOddsGame();
+    $packet = cbbSelectionPacket();
+    if ($case === 'time') {
+        $packet['commence_time'] = now('UTC')->addDay()->setTime(5, 0)->toIso8601String();
+    } else {
+        $packet[$case] = '   ';
+    }
+    $before = cbbOddsPreservedRows();
+    expect(cbbSelectionAction($packet)->execute())->toBe(0);
+    expect(cbbOddsPreservedRows())->toBe($before)->and($game->fresh()->odds_api_event_id)->toBeNull();
+})->with(['home_team', 'away_team', 'time']);
+
+it('accepts one explicit alias only when the opposite raw side is independently exact', function () {
+    $game = cbbOddsGame();
+    $packet = cbbSelectionPacket('Provider Home Label', 'Away School Away');
+    expect(cbbSelectionAction($packet, 'Home School Home', null)->execute())->toBe(1)
+        ->and(GameOddsSnapshot::sole()->game_id)->toBe($game->id)
+        ->and($game->fresh()->odds_api_event_id)->toBe('incoming-alias');
+});

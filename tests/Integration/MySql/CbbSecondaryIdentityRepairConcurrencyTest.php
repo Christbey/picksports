@@ -1,7 +1,9 @@
 <?php
 
 use App\Models\CBB\Game;
+use App\Models\CBB\Team;
 use Illuminate\Database\Events\QueryExecuted;
+use Illuminate\Database\Events\TransactionCommitting;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Tests\StandaloneEloTestCase;
@@ -166,5 +168,36 @@ it('refuses an actual RC transaction rearmed by a caller beforeStarting callback
             ->and($connection->table('command_heartbeats')->count())->toBe(0);
     } finally {
         DB::purge();
+    }
+});
+
+it('leaves a different logical RR transaction on the same physical PDO active and untouched after an unsupported early commit', function () {
+    Team::factory()->create(['id' => 99999, 'espn_id' => '999999', 'mascot' => 'before-marker']);
+    $plan = $this->repair->inspect();
+    $connection = DB::connection();
+    $pdo = $connection->getPdo();
+    $original = $connection->getEventDispatcher();
+    $dispatcher = clone $original;
+    $dispatcher->listen(TransactionCommitting::class, function () use ($pdo) {
+        $pdo->commit();
+        $pdo->beginTransaction();
+        $pdo->exec("UPDATE cbb_teams SET mascot='foreign-marker' WHERE id=99999");
+    });
+    $connection->setEventDispatcher($dispatcher);
+    try {
+        expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Commit acknowledgement uncertain');
+        expect($connection->getRawPdo())->toBe($pdo)->and($pdo->inTransaction())->toBeTrue()
+            ->and($pdo->query('SELECT mascot FROM cbb_teams WHERE id=99999')->fetchColumn())->toBe('foreign-marker')
+            ->and($this->peer->table('cbb_teams')->find(99999)->mascot)->toBe('before-marker')
+            ->and($this->peer->table('cbb_games')->find(8363)->odds_data)->toBeNull()
+            ->and((int) $this->peer->table('sport_event_provider_mappings')->find(32073)->sport_event_id)->toBe(16383)
+            ->and($this->peer->table('command_heartbeats')->count())->toBe(1);
+    } finally {
+        $connection->setEventDispatcher($original);
+        // This new logical transaction belongs to the test caller, not the repair operator.
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        $connection->setPdo($pdo);
     }
 });

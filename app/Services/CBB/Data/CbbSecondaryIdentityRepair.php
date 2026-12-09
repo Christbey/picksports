@@ -46,6 +46,7 @@ class CbbSecondaryIdentityRepair
         $commitAttempted = false;
         $nextArmed = false;
         $lineageChanged = false;
+        $transactionWitness = null;
         $acknowledged = false;
         try {
             if ($db->getDriverName() === 'mysql') {
@@ -63,7 +64,8 @@ class CbbSecondaryIdentityRepair
                 $query->whereIn('sport_event_id', [16372, 16383])->orWhere('provider_event_id', $this->spec()['provider_event_id']);
             })->orderBy('id')->lockForUpdate()->get();
             $db->table('game_odds_snapshots')->whereIn('id', [104043, 104125])->orderBy('id')->lockForUpdate()->get();
-            $transactionWitness = $this->activeRepeatableRead($pdo, $db->getDriverName());
+            $transactionWitness = $this->transactionIdentity($pdo, $db->getDriverName());
+            $this->needRepeatableRead($transactionWitness, $db->getDriverName());
             $fresh = $this->describe($db);
             $this->need($fresh === $plan, 'Fresh locked plan or target differs.');
             if ((! $restore && $fresh['state'] === 'applied') || ($restore && $fresh['state'] === 'restored')) {
@@ -228,36 +230,61 @@ class CbbSecondaryIdentityRepair
             // Never resolve/reconnect a PDO during cleanup or roll back a replacement owner.
             $sameFrame = $db->getRawPdo() === $pdo && $db->getRawReadPdo() === $readPdo && $db->transactionLevel() === 1;
             $uncertain = $commitAttempted || ! $sameFrame || $lineageChanged;
-            try {
-                if (! $commitAttempted && $sameFrame && $pdo->inTransaction()) {
-                    // No callback occurs before Laravel physically rolls back this already verified handle.
-                    $db->rollBack();
-                } elseif ($pdo->inTransaction()) {
-                    $pdo->rollBack();
-                    if ($db->getRawReadPdo() === $pdo) {
-                        $db->setReadPdo(null);
-                    }
-                    if ($db->getRawPdo() === $pdo) {
-                        $db->setPdo(null);
-                    }
-                }
-            } catch (Throwable) {
-                // Preserve the original cause and uncertainty, touching only the captured handle.
+            $logicalOwner = false;
+            if ($pdo->inTransaction()) {
                 try {
-                    if ($pdo->inTransaction()) {
-                        $pdo->rollBack();
-                    }
+                    $logicalOwner = $db->getDriverName() === 'mysql' && $transactionWitness !== null
+                        && $this->transactionIdentity($pdo, 'mysql') === $transactionWitness;
                 } catch (Throwable) {
+                    $logicalOwner = false;
                 }
-                if ($db->getRawReadPdo() === $pdo) {
-                    $db->setReadPdo(null);
-                }
-                if ($db->getRawPdo() === $pdo) {
-                    $db->setPdo(null);
+                if (! $logicalOwner) {
+                    // Same physical PDO is not authority over a different/unknown logical transaction.
+                    $uncertain = true;
                 }
             }
-            if ($nextArmed) {
-                // A failed BEGIN may leave NEXT armed. Never reset/reuse or reconnect that captured owner.
+            if ($logicalOwner) {
+                try {
+                    if (! $commitAttempted && $sameFrame) {
+                        // No callback occurs before physical rollback of this attested logical owner.
+                        $db->rollBack();
+                    } else {
+                        $this->need($pdo->rollBack() === true && ! $pdo->inTransaction(), 'Captured logical rollback did not close.');
+                        if ($db->getRawReadPdo() === $pdo) {
+                            $db->setReadPdo(null);
+                        }
+                        if ($db->getRawPdo() === $pdo) {
+                            $db->setPdo(null);
+                        }
+                    }
+                } catch (Throwable) {
+                    // Re-attest before any second cleanup attempt: a rollback listener may start a new frame.
+                    $stillOurs = false;
+                    try {
+                        $stillOurs = $pdo->inTransaction() && $db->getDriverName() === 'mysql' && $transactionWitness !== null
+                            && $this->transactionIdentity($pdo, 'mysql') === $transactionWitness;
+                        if ($stillOurs) {
+                            $this->need($pdo->rollBack() === true && ! $pdo->inTransaction(), 'Captured logical rollback did not close.');
+                        }
+                    } catch (Throwable) {
+                    }
+                    if ($pdo->inTransaction()) {
+                        $uncertain = true;
+                    } else {
+                        if ($db->getRawReadPdo() === $pdo) {
+                            $db->setReadPdo(null);
+                        }
+                        if ($db->getRawPdo() === $pdo) {
+                            $db->setPdo(null);
+                        }
+                    }
+                }
+            }
+            if ($pdo->inTransaction()) {
+                $uncertain = true;
+            }
+            if ($nextArmed && ! $pdo->inTransaction()) {
+                // Failed BEGIN with no active frame: retire only captured references, never a foreign transaction.
                 if ($db->getRawReadPdo() === $pdo) {
                     $db->setReadPdo(null);
                 }
@@ -410,7 +437,7 @@ class CbbSecondaryIdentityRepair
         return $result;
     }
 
-    private function activeRepeatableRead(\PDO $pdo, string $driver): ?array
+    private function transactionIdentity(\PDO $pdo, string $driver): ?array
     {
         if ($driver === 'sqlite') {
             return null;
@@ -422,9 +449,22 @@ class CbbSecondaryIdentityRepair
         } catch (Throwable) {
             throw new RuntimeException('Actual transaction profile unavailable; separate source-bound review required, no grants requested.');
         }
-        $this->need(count($rows) === 1 && $rows[0]['ISOLATION_LEVEL'] === 'REPEATABLE READ' && $rows[0]['AUTOCOMMIT'] === 'NO', 'Actual active transaction is not owned repeatable read.');
+        $this->need(count($rows) === 1, 'Actual active transaction identity unavailable.');
 
-        return ['thread_id' => (string) $rows[0]['THREAD_ID'], 'event_id' => (string) $rows[0]['EVENT_ID'], 'isolation' => 'REPEATABLE READ', 'autocommit' => 'NO'];
+        return ['thread_id' => (string) $rows[0]['THREAD_ID'], 'event_id' => (string) $rows[0]['EVENT_ID'], 'isolation' => (string) $rows[0]['ISOLATION_LEVEL'], 'autocommit' => (string) $rows[0]['AUTOCOMMIT']];
+    }
+
+    private function activeRepeatableRead(\PDO $pdo, string $driver): ?array
+    {
+        $witness = $this->transactionIdentity($pdo, $driver);
+        $this->needRepeatableRead($witness, $driver);
+
+        return $witness;
+    }
+
+    private function needRepeatableRead(?array $witness, string $driver): void
+    {
+        $this->need($driver === 'sqlite' || ($witness !== null && $witness['isolation'] === 'REPEATABLE READ' && $witness['autocommit'] === 'NO'), 'Actual active transaction is not owned repeatable read.');
     }
 
     private function providerTeams(Connection $db, bool $raw = false): void

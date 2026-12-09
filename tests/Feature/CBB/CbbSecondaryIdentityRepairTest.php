@@ -14,6 +14,15 @@ use Illuminate\Support\Facades\Http;
 
 require_once __DIR__.'/../../Fixtures/cbb-secondary-identity-fixture.php';
 
+/** Explicit synthetic-caller reconciliation, never evidence that SQLite attests native logical ownership. */
+function cbbRepairReconcileSyntheticOwner(PDO $expected): void
+{
+    if (DB::getDriverName() === 'sqlite' && $expected->inTransaction()) {
+        expect(DB::connection()->getRawPdo())->toBe($expected)->and(DB::transactionLevel())->toBe(1);
+        DB::rollBack();
+    }
+}
+
 beforeEach(function () {
     Http::preventStrayRequests();
     $this->repair = cbbSecondaryFixture();
@@ -62,6 +71,7 @@ it('refuses stale plans without changing any original edge', function () {
 it('rolls back both changes and audit on an interposed failure at each mutation boundary', function (string $needle) {
     $plan = $this->repair->inspect();
     $before = (array) DB::table('cbb_games')->find(8363);
+    $captured = DB::connection()->getPdo();
     $armed = true;
     DB::connection()->beforeExecuting(function ($sql) use ($needle, &$armed) {
         if ($armed && preg_match('/\A\s*(?:update|insert)\b/i', $sql) && str_contains(strtolower($sql), $needle)) {
@@ -69,8 +79,9 @@ it('rolls back both changes and audit on an interposed failure at each mutation 
             throw new RuntimeException('Synthetic mutation boundary refusal');
         }
     });
-    expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class)
-        ->and((array) DB::table('cbb_games')->find(8363))->toBe($before)
+    expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class);
+    cbbRepairReconcileSyntheticOwner($captured);
+    expect((array) DB::table('cbb_games')->find(8363))->toBe($before)
         ->and((int) DB::table('sport_event_provider_mappings')->find(32073)->sport_event_id)->toBe(16372)
         ->and(DB::table('command_heartbeats')->count())->toBe(0);
     expect($this->repair->apply($plan, $plan['fingerprint'])['outcome'])->toBe('applied');
@@ -155,6 +166,11 @@ it('reports uncertainty and rolls back only captured work after a committing lis
     $connection->setEventDispatcher($dispatcher);
     try {
         expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Commit acknowledgement uncertain');
+        if (DB::getDriverName() === 'sqlite') {
+            expect($pdo->inTransaction())->toBeTrue();
+            // SQLite has no native transaction-identity witness; the caller reconciles its synthetic frame.
+            $pdo->rollBack();
+        }
         expect($pdo->inTransaction())->toBeFalse()
             ->and($pdo->query('SELECT odds_data FROM cbb_games WHERE id=8363')->fetchColumn())->not->toBeNull()
             ->and((int) $pdo->query('SELECT sport_event_id FROM sport_event_provider_mappings WHERE id=32073')->fetchColumn())->toBe(16372)
@@ -188,7 +204,12 @@ it('seals after wildcard committing listeners instead of trusting class listener
     $connection->setEventDispatcher($dispatcher);
     try {
         expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Commit acknowledgement uncertain');
-        expect($wildcardRan)->toBeTrue()->and((int) $pdo->query('SELECT COUNT(*) FROM command_heartbeats')->fetchColumn())->toBe(0);
+        expect($wildcardRan)->toBeTrue();
+        if (DB::getDriverName() === 'sqlite') {
+            expect($pdo->inTransaction())->toBeTrue();
+            $pdo->rollBack();
+        }
+        expect((int) $pdo->query('SELECT COUNT(*) FROM command_heartbeats')->fetchColumn())->toBe(0);
     } finally {
         $connection->setEventDispatcher($original);
         $connection->setPdo($pdo);
@@ -220,8 +241,12 @@ it('does not roll back a foreign PDO swapped by a committing callback', function
     $connection->setEventDispatcher($dispatcher);
     try {
         expect(fn () => $this->repair->apply($plan, $plan['fingerprint']))->toThrow(RuntimeException::class, 'Commit acknowledgement uncertain');
-        expect($foreign->inTransaction())->toBeTrue()->and((int) $foreign->query($markerCountSql)->fetchColumn())->toBe(1)
-            ->and($captured->inTransaction())->toBeFalse()
+        expect($foreign->inTransaction())->toBeTrue()->and((int) $foreign->query($markerCountSql)->fetchColumn())->toBe(1);
+        if (DB::getDriverName() === 'sqlite') {
+            expect($captured->inTransaction())->toBeTrue();
+            $captured->rollBack();
+        }
+        expect($captured->inTransaction())->toBeFalse()
             ->and($captured->query('SELECT odds_data FROM cbb_games WHERE id=8363')->fetchColumn())->not->toBeNull();
     } finally {
         $connection->setEventDispatcher($original);
@@ -281,8 +306,15 @@ it('requires restored native whole-row hashes to equal the original forward audi
     $data['receipt_hash'] = app(CanonicalPayloadHasher::class)->hash($data);
     DB::table('command_heartbeats')->where('id', $row->id)->update(['metadata' => json_encode($data, JSON_THROW_ON_ERROR)]);
     $undo = $this->repair->inspect();
-    expect(fn () => $this->repair->restore($undo, $undo['fingerprint']))->toThrow(RuntimeException::class, 'Restored native whole preimages differ')
-        ->and(DB::table('cbb_games')->find(8363)->odds_data)->toBeNull()
+    $captured = DB::connection()->getPdo();
+    try {
+        $this->repair->restore($undo, $undo['fingerprint']);
+        test()->fail('Restoration must refuse an invalid original native preimage.');
+    } catch (RuntimeException $error) {
+        expect($error->getPrevious()?->getMessage())->toBe('Restored native whole preimages differ from forward audit.');
+    }
+    cbbRepairReconcileSyntheticOwner($captured);
+    expect(DB::table('cbb_games')->find(8363)->odds_data)->toBeNull()
         ->and((int) DB::table('sport_event_provider_mappings')->find(32073)->sport_event_id)->toBe(16383)
         ->and(DB::table('command_heartbeats')->count())->toBe(1);
 });

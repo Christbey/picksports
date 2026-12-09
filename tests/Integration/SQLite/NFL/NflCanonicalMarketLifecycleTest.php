@@ -141,6 +141,7 @@ function freezeNflRecommendationEvidence(array $fixture, bool $applied = true, ?
         'forecast_role' => 'recommendation_evidence_only', 'model_version' => 'fixture-recommendation-v1',
         'outputs' => [...['predicted_spread' => 6.5, 'predicted_total' => 45.0, 'win_probability' => 0.65], ...$outputs],
         'configuration' => ['minimum_spread_edge' => 2.0, 'moneyline_play_enabled' => false],
+        'configuration_hash' => app(CanonicalPayloadHasher::class)->hash(['minimum_spread_edge' => 2.0, 'moneyline_play_enabled' => false]),
         'model_metadata' => $metadata ?? [
             'true_epa' => ['enabled' => true, 'applied' => $applied, 'reason' => $applied ? 'applied' : 'missing_net_true_epa'],
             'analysis_layer' => ['applied' => true, 'bet_classification' => 'no_bet_no_edge',

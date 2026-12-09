@@ -179,7 +179,7 @@ it('refuses altered predecessor, declaration, current proof, linkage, PDF or cor
 it('refuses stale preimages and rolls back component drift caused by application callbacks', function () {
     $plan = $this->correction->inspect($this->game, $this->html);
     $this->game->update(['details_status' => 'pending']);
-    expect(fn () => $this->correction->apply($this->game->fresh(), $this->html, $plan['fingerprint'], 'cbb7959-period-allocation-20261207'))->toThrow(RuntimeException::class, 'plan/reference');
+    expect(fn () => $this->correction->apply($this->game->fresh(), $this->html, $plan['fingerprint'], config('cbb_period_corrections.401928625.review_reference')))->toThrow(RuntimeException::class, 'plan/reference');
     ProviderImportManifest::created(function (ProviderImportManifest $manifest): void {
         if ($manifest->dataset === CbbOfficialPeriodCorrection::CURRENT) {
             Game::where('id', 7959)->update(['away_score' => 99]);
@@ -288,4 +288,135 @@ it('reuses identical semantic observations across time while retaining genuinely
         ->and(count(Storage::disk('cbb-period-test')->allFiles()))->toBe(count($objects) + 1)
         ->and(ProviderSourceFile::findOrFail($source->id)->getRawOriginal())->toBe($source->getRawOriginal());
     $this->travelBack();
+});
+
+it('inspects the actual NULL preimage without writes and atomically admits derived period with the half correction', function () {
+    $this->game->update(['period' => null]);
+    $before = $this->game->fresh()->getRawOriginal();
+    $objects = Storage::disk('cbb-period-test')->allFiles();
+    $sources = ProviderSourceFile::count();
+    DB::enableQueryLog();
+    DB::flushQueryLog();
+    $prepared = $this->correction->inspect($this->game->fresh(), $this->html);
+    $queries = DB::getQueryLog();
+    DB::disableQueryLog();
+    $change = $prepared['plan']['period_change'];
+    expect($change['before'])->toBeNull()->and($change['after'])->toBe(2)->and($change['operation'])->toBe('admit_derived_final_period')
+        ->and($change['authority']['basis'])->toBe('derived_from_reviewed_full_final_period_structure')
+        ->and($change['authority']['primary_source_file_id'])->toBeInt()
+        ->and($change['authority']['reviewed_printed_structure']['headers'])->toBe([1, 2, 'Total'])
+        ->and($this->game->fresh()->period)->toBeNull()->and(ProviderSourceFile::count())->toBe($sources)
+        ->and(Storage::disk('cbb-period-test')->allFiles())->toBe($objects)
+        ->and(collect($queries)->contains(fn ($q) => preg_match('/\A\s*(insert|update|delete|replace|alter|create|drop|truncate)\b/i', $q['query'])))->toBeFalse();
+    $result = $this->correction->apply($this->game->fresh(), $this->html, $prepared['fingerprint'], config('cbb_period_corrections.401928625.review_reference'));
+    $after = $this->game->fresh()->getRawOriginal();
+    expect($result['outcome'])->toBe('applied')->and($this->game->fresh()->period)->toBe(2)
+        ->and($this->game->fresh()->away_linescores)->toBe([['displayValue' => '35'], ['displayValue' => '49']])
+        ->and(array_diff_key($after, ['period' => true, 'away_linescores' => true]))->toBe(array_diff_key($before, ['period' => true, 'away_linescores' => true]));
+    $again = $this->correction->inspect($this->game->fresh(), $this->html);
+    expect($again['outcome'])->toBe('already_applied')->and($again['fingerprint'])->toBe($prepared['fingerprint'])
+        ->and($again['plan']['period_change']['before'])->toBeNull()->and(($this->applyPeriod)()['rows_written'])->toBe(0);
+});
+
+it('refuses conflicting nonNULL terminal periods without staging evidence or changing halves', function (int $period) {
+    $this->game->update(['period' => $period]);
+    $objects = Storage::disk('cbb-period-test')->allFiles();
+    expect(fn () => $this->correction->inspect($this->game->fresh(), $this->html))->toThrow(RuntimeException::class, 'no-overtime/venue')
+        ->and($this->game->fresh()->period)->toBe($period)->and(Storage::disk('cbb-period-test')->allFiles())->toBe($objects);
+})->with([0, 1, 3]);
+
+it('rolls back both admitted fields and all new SQL history on a failed current linkage', function () {
+    $this->game->update(['period' => null]);
+    $before = $this->game->fresh()->getRawOriginal();
+    $sourceCount = ProviderSourceFile::count();
+    $linkCount = ProviderImportManifest::count();
+    $original = ProviderImportManifest::getEventDispatcher();
+    $dispatcher = clone $original;
+    $dispatcher->listen('eloquent.created: '.ProviderImportManifest::class, function ($manifest) {
+        if ($manifest->dataset === CbbOfficialPeriodCorrection::CURRENT) {
+            throw new RuntimeException('Synthetic atomic derived-period linkage failure.');
+        }
+    });
+    ProviderImportManifest::setEventDispatcher($dispatcher);
+    try {
+        expect(fn () => ($this->applyPeriod)())->toThrow(RuntimeException::class, 'atomic derived-period')
+            ->and($this->game->fresh()->getRawOriginal())->toBe($before)
+            ->and(ProviderSourceFile::count())->toBe($sourceCount)->and(ProviderImportManifest::count())->toBe($linkCount);
+    } finally {
+        ProviderImportManifest::setEventDispatcher($original);
+    }
+});
+
+it('refuses unreviewed extra period structure or direct-provider authority labels', function (string $tamper) {
+    $this->game->update(['period' => null]);
+    if ($tamper === 'extra') {
+        config(['cbb_period_corrections.401928625.final_period_authority.reviewed_printed_structure.extra_period_columns' => [3]]);
+    } else {
+        config(['cbb_period_corrections.401928625.final_period_authority.basis' => 'provider_observed_status.period']);
+    }
+    expect(fn () => $this->correction->inspect($this->game->fresh(), $this->html))->toThrow(RuntimeException::class)
+        ->and($this->game->fresh()->period)->toBeNull();
+})->with(['extra', 'label']);
+
+it('fails closed on legacy period registrations instead of silently reattaching an old declaration', function () {
+    ProviderSourceFile::factory()->create(['provider' => 'school_official', 'dataset' => 'cbb_period_correction_v1', 'metadata' => ['game_id' => 7959]]);
+    expect(fn () => $this->correction->inspect($this->game->fresh(), $this->html))->toThrow(RuntimeException::class, 'Exactly one acknowledged');
+});
+
+it('retains an admitted derived period through an actual missing provider period without relabeling the source', function (bool $explicitNull) {
+    $this->game->update(['period' => null]);
+    ($this->applyPeriod)();
+    $player = Player::factory()->create(['team_id' => 176, 'espn_id' => 'synthetic-period-player', 'first_name' => 'Synthetic', 'last_name' => 'Player', 'full_name' => 'Synthetic Player']);
+    PlayerStat::factory()->create(['game_id' => 7959, 'team_id' => 176, 'player_id' => $player->id]);
+    $data = cbbPeriodIncoming();
+    if ($explicitNull) {
+        $data['header']['competitions'][0]['status']['period'] = null;
+    } else {
+        unset($data['header']['competitions'][0]['status']['period']);
+    }
+    $before = $data;
+    cbbPeriodDetailAction($data)->execute('401928625');
+    expect($data)->toBe($before)
+        ->and($this->game->fresh()->period)->toBe(2)
+        ->and($this->game->fresh()->away_linescores)->toBe([['displayValue' => '35'], ['displayValue' => '49']])
+        ->and($this->game->fresh()->details_status)->toBe('complete');
+    $source = ProviderSourceFile::where('dataset', CbbOfficialPeriodCorrection::INCOMING)->sole();
+    $observed = json_decode(Storage::disk('cbb-period-test')->get($source->object_key), true, flags: JSON_THROW_ON_ERROR);
+    expect(array_key_exists('period', $observed['header']['competitions'][0]['status']))->toBe($explicitNull)
+        ->and(data_get($observed, 'header.competitions.0.status.period'))->toBeNull();
+    $options = ProviderImportManifest::where('dataset', CbbOfficialPeriodCorrection::INCOMING)->sole()->options;
+    expect($options['source_terminal_period'])->toBeNull()->and($options['retained_terminal_period'])->toBe(2)
+        ->and($this->correction->current($this->game->fresh())['generation'])->toBe(2);
+})->with([false, true]);
+
+it('refuses a contradictory explicit terminal period without undoing its admitted correction', function () {
+    $this->game->update(['period' => null]);
+    ($this->applyPeriod)();
+    $data = cbbPeriodIncoming();
+    $data['header']['competitions'][0]['status']['period'] = 3;
+    expect(fn () => cbbPeriodDetailAction($data)->execute('401928625'))->toThrow(RuntimeException::class)
+        ->and($this->game->fresh()->period)->toBe(2)
+        ->and($this->game->fresh()->away_linescores)->toBe([['displayValue' => '35'], ['displayValue' => '49']]);
+    expect($this->correction->current($this->game->fresh())['generation'])->toBe(2);
+});
+
+it('refuses a late model callback reverting terminal period after current proof reads', function () {
+    $this->game->update(['period' => null]);
+    ($this->applyPeriod)();
+    $armed = true;
+    $original = ProviderImportManifest::getEventDispatcher();
+    $dispatcher = clone $original;
+    $dispatcher->listen('eloquent.retrieved: '.ProviderImportManifest::class, function ($manifest) use (&$armed) {
+        if ($armed && $manifest->dataset === CbbOfficialPeriodCorrection::CURRENT) {
+            $armed = false;
+            DB::table('cbb_games')->where('id', 7959)->update(['period' => null]);
+        }
+    });
+    ProviderImportManifest::setEventDispatcher($dispatcher);
+    try {
+        expect(fn () => $this->correction->current($this->game->fresh()))->toThrow(RuntimeException::class, 'current read context drift')
+            ->and($armed)->toBeFalse();
+    } finally {
+        ProviderImportManifest::setEventDispatcher($original);
+    }
 });

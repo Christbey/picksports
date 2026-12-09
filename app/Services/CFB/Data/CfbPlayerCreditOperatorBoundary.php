@@ -44,7 +44,7 @@ final class CfbPlayerCreditOperatorBoundary
             && TeamStat::on($game->getConnectionName())->where('game_id', $game->id)->count() === 2 && in_array($plan['state'], ['inspect_only', 'already_applied'], true), 'Operator bounded cohort or state differs.');
         $component = $stage === 'player' ? CfbOfficialPlayerCreditRepair::COMPONENT : CfbPlayerCreditTeamAdmission::COMPONENT;
         $exists = GameDataCheck::on($game->getConnectionName())->where('game_id', $game->id)->where('component', $component)->exists();
-        $proof = $exists ? ($stage === 'player' ? $repair->currentProof($game) : app(CfbPlayerCreditTeamAdmission::class)->currentProof($game)) : null;
+        $proof = $exists ? ($stage === 'player' ? $repair->currentProof($game, allowContinuity: false) : app(CfbPlayerCreditTeamAdmission::class)->currentProof($game, allowContinuity: false)) : null;
         $this->need(! $exists || $proof !== null, 'Unqualified existing declaration requires separate review.');
         $this->need($plan['state'] !== 'already_applied' || ($proof !== null && $proof['execution_target_matches'] && $proof['execution_fingerprint'] === $plan['fingerprint']), 'Zero-write readback plan is not an admitted retry.');
     }

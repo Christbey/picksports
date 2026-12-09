@@ -19,7 +19,7 @@ final class CfbPlayerCreditOperator
         $this->owner($game, $stage, $reviewReference);
         if ($stage === 'player') {
             $this->proposal($game, $proposal);
-            $proof = $this->players->currentProof($game);
+            $proof = $this->players->currentProof($game, allowContinuity: false);
             $this->need($proof !== null || ! $this->players->hasDeclaration($game), 'Unqualified existing player declaration requires separate review.');
             if ($proof !== null) {
                 $this->need($proof['execution_target_matches'], 'Existing facts require separately reviewed execution reattachment.');
@@ -30,9 +30,9 @@ final class CfbPlayerCreditOperator
             }
         } else {
             $this->need($proposal === null && $primary === null && $correspondence === null, 'Team stage does not accept a separate player proposal or source candidate.');
-            $player = $this->players->currentProof($game);
+            $player = $this->players->currentProof($game, allowContinuity: false);
             $this->need($player !== null, 'Player stage must qualify before fresh team inspection.');
-            $proof = $this->teams->currentProof($game);
+            $proof = $this->teams->currentProof($game, allowContinuity: false);
             $existing = GameDataCheck::on($game->getConnectionName())->where('game_id', $game->id)->where('component', CfbPlayerCreditTeamAdmission::COMPONENT)->exists();
             $this->need($proof !== null || ! $existing, 'Unqualified existing team declaration requires separate review.');
             if ($proof !== null) {
@@ -64,13 +64,13 @@ final class CfbPlayerCreditOperator
         if ($stage === 'player') {
             $this->proposal($game, $proposal);
             $result = $this->players->applyForOperator($game, $proposal, $plan, $primary, $correspondence);
-            $proof = $this->players->currentProof($game->fresh());
+            $proof = $this->players->currentProof($game->fresh(), allowContinuity: false);
         } else {
             $this->need($proposal === null && $primary === null && $correspondence === null, 'Unexpected team-stage source arguments.');
-            $player = $this->players->currentProof($game);
+            $player = $this->players->currentProof($game, allowContinuity: false);
             $this->need($player !== null, 'Player proof required before team application.');
             $result = $this->teams->applyForOperator($game, $player['proposal']['raw_check_id'], $plan);
-            $proof = $this->teams->currentProof($game->fresh());
+            $proof = $this->teams->currentProof($game->fresh(), allowContinuity: false);
         }
         $this->need($proof !== null && $proof['execution_fingerprint'] === $fingerprint && $proof['execution_target_matches'], 'Committed stage requires explicit readback before retry.');
 

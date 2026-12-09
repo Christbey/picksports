@@ -47,12 +47,12 @@ final class CfbPlayerCreditTeamAdmission
     public function applyForOperator(Game $game, int $rawCheckId, array $plan): array
     {
         app(CfbPlayerCreditOperatorBoundary::class)->assert($game, 'team', $plan);
-        $player = app(CfbOfficialPlayerCreditRepair::class)->currentProof($game);
+        $player = app(CfbOfficialPlayerCreditRepair::class)->currentProof($game, allowContinuity: false);
         $this->need($player !== null && $player['proposal']['raw_check_id'] === $rawCheckId, 'Player stage must qualify before independent team admission.');
 
         return $this->applyDecision($game, $rawCheckId, $plan['fingerprint'], function (Game $locked) use ($rawCheckId, $plan): void {
             app(CfbPlayerCreditOperatorBoundary::class)->assert($locked, 'team', $plan);
-            $current = app(CfbOfficialPlayerCreditRepair::class)->currentProof($locked);
+            $current = app(CfbOfficialPlayerCreditRepair::class)->currentProof($locked, allowContinuity: false);
             $this->need($current !== null && $current['proposal']['raw_check_id'] === $rawCheckId, 'Locked player authority changed before team admission.');
         });
     }
@@ -68,7 +68,7 @@ final class CfbPlayerCreditTeamAdmission
     private function applyDecision(Game $game, int $rawCheckId, string $fingerprint, ?Closure $operatorFence = null): array
     {
         $this->need($game->getConnection()->transactionLevel() === 0 && ! $game->getConnection()->getPdo()->inTransaction(), 'Team admission must own the outer transaction.');
-        if ($proof = $this->currentProof($game)) {
+        if ($proof = $this->currentProof($game, allowContinuity: false)) {
             $this->need($proof['execution_target_matches'] && $proof['execution_fingerprint'] === $fingerprint, 'Team retry differs.');
 
             return ['outcome' => 'qualified_retained', 'receipt_id' => $proof['receipt_id']];
@@ -92,14 +92,14 @@ final class CfbPlayerCreditTeamAdmission
             $check = app(CfbSourceRevision::class)->record($locked, self::COMPONENT, $plan['document'],
                 ['state' => 'complete', 'discrepancies' => [], 'evidence' => ['team_decision_sha256' => $plan['decision_fingerprint'], 'execution_target' => $plan['execution_target'], 'execution_fingerprint' => $fingerprint]], provider: 'espn', validatorVersion: self::VERSION);
             $check->update(['accepted_at' => now()]);
-            $proof = $this->currentProof($locked);
+            $proof = $this->currentProof($locked, allowContinuity: false);
             $this->need($proof !== null, 'Team receipt failed.');
 
             return ['outcome' => 'applied', 'receipt_id' => $proof['receipt_id']];
         });
     }
 
-    public function currentProof(Game $game, ?CarbonInterface $asOf = null): ?array
+    public function currentProof(Game $game, ?CarbonInterface $asOf = null, bool $allowContinuity = true): ?array
     {
         if (! app(CfbOfficialPlayerCreditRepair::class)->isSynthetic($game) && ! app(CfbPlayerCreditSourceAdmission::class)->reviewed($game)) {
             return null;
@@ -120,15 +120,34 @@ final class CfbPlayerCreditTeamAdmission
             $repair->verifyCapturedAssessment($readEvidence, $verified);
             if (! app(CfbOfficialPlayerCreditRepair::class)->isSynthetic($game)) {
                 $effective = app(CfbOfficialPlayerCreditRepair::class)->currentProof($game, $asOf);
-                $this->need($effective !== null && $effective['raw_source_sha256'] === $document['raw']['source_sha256'], 'Reviewed effective source policy unavailable.');
+                $this->need($effective !== null && $effective['anchor_raw_source_sha256'] === $document['raw']['source_sha256'], 'Reviewed effective source policy unavailable.');
             }
-            $current = $this->inspect($game, $document['raw']['check_id']);
-            $this->need($current['document'] === $document && data_get($verified['check']->evidence, 'team_decision_sha256') === $current['decision_fingerprint'], 'Independent team proof drift.');
+            $head = $this->inspection->rawHead($game);
+            $this->need($head !== null && $head->raw_validator_version === CfbGameDataValidator::VERSION, 'Supported current team raw head required.');
+            $continuity = null;
+            if ($head->id !== $document['raw_head_receipt_id']) {
+                $this->need($allowContinuity, 'Team write admission requires its original raw head.');
+                $continuity = app(CfbPlayerCreditEditorialContinuity::class)->inspect($game, $document['raw']['check_id'], $document['raw_head_receipt_id'], $asOf);
+                $this->need($continuity['proof']['anchor'] === $document['raw'], 'Immutable team raw descriptor differs.');
+            }
+            $current = $this->inspect($game, $head->game_data_check_id);
+            $comparable = $current['document'];
+            if ($continuity !== null) {
+                // Authenticate current raw facts separately; immutable team decision identity stays anchored.
+                $comparable['raw'] = $document['raw'];
+                $comparable['raw_head_receipt_id'] = $document['raw_head_receipt_id'];
+            }
+            $this->need($comparable === $document && data_get($verified['check']->evidence, 'team_decision_sha256') === $this->hasher->hash($document), 'Independent team proof drift.');
 
             // These are the model bindings just validated against the exact raw team sections, not a fresh post-callback metadata baseline.
             $validatedTeams = [['id' => (int) $game->homeTeam->id, 'espn_id' => (string) $game->homeTeam->espn_id], ['id' => (int) $game->awayTeam->id, 'espn_id' => (string) $game->awayTeam->espn_id]];
             usort($validatedTeams, fn ($a, $b) => $a['id'] <=> $b['id']);
             $repair->sealEvidence($game, $proposal, $verified['check']->id, null, null, $readEvidence);
+            if ($continuity !== null) {
+                app(CfbPlayerCreditEditorialContinuity::class)->seal($game, $continuity);
+                $this->need($repair->evidenceSnapshot($game, $proposal, $verified['check']->id, null, null) === $readEvidence, 'Team evidence changed during continuity body IO.');
+                app(CfbPlayerCreditEditorialContinuity::class)->sealMetadata($game, $continuity);
+            }
             $pdo = $game->getConnection()->getPdo();
             $read = static function (string $sql, array $args) use ($pdo): array {
                 $q = $pdo->prepare($sql);
@@ -140,13 +159,13 @@ final class CfbPlayerCreditTeamAdmission
                 && $read('SELECT * FROM cfb_team_stats WHERE game_id=? ORDER BY team_id', [$game->id]) === $document['team_cohort']
                 && $read('SELECT id,espn_id FROM cfb_teams WHERE id IN (?,?) ORDER BY id', [$game->home_team_id, $game->away_team_id]) === $validatedTeams, 'Final raw team proof drift.');
             $head = $read("SELECT r.id FROM cfb_source_assessment_revisions r JOIN cfb_game_data_checks c ON c.id=r.game_data_check_id WHERE c.game_id=? AND c.component='boxscore' AND r.evidence_kind='observed_assessment' ORDER BY r.id DESC LIMIT 1", [$game->id]);
-            $this->need(count($head) === 1 && (int) $head[0]['id'] === $document['raw_head_receipt_id'], 'Final team raw head drift.');
+            $this->need(count($head) === 1 && (int) $head[0]['id'] === ($continuity['proof']['current']['receipt_id'] ?? $document['raw_head_receipt_id']), 'Final team raw head drift.');
 
             $executionTarget = data_get($verified['check']->evidence, 'execution_target');
             $executionFingerprint = data_get($verified['check']->evidence, 'execution_fingerprint');
-            $this->need(is_array($executionTarget) && $executionFingerprint === $this->hasher->hash(['decision_sha256' => $current['decision_fingerprint'], 'execution_target' => $executionTarget]), 'Team execution attachment differs.');
+            $this->need(is_array($executionTarget) && $executionFingerprint === $this->hasher->hash(['decision_sha256' => $this->hasher->hash($document), 'execution_target' => $executionTarget]), 'Team execution attachment differs.');
 
-            return ['execution_fingerprint' => $executionFingerprint, 'execution_target_matches' => $this->hasher->hash($executionTarget) === $this->hasher->hash($current['execution_target']), 'fingerprint' => $current['decision_fingerprint'], 'receipt_id' => $verified['head']->id, 'raw_source_sha256' => $document['raw']['source_sha256'], 'raw_accepted' => false];
+            return ['execution_fingerprint' => $executionFingerprint, 'execution_target_matches' => $this->hasher->hash($executionTarget) === $this->hasher->hash($current['execution_target']), 'fingerprint' => $this->hasher->hash($document), 'receipt_id' => $verified['head']->id, 'raw_source_sha256' => $continuity['proof']['current']['source_sha256'] ?? $document['raw']['source_sha256'], 'source_continuity' => $continuity['proof'] ?? null, 'raw_accepted' => false];
         } catch (\Throwable) {
             return null;
         }

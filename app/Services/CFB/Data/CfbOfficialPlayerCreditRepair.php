@@ -74,7 +74,7 @@ final class CfbOfficialPlayerCreditRepair
     private function applyDecision(Game $game, array $proposal, string $fingerprint, ?array $primaryCandidate, ?array $correspondenceCandidate, ?Closure $operatorFence = null): array
     {
         $this->need($game->getConnection()->transactionLevel() === 0 && ! $game->getConnection()->getPdo()->inTransaction(), 'Effective apply must own the outer transaction.');
-        if ($proof = $this->currentProof($game)) {
+        if ($proof = $this->currentProof($game, allowContinuity: false)) {
             $this->need($proof['execution_target_matches'] && hash_equals($proof['execution_fingerprint'], $fingerprint) && $proof['proposal'] === [...$proposal, 'official_source_file_id' => null], 'Retry decision differs.');
 
             return ['outcome' => 'qualified_retained', 'rows_written' => 0, 'receipt_id' => $proof['receipt_id']];
@@ -148,7 +148,7 @@ final class CfbOfficialPlayerCreditRepair
                 provider: 'school_official_espn', validatorVersion: self::VERSION);
             $check->update(['accepted_at' => now()]);
             $evidenceBefore = $this->evidenceSnapshot($locked, $proposal, $check->id, $primaryId, $correspondenceId);
-            $proof = $this->currentProof($locked);
+            $proof = $this->currentProof($locked, allowContinuity: false);
             $this->need($proof !== null && $proof['execution_fingerprint'] === $fingerprint && $proof['execution_target_matches'], 'Atomic effective receipt did not qualify.');
             $this->rawPostconditions($locked, $document, $proof, $evidenceBefore, $check->id, $primaryId, $correspondenceId);
 
@@ -157,7 +157,7 @@ final class CfbOfficialPlayerCreditRepair
     }
 
     /** No source writes, acceptance updates, providers or mutable-manifest authority. */
-    public function currentProof(Game $game, ?CarbonInterface $asOf = null): ?array
+    public function currentProof(Game $game, ?CarbonInterface $asOf = null, bool $allowContinuity = true): ?array
     {
         // No reviewed production adjudication is enabled in this implementation slice.
         if (! $this->isSynthetic($game) && ! app(CfbPlayerCreditSourceAdmission::class)->reviewed($game)) {
@@ -197,7 +197,13 @@ final class CfbOfficialPlayerCreditRepair
             $this->need($document['inspection_sha256'] === $this->hasher->hash($plan) && self::semanticContext($plan['context']) === self::semanticContext($game->fresh()->getRawOriginal())
                 && $plan['proposed_cohort'] === $this->inspection->cohort($game) && $plan['team_cohort'] === $this->inspection->teamCohort($game), 'Effective target/cohort drift.');
             $rawHead = $this->inspection->rawHead($game);
-            $this->need($rawHead?->id === $plan['current_raw_head_receipt_id'] && $rawHead?->raw_validator_version === CfbGameDataValidator::VERSION, 'Global raw source head changed.');
+            $this->need($rawHead !== null && $rawHead->raw_validator_version === CfbGameDataValidator::VERSION, 'Global raw source head changed.');
+            $continuity = null;
+            if ($rawHead->id !== $plan['current_raw_head_receipt_id']) {
+                $this->need($allowContinuity, 'Write admission requires its exact original raw head.');
+                $continuity = app(CfbPlayerCreditEditorialContinuity::class)->inspect($game, $proposal['raw_check_id'], $plan['current_raw_head_receipt_id'], $asOf);
+                $this->need($continuity['proof']['anchor'] === $plan['raw'], 'Immutable player raw descriptor differs.');
+            }
             $this->inspection->check($game, $proposal['raw_check_id']);
             foreach (array_unique(array_column($proposal['operations'], 'superseded_check_id')) as $id) {
                 $this->inspection->originalCheck($game, $id);
@@ -213,14 +219,19 @@ final class CfbOfficialPlayerCreditRepair
                 && $plan['proposed_cohort'] === $this->inspection->cohort($game) && self::semanticContext($plan['context']) === self::semanticContext($game->fresh()->getRawOriginal()) && $bindings === $this->bindings($game, $proposal), 'Effective proof changed while reading.');
 
             $this->sealEvidence($game, $proposal, $check->id, data_get($check->evidence, 'official_source_file_id'), data_get($check->evidence, 'correspondence_source_file_id'), $readEvidence);
-            $this->rawReadSeal($game, $plan, $bindings);
+            if ($continuity !== null) {
+                app(CfbPlayerCreditEditorialContinuity::class)->seal($game, $continuity);
+                $this->need($this->evidenceSnapshot($game, $proposal, $check->id, data_get($check->evidence, 'official_source_file_id'), data_get($check->evidence, 'correspondence_source_file_id')) === $readEvidence, 'Effective evidence changed during continuity body IO.');
+                app(CfbPlayerCreditEditorialContinuity::class)->sealMetadata($game, $continuity);
+            }
+            $this->rawReadSeal($game, $plan, $bindings, $rawHead->id);
 
             $executionTarget = data_get($check->evidence, 'execution_target');
             $executionFingerprint = data_get($check->evidence, 'execution_fingerprint');
             $this->need(is_array($executionTarget) && $executionFingerprint === $this->hasher->hash(['decision_sha256' => $fingerprint, 'execution_target' => $executionTarget]), 'Immutable execution attachment differs.');
 
             return ['execution_fingerprint' => $executionFingerprint, 'execution_target_matches' => $this->hasher->hash($executionTarget) === $this->hasher->hash($this->executionTarget($game)), 'fingerprint' => $fingerprint, 'receipt_id' => $head->id, 'proposal' => $proposal, 'fields' => $plan['fields'],
-                'raw_source_sha256' => $plan['raw']['source_sha256'], 'effective_check_id' => $check->id];
+                'raw_source_sha256' => $continuity['proof']['current']['source_sha256'] ?? $plan['raw']['source_sha256'], 'source_continuity' => $continuity['proof'] ?? null, 'anchor_raw_source_sha256' => $plan['raw']['source_sha256'], 'effective_check_id' => $check->id];
         } catch (\Throwable) {
             return null;
         }
@@ -307,7 +318,7 @@ final class CfbOfficialPlayerCreditRepair
         return array_diff_key($row, ['updated_at' => true]);
     }
 
-    private function rawReadSeal(Game $game, array $plan, array $bindings): void
+    private function rawReadSeal(Game $game, array $plan, array $bindings, int $currentHead): void
     {
         $pdo = $game->getConnection()->getPdo();
         $this->need($game->getConnection()->getReadPdo() === $pdo, 'Raw proof PDO differs.');
@@ -335,7 +346,7 @@ final class CfbOfficialPlayerCreditRepair
             $this->need(count($ids) === 1 && (int) $ids[0]['id'] === $field['player_id'], 'Final callback-free athlete identity drift.');
         }
         $head = $read("SELECT r.id FROM cfb_source_assessment_revisions r JOIN cfb_game_data_checks c ON c.id=r.game_data_check_id WHERE c.game_id=? AND c.component='boxscore' AND r.evidence_kind='observed_assessment' ORDER BY r.id DESC LIMIT 1", [$game->id]);
-        $this->need(count($head) === 1 && (int) $head[0]['id'] === $plan['current_raw_head_receipt_id'], 'Final callback-free raw head drift.');
+        $this->need(count($head) === 1 && (int) $head[0]['id'] === $currentHead, 'Final callback-free raw head drift.');
     }
 
     public function evidenceSnapshot(Game $game, array $proposal, int $checkId, ?int $primaryId, ?int $correspondenceId): array
@@ -416,7 +427,7 @@ final class CfbOfficialPlayerCreditRepair
         $plan = $document['inspection'];
         $expectedTeams = [['id' => (int) $game->home_team_id, 'espn_id' => (string) $game->homeTeam->espn_id], ['id' => (int) $game->away_team_id, 'espn_id' => (string) $game->awayTeam->espn_id]];
         usort($expectedTeams, fn ($a, $b) => $a['id'] <=> $b['id']);
-        $this->rawReadSeal($game, $plan, ['teams' => $expectedTeams]);
+        $this->rawReadSeal($game, $plan, ['teams' => $expectedTeams], $plan['current_raw_head_receipt_id']);
         $this->need($players === $plan['proposed_cohort']
             && $read('SELECT * FROM cfb_team_stats WHERE game_id=? ORDER BY team_id', [$game->id]) === $plan['team_cohort']
             && $read('SELECT * FROM cfb_games WHERE id=?', [$game->id]) === [$plan['context']], 'Final raw whole-cohort postimage drift.');

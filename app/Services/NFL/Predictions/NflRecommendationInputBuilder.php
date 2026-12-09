@@ -46,10 +46,11 @@ class NflRecommendationInputBuilder
             }
         }
 
-        $configuration = [
+        // This boundary owns configuration_hash; hash its actual JSON storage representation.
+        $configuration = app(NflSnapshotJsonStorage::class)->normalize([
             'minimum_spread_edge' => (float) config('nfl.predictions.analysis_layer.min_spread_edge', 2.0),
             'moneyline_play_enabled' => (bool) config('nfl.betting.moneyline.play_enabled', false),
-        ];
+        ], $game->getConnection());
 
         return [
             'version' => self::VERSION,

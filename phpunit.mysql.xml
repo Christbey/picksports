@@ -65,6 +65,7 @@
             <file>tests/Integration/SQLite/WCBB/WcbbMetricPolicyCompatibilityTest.php</file>
             <file>tests/Integration/SQLite/WCBB/WcbbCanonicalCutoverTest.php</file>
             <file>tests/Feature/WCBB/MetricSourceIntegrityTest.php</file>
+            <file>tests/Feature/ESPN/WCBB/WcbbFinalScorePreservationTest.php</file>
             <file>tests/Integration/SQLite/WCBB/GeneratePredictionsCommandTest.php</file>
             <file>tests/Integration/SQLite/MlbFirstAdmissionCompatibilityTest.php</file>
             <file>tests/Integration/SQLite/Predictions/NflPreparedPredictionPersistenceBoundaryTest.php</file>

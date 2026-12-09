@@ -16,6 +16,22 @@ final class NflPersistedInputIntegrity
             throw new PredictionLifecycleException('NFL persisted snapshot identity refused.');
         }
         $inputs = $snapshot->inlineInputs();
+        $storage = data_get($snapshot->metadata, 'nfl_json_storage');
+        if ($storage !== null) {
+            $keys = is_array($storage) ? array_keys($storage) : [];
+            sort($keys);
+            $expected = ['version', 'original_canonical_inputs_sha256', 'normalized_inputs_sha256', 'driver', 'storage_engine_version_sha256', 'code_revision', 'original_inputs_scope'];
+            sort($expected);
+            if ($keys !== $expected || $storage['version'] !== NflSnapshotJsonStorage::VERSION
+                || $storage['original_inputs_scope'] !== 'builder_inputs_before_optional_clock_overlay'
+                || ! in_array($storage['driver'], ['mysql', 'sqlite'], true)
+                || $storage['normalized_inputs_sha256'] !== app(CanonicalPayloadHasher::class)->hash($inputs)
+                || ! is_string($storage['original_canonical_inputs_sha256']) || ! preg_match('/\A[a-f0-9]{64}\z/D', $storage['original_canonical_inputs_sha256'])
+                || ! is_string($storage['storage_engine_version_sha256']) || ! preg_match('/\A[a-f0-9]{64}\z/D', $storage['storage_engine_version_sha256'])
+                || ($storage['code_revision'] !== null && (! is_string($storage['code_revision']) || ! preg_match('/\A[a-f0-9]{40}\z/D', $storage['code_revision'])))) {
+                throw new PredictionLifecycleException('NFL native JSON capture provenance refused.');
+            }
+        }
         if (isset($inputs['nfl_snapshot_clock'])) {
             app(NflFrozenInputSnapshot::class)->restore($snapshot);
 

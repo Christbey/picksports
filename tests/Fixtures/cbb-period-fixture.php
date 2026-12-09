@@ -28,6 +28,8 @@ function cbbPeriodSeedFixture(object $fixture, ?array $awayPeriods = null): void
     $fixture->pdf = "%PDF-1.7\nsynthetic reviewed primary fixture";
     config()->set('cbb_official_sources.team_totals.401928625.primary.sha256', hash('sha256', $fixture->pdf));
     config()->set('cbb_official_sources.team_totals.401928625.primary.bytes', strlen($fixture->pdf));
+    config()->set('cbb_period_corrections.401928625.final_period_authority.primary.sha256', hash('sha256', $fixture->pdf));
+    config()->set('cbb_period_corrections.401928625.final_period_authority.primary.bytes', strlen($fixture->pdf));
     $fixture->html = cbbPeriodSyntheticHtml();
     config()->set('cbb_period_corrections.401928625.original_observation.sha256', hash('sha256', $fixture->html));
     config()->set('cbb_period_corrections.401928625.original_observation.bytes', strlen($fixture->html));
@@ -41,7 +43,7 @@ function cbbPeriodSeedFixture(object $fixture, ?array $awayPeriods = null): void
     $fixture->applyPeriod = function () use ($fixture): array {
         $plan = $fixture->correction->inspect($fixture->game->fresh(), $fixture->html);
 
-        return $fixture->correction->apply($fixture->game->fresh(), $fixture->html, $plan['fingerprint'], 'cbb7959-period-allocation-20261207');
+        return $fixture->correction->apply($fixture->game->fresh(), $fixture->html, $plan['fingerprint'], config('cbb_period_corrections.401928625.review_reference'));
     };
     Http::preventStrayRequests();
 }

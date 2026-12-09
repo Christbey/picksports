@@ -125,7 +125,7 @@ it('keeps a live missing period unavailable and clears a real previously valid p
     expect($game->fresh()->period)->toBeNull()->and($fields['live_predicted_spread'])->toBeNull()->and($fields['live_win_probability'])->toBeNull();
 });
 
-it('does not preserve a live details period and does not weaken an active official correction missing-source refusal', function () {
+it('keeps live periods unavailable and refuses incomplete details after retaining an admitted final period', function () {
     $live = finalPeriodGame(1, 'STATUS_IN_PROGRESS');
     finalPeriodDetails($live, finalPeriodPayload(null, 'STATUS_IN_PROGRESS'))->execute($live->espn_event_id);
     expect($live->fresh()->period)->toBeNull();
@@ -136,7 +136,7 @@ it('does not preserve a live details period and does not weaken an active offici
         ['homeAway' => 'home', 'team' => ['id' => '2623'], 'score' => '61', 'linescores' => [['displayValue' => '30'], ['displayValue' => '31']]],
         ['homeAway' => 'away', 'team' => ['id' => '2815'], 'score' => '84', 'linescores' => [['displayValue' => '33'], ['displayValue' => '51']]],
     ];
-    expect(fn () => finalPeriodDetails($this->game, $payload)->execute('401928625'))->toThrow(RuntimeException::class, 'no-overtime')
+    expect(fn () => finalPeriodDetails($this->game, $payload)->execute('401928625'))->toThrow(RuntimeException::class, 'stored rows cannot certify the current attempt')
         ->and($this->game->fresh()->period)->toBe(2)->and($this->game->fresh()->away_linescores)->toBe([['displayValue' => '35'], ['displayValue' => '49']]);
 });
 

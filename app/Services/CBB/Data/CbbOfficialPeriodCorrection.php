@@ -13,9 +13,13 @@ use RuntimeException;
 /** One reviewed period projection decision; neither a scoring correction framework nor an approval. */
 class CbbOfficialPeriodCorrection
 {
-    public const DATASET = 'cbb_period_correction_v1';
+    public const DATASET = 'cbb_period_correction_v2';
 
-    public const CURRENT = 'cbb_team_totals_qualification_v2';
+    private const LEGACY_DATASET = 'cbb_period_correction_v1';
+
+    private const LEGACY_CURRENT = 'cbb_team_totals_qualification_v2';
+
+    public const CURRENT = 'cbb_team_totals_qualification_v3';
 
     public const ORIGINAL = 'cbb_public_period_observation';
 
@@ -38,7 +42,7 @@ class CbbOfficialPeriodCorrection
         $this->require($this->configured($game), 'No reviewed period correction for this game.');
         $spec = $this->spec();
         $observed = $this->observations->html($original, $spec, $this->totalSpec());
-        $this->require((int) $game->period === 2 && $game->venue_name === $observed['venue']['name'] && $game->venue_city === $observed['venue']['city'] && $game->venue_state === $observed['venue']['state'], 'Stored no-overtime/venue context differs.');
+        $this->require(in_array($game->getRawOriginal('period'), [null, 2], true) && $game->venue_name === $observed['venue']['name'] && $game->venue_city === $observed['venue']['city'] && $game->venue_state === $observed['venue']['state'], 'Stored no-overtime/venue context differs.');
         if ($this->hasRegistration($game)) {
             $proof = $this->current($game);
             $decision = $this->decision($game)['document'];
@@ -51,12 +55,14 @@ class CbbOfficialPeriodCorrection
         $predecessor = $this->totals->document($game);
         $file = $this->source($game, CbbOfficialTeamTotals::DATASET, $proof['qualification_sha256']);
         $manifest = $this->manifest($file, CbbOfficialTeamTotals::DATASET);
+        $derived = $this->derivedFinalPeriod($game);
+        $periodChange = ['before' => $game->getRawOriginal('period'), 'after' => 2, 'operation' => $game->getRawOriginal('period') === null ? 'admit_derived_final_period' : 'preserve_existing_value', 'authority' => $derived['proof']];
         $old = ['home' => $game->home_linescores, 'away' => $game->away_linescores];
         $new = ['home' => $old['home'], 'away' => $this->observations->replace($old['away'], $spec['new_away'])];
         foreach (['home', 'away'] as $side) {
             $this->require($spec['new_'.$side] === $this->observations->values($new[$side]) && array_sum($spec['old_'.$side]) === (int) $game->{$side.'_score'} && array_sum($spec['new_'.$side]) === (int) $game->{$side.'_score'}, 'Admitted periods do not reconcile to unchanged finals.');
         }
-        $plan = ['schema' => self::DATASET, 'scope' => 'game_period_projection_only', 'policy_sha256' => $this->hasher->hash($spec), 'review_reference' => $spec['review_reference'], 'target' => $this->target($game), 'execution_code_version' => config('app.code_version'), 'pre_game_sha256' => $this->gameHash($game), 'unchanged_components' => $this->components($game), 'registration_preimage_sha256' => $this->registrationHash($game), 'predecessor' => ['source_file_id' => $file->id, 'manifest_id' => $manifest->id, 'qualification_sha256' => $proof['qualification_sha256'], 'document' => $predecessor], 'original_observation' => $observed, 'unavailable_api_summary' => $spec['unavailable_api_summary'], 'old_periods' => $old, 'new_periods' => $new, 'original_conflict' => $predecessor['period_conflict'], 'compatibility' => $spec['compatibility']];
+        $plan = ['schema' => self::DATASET, 'scope' => 'game_period_projection_only', 'policy_sha256' => $this->hasher->hash($spec), 'review_reference' => $spec['review_reference'], 'target' => $this->target($game), 'execution_code_version' => config('app.code_version'), 'pre_game_sha256' => $this->gameHash($game), 'period_change' => $periodChange, 'unchanged_components' => $this->components($game), 'registration_preimage_sha256' => $this->registrationHash($game), 'predecessor' => ['source_file_id' => $file->id, 'manifest_id' => $manifest->id, 'qualification_sha256' => $proof['qualification_sha256'], 'document' => $predecessor], 'original_observation' => $observed, 'unavailable_api_summary' => $spec['unavailable_api_summary'], 'old_periods' => $old, 'new_periods' => $new, 'original_conflict' => $predecessor['period_conflict'], 'compatibility' => $spec['compatibility']];
 
         return ['outcome' => 'inspect_only', 'fingerprint' => $this->hasher->hash($plan), 'plan' => $plan];
     }
@@ -71,8 +77,8 @@ class CbbOfficialPeriodCorrection
         $plan = $prepared['plan'];
         $declaration = ['schema' => self::DATASET, 'plan_sha256' => $fingerprint, 'plan' => $plan, 'authority_limit' => 'Candidate declaration only; SQL application linkage and current postimage are separately required.'];
         $declarationHash = $this->hasher->hash($declaration);
-        $postContext = [...$plan['predecessor']['document']['context'], 'home_linescores' => $plan['new_periods']['home'], 'away_linescores' => $plan['new_periods']['away']];
-        $currentDocument = ['schema' => self::CURRENT, 'declaration_sha256' => $declarationHash, 'plan_sha256' => $fingerprint, 'predecessor_sha256' => $plan['predecessor']['qualification_sha256'], 'target' => $plan['target'], 'context' => $postContext, 'core_rows' => $plan['predecessor']['document']['rows'], 'old_periods' => $plan['old_periods'], 'new_periods' => $plan['new_periods'], 'authority_limit' => 'Explicit applied period projection and current core proof only.'];
+        $postContext = [...$plan['predecessor']['document']['context'], 'home_linescores' => $plan['new_periods']['home'], 'away_linescores' => $plan['new_periods']['away'], 'period' => 2];
+        $currentDocument = ['schema' => self::CURRENT, 'declaration_sha256' => $declarationHash, 'plan_sha256' => $fingerprint, 'predecessor_sha256' => $plan['predecessor']['qualification_sha256'], 'target' => $plan['target'], 'context' => $postContext, 'core_rows' => $plan['predecessor']['document']['rows'], 'old_periods' => $plan['old_periods'], 'new_periods' => $plan['new_periods'], 'period_change' => $plan['period_change'], 'authority_limit' => 'Explicit applied period projection and current core proof only.'];
         $currentHash = $this->hasher->hash($currentDocument);
         $store = $this->totals;
         $disk = $store->disk();
@@ -80,21 +86,29 @@ class CbbOfficialPeriodCorrection
         $store->putEvidence($disk, $this->path(self::DATASET, $declarationHash), $this->hasher->encode($declaration));
         $store->putEvidence($disk, $this->path(self::CURRENT, $currentHash), $this->hasher->encode($currentDocument));
         $connection = $game->getConnection();
+        $pdo = $connection->getPdo();
+        $this->require($connection->getReadPdo() === $pdo, 'Period admission requires one physical PDO.');
 
-        return $connection->transaction(function () use ($game, $connection, $original, $plan, $fingerprint, $declaration, $declarationHash, $currentDocument, $currentHash): array {
+        return $connection->transaction(function () use ($game, $connection, $original, $plan, $fingerprint, $declaration, $declarationHash, $currentDocument, $currentHash, $pdo): array {
+            $this->require($connection->getPdo() === $pdo && $connection->getReadPdo() === $pdo && $pdo->inTransaction() && $connection->transactionLevel() >= 1, 'Physical period transaction entry differs.');
             $locked = Game::on($connection->getName())->whereKey($game->id)->lockForUpdate()->firstOrFail();
             $fresh = $this->inspect($locked, $original);
             $this->require($fresh['outcome'] === 'inspect_only' && hash_equals($fingerprint, $fresh['fingerprint']), 'Period plan preimage/registration/component drift.');
             $update = $connection->table($locked->getTable())->where('id', $locked->id);
+            $plan['period_change']['before'] === null ? $update->whereNull('period') : $update->where('period', $plan['period_change']['before']);
             if ($connection->getDriverName() === 'mysql') {
                 $update->whereRaw('away_linescores = CAST(? AS JSON)', [$locked->getRawOriginal('away_linescores')]);
             } else {
                 $update->where('away_linescores', $locked->getRawOriginal('away_linescores'));
             }
-            $affected = $update->update(['away_linescores' => json_encode($plan['new_periods']['away'], JSON_THROW_ON_ERROR)]);
+            $changes = ['away_linescores' => json_encode($plan['new_periods']['away'], JSON_THROW_ON_ERROR)];
+            if ($plan['period_change']['before'] === null) {
+                $changes['period'] = 2;
+            }
+            $affected = $update->update($changes);
             $this->require($affected === 1, 'Exactly one period projection row must change.');
             $post = $locked->fresh();
-            $this->require($this->gameHashExceptAway($locked) === $this->gameHashExceptAway($post) && $post->away_linescores === $plan['new_periods']['away'] && $this->components($post) === $plan['unchanged_components'], 'Period correction changed an unowned field/component.');
+            $this->require($this->gameHashExceptAway($locked) === $this->gameHashExceptAway($post) && $post->away_linescores === $plan['new_periods']['away'] && $post->getRawOriginal('period') === 2 && $this->components($post) === $plan['unchanged_components'], 'Period correction changed an unowned field/component.');
             $raw = $this->register($post, self::ORIGINAL, $plan['original_observation']['body_sha256'], $original, 'text/html', 'espn');
             $decision = $this->register($post, self::DATASET, $declarationHash, $this->hasher->encode($declaration));
             $current = $this->register($post, self::CURRENT, $currentHash, $this->hasher->encode($currentDocument));
@@ -103,7 +117,9 @@ class CbbOfficialPeriodCorrection
             $this->link($current, self::CURRENT, [...$options, 'application_source_file_id' => $decision->id]);
             $final = $post->fresh();
             $proof = $this->current($final);
-            $this->assertSqlPostconditions($locked, $plan, [$raw, $decision, $current], $decision, $current, $options);
+            $primary = $this->derivedFinalPeriod($final)['source'];
+            $this->assertSqlPostconditions($locked, $plan, [$raw, $decision, $current, $primary], $decision, $current, $options);
+            $this->require($connection->getPdo() === $pdo && $connection->getReadPdo() === $pdo && $pdo->inTransaction(), 'Physical period commit owner differs.');
 
             return [...$proof, 'outcome' => 'applied', 'rows_written' => 1];
         });
@@ -112,6 +128,7 @@ class CbbOfficialPeriodCorrection
     /** Returns current v2 only after authenticating v1 historical context, both source observations and application links. */
     public function current(Game $game): array
     {
+        $expectedGame = $game->getRawOriginal();
         $this->require($this->hasRegistration($game), 'No acknowledged period decision.');
         $loaded = $this->decision($game);
         $file = $loaded['file'];
@@ -124,7 +141,13 @@ class CbbOfficialPeriodCorrection
             && $this->hasher->hash($plan['new_periods']['away']) === $this->hasher->hash($this->observations->replace($plan['old_periods']['away'], $spec['new_away']))
             && $plan['compatibility'] === $spec['compatibility'] && $this->hasher->hash($plan['unavailable_api_summary']) === $this->hasher->hash($spec['unavailable_api_summary'])
             && (int) $game->period === 2, 'Period decision postimage/compatibility is outside reviewed policy.');
-        $historical = $this->historical($game, $plan['old_periods']);
+        $change = $plan['period_change'] ?? null;
+        $derived = $this->derivedFinalPeriod($game);
+        $changeKeys = is_array($change) ? array_keys($change) : [];
+        sort($changeKeys);
+        $this->require(is_array($change) && $changeKeys === ['after', 'authority', 'before', 'operation'] && in_array($change['before'], [null, 2], true) && $change['after'] === 2
+            && $change['operation'] === ($change['before'] === null ? 'admit_derived_final_period' : 'preserve_existing_value') && $this->hasher->hash($change['authority']) === $this->hasher->hash($derived['proof']), 'Derived final-period authority or historical preimage differs.');
+        $historical = $this->historical($game, $plan['old_periods'], $change['before']);
         $v1 = $this->totals->qualifiedV1($historical);
         $this->require($v1 !== null && $v1['qualification_sha256'] === $plan['predecessor']['qualification_sha256'] && $this->hasher->hash($this->totals->document($historical)) === $this->hasher->hash($plan['predecessor']['document']), 'Period predecessor context/core/source no longer verifies.');
         $parentFile = $this->source($game, CbbOfficialTeamTotals::DATASET, $v1['qualification_sha256']);
@@ -138,12 +161,14 @@ class CbbOfficialPeriodCorrection
         $this->require($currentFiles->count() === 1, 'Exactly one current period qualification required.');
         $currentFile = $currentFiles->first();
         $document = json_decode($this->readSource($currentFile, self::CURRENT), true, 128, JSON_THROW_ON_ERROR);
-        $context = [...$plan['predecessor']['document']['context'], 'home_linescores' => $plan['new_periods']['home'], 'away_linescores' => $plan['new_periods']['away']];
-        $expected = ['schema' => self::CURRENT, 'declaration_sha256' => $file->sha256, 'plan_sha256' => $decision['plan_sha256'], 'predecessor_sha256' => $v1['qualification_sha256'], 'target' => $plan['target'], 'context' => $context, 'core_rows' => $plan['predecessor']['document']['rows'], 'old_periods' => $plan['old_periods'], 'new_periods' => $plan['new_periods'], 'authority_limit' => 'Explicit applied period projection and current core proof only.'];
+        $context = [...$plan['predecessor']['document']['context'], 'home_linescores' => $plan['new_periods']['home'], 'away_linescores' => $plan['new_periods']['away'], 'period' => 2];
+        $expected = ['schema' => self::CURRENT, 'declaration_sha256' => $file->sha256, 'plan_sha256' => $decision['plan_sha256'], 'predecessor_sha256' => $v1['qualification_sha256'], 'target' => $plan['target'], 'context' => $context, 'core_rows' => $plan['predecessor']['document']['rows'], 'old_periods' => $plan['old_periods'], 'new_periods' => $plan['new_periods'], 'period_change' => $plan['period_change'], 'authority_limit' => 'Explicit applied period projection and current core proof only.'];
         $this->require($this->hasher->hash($document) === $this->hasher->hash($expected) && $this->hasher->hash($game->home_linescores) === $this->hasher->hash($plan['new_periods']['home']) && $this->hasher->hash($game->away_linescores) === $this->hasher->hash($plan['new_periods']['away']), 'Unacknowledged period postimage/current proof.');
         $options = $this->linkOptions($file, $currentFile, $raw, $decision);
         $this->verifyLink($file, self::DATASET, $options);
         $this->verifyLink($currentFile, self::CURRENT, [...$options, 'application_source_file_id' => $file->id]);
+
+        $this->sealCurrentRead($game, $expectedGame, [$raw, $file, $currentFile, $derived['source']], $file, $currentFile, $options);
 
         return ['outcome' => 'qualified_retained', 'generation' => 2, 'provider' => 'school_official', 'qualification_sha256' => $currentFile->sha256, 'declaration_sha256' => $file->sha256, 'rows_written' => 0, 'core_rows' => $document['core_rows'], 'period_conflict' => [...$plan['original_conflict'], 'resolved' => true, 'original_conflict' => $plan['original_conflict'], 'resolution' => 'applied_reverified_period_decision', 'declaration_sha256' => $file->sha256]];
     }
@@ -194,10 +219,10 @@ class CbbOfficialPeriodCorrection
         }
         $this->require(($updates['status'] ?? null) === 'STATUS_FINAL', 'Period decision cannot authorize a changed final state.');
         $source = $this->register($game, self::INCOMING, $prepared['sha256'], $body, 'application/json', 'espn');
-        $options = ['schema' => self::INCOMING, 'declaration_sha256' => $proof['declaration_sha256'], 'header_sha256' => $prepared['header_sha256'], 'periods' => $periods, 'disposition' => $periods['away'] === $this->spec()['old_away'] ? 'acknowledged_original_conflict_retained' : 'observed_convergence_retained'];
+        $options = ['schema' => self::INCOMING, 'declaration_sha256' => $proof['declaration_sha256'], 'header_sha256' => $prepared['header_sha256'], 'periods' => $periods, 'source_terminal_period' => data_get($data, 'header.competitions.0.status.period'), 'retained_terminal_period' => $game->period, 'disposition' => $periods['away'] === $this->spec()['old_away'] ? 'acknowledged_original_conflict_retained' : 'observed_convergence_retained'];
         $this->link($source, self::INCOMING, $options, 'espn');
 
-        return [...$updates, 'home_linescores' => $game->home_linescores, 'away_linescores' => $game->away_linescores];
+        return [...$updates, 'home_linescores' => $game->home_linescores, 'away_linescores' => $game->away_linescores, 'period' => $game->period];
     }
 
     public function refuseScoreboardSummary(Game $game): void
@@ -215,7 +240,7 @@ class CbbOfficialPeriodCorrection
         $date = $competition['date'] ?? null;
         $this->require(is_string($date) && preg_match('/\A[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(?::[0-9]{2})?Z\z/', $date) === 1
             && CarbonImmutable::parse($date)->utc()->format('Y-m-d\TH:i\Z') === $this->spec()['expected_utc_date']
-            && ($competition['status']['period'] ?? null) === 2, 'Incoming summary clock/no-overtime context differs.');
+            && in_array($competition['status']['period'] ?? null, [null, 2], true), 'Incoming summary clock/no-overtime context differs.');
         if (array_key_exists('gameInfo', $data)) {
             $info = $data['gameInfo'];
             $this->require(is_array($info) && data_get($info, 'venue.fullName') === $game->venue_name && data_get($info, 'venue.address.city') === $game->venue_city
@@ -233,10 +258,10 @@ class CbbOfficialPeriodCorrection
         return $periods;
     }
 
-    private function historical(Game $game, array $periods): Game
+    private function historical(Game $game, array $periods, ?int $period): Game
     {
         $clone = clone $game;
-        $clone->setRawAttributes([...$game->getAttributes(), 'home_linescores' => json_encode($periods['home'], JSON_THROW_ON_ERROR), 'away_linescores' => json_encode($periods['away'], JSON_THROW_ON_ERROR)], true);
+        $clone->setRawAttributes([...$game->getAttributes(), 'home_linescores' => json_encode($periods['home'], JSON_THROW_ON_ERROR), 'away_linescores' => json_encode($periods['away'], JSON_THROW_ON_ERROR), 'period' => $period], true);
 
         return $clone;
     }
@@ -253,7 +278,7 @@ class CbbOfficialPeriodCorrection
 
     private function registrations(Game $game): Builder
     {
-        return ProviderSourceFile::on($game->getConnectionName())->where('provider', 'school_official')->whereIn('dataset', [self::DATASET, self::CURRENT])->when($game->getConnection()->transactionLevel() > 0, fn ($q) => $q->lockForUpdate())->where(fn ($q) => $q->where('metadata->game_id', 7959)->orWhere('object_key', 'like', 'cbb/sources/7959/period-%'));
+        return ProviderSourceFile::on($game->getConnectionName())->where('provider', 'school_official')->whereIn('dataset', [self::DATASET, self::CURRENT, self::LEGACY_DATASET, self::LEGACY_CURRENT])->when($game->getConnection()->transactionLevel() > 0, fn ($q) => $q->lockForUpdate())->where(fn ($q) => $q->where('metadata->game_id', 7959)->orWhere('object_key', 'like', 'cbb/sources/7959/period-%'));
     }
 
     private function registrationHash(Game $game): string
@@ -310,25 +335,97 @@ class CbbOfficialPeriodCorrection
         $this->require($this->hasher->hash($record->options) === $this->hasher->hash($options), 'Period application linkage was altered.');
     }
 
-    /** Final callback-free reads fence SQL state after all model events and proof verification. */
+    /** Final callback-free reads fence both admitted fields and all unowned state after model events. */
     private function assertSqlPostconditions(Game $before, array $plan, array $sources, ProviderSourceFile $decision, ProviderSourceFile $current, array $options): void
     {
-        $connection = $before->getConnection();
-        $row = (array) $connection->table($before->getTable())->where('id', $before->id)->first();
-        $this->require($this->hasher->hash(array_diff_key($row, ['away_linescores' => true])) === $this->gameHashExceptAway($before)
+        $pdo = $before->getConnection()->getPdo();
+        $this->require($before->getConnection()->getReadPdo() === $pdo && $pdo->inTransaction(), 'Captured period postcondition owner differs.');
+        $rows = $this->rawRows($pdo, 'SELECT * FROM cbb_games WHERE id=? LIMIT 1', [$before->id]);
+        $this->require(count($rows) === 1, 'Period game postimage missing.');
+        $row = $rows[0];
+        $this->require($this->hasher->hash(array_diff_key($row, ['away_linescores' => true, 'period' => true])) === $this->gameHashExceptAway($before)
+            && $row['period'] === 2
             && $this->hasher->hash(json_decode($row['away_linescores'], true, 128, JSON_THROW_ON_ERROR)) === $this->hasher->hash($plan['new_periods']['away'])
-            && $this->components($before) === $plan['unchanged_components'], 'Period postcondition drift after application callbacks.');
+            && $this->rawComponents($before, $pdo) === $plan['unchanged_components'], 'Period postcondition drift after application callbacks.');
+        $this->sealSourcesAndLinks($pdo, $sources, $decision, $current, $options);
+    }
+
+    private function rawRows(\PDO $pdo, string $sql, array $bindings): array
+    {
+        $statement = $pdo->prepare($sql);
+        $this->require($statement !== false && $statement->execute($bindings), 'Period raw seal read refused.');
+
+        return $statement->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    private function rawComponents(Game $game, \PDO $pdo): array
+    {
+        $out = [];
+        foreach (['cbb_team_stats' => 2, 'cbb_player_stats' => 500, 'cbb_plays' => 5000, 'cbb_predictions' => 100] as $table => $limit) {
+            $rows = $this->rawRows($pdo, 'SELECT * FROM '.$table.' WHERE game_id=? ORDER BY id LIMIT '.($limit + 1), [$game->id]);
+            $this->require(count($rows) <= $limit, 'Period raw component bound exceeded.');
+            $out[$table] = $this->hasher->hash($rows);
+        }
+
+        return $out;
+    }
+
+    private function sealSourcesAndLinks(\PDO $pdo, array $sources, ProviderSourceFile $decision, ProviderSourceFile $current, array $options): void
+    {
         foreach ($sources as $source) {
-            $actual = (array) $connection->table('provider_source_files')->where('id', $source->id)->first();
-            foreach (['provider', 'dataset', 'sha256', 'disk', 'object_key', 'content_type'] as $field) {
-                $this->require(($actual[$field] ?? null) === $source->{$field}, 'Period source registration postcondition drift.');
-            }
-            $this->require((int) ($actual['size_bytes'] ?? -1) === $source->size_bytes && (int) data_get(json_decode($actual['metadata'], true, 128, JSON_THROW_ON_ERROR), 'game_id') === 7959, 'Period source metadata postcondition drift.');
+            $rows = $this->rawRows($pdo, 'SELECT * FROM provider_source_files WHERE id=? LIMIT 1', [$source->id]);
+            $this->require(count($rows) === 1 && $this->sourceRowHash($rows[0]) === $this->sourceRowHash($source->getRawOriginal()), 'Period source registration postcondition drift.');
         }
         foreach ([[$decision, self::DATASET, $options], [$current, self::CURRENT, [...$options, 'application_source_file_id' => $decision->id]]] as [$source, $dataset, $expected]) {
-            $links = $connection->table('provider_import_manifests')->where('provider_source_file_id', $source->id)->where('provider', 'school_official')->where('dataset', $dataset)->limit(2)->get();
-            $this->require($links->count() === 1 && $this->hasher->hash(json_decode($links->first()->options, true, 128, JSON_THROW_ON_ERROR)) === $this->hasher->hash($expected), 'Period linkage postcondition drift.');
+            $links = $this->rawRows($pdo, 'SELECT options FROM provider_import_manifests WHERE provider_source_file_id=? AND provider=? AND dataset=? LIMIT 2', [$source->id, 'school_official', $dataset]);
+            $this->require(count($links) === 1 && $this->hasher->hash(json_decode($links[0]['options'], true, 128, JSON_THROW_ON_ERROR)) === $this->hasher->hash($expected), 'Period linkage postcondition drift.');
         }
+    }
+
+    private function sourceRowHash(array $row): string
+    {
+        // A newly inserted Eloquent source omits the known nullable compression default until refreshed.
+        $row += ['compression' => null];
+        // Native JSON storage normalizes key order; compare the complete typed JSON object, never drop keys.
+        if (is_string($row['metadata'] ?? null)) {
+            $row['metadata'] = json_decode($row['metadata'], true, 128, JSON_THROW_ON_ERROR);
+        }
+
+        return $this->hasher->hash($row);
+    }
+
+    private function sealCurrentRead(Game $game, array $expectedGame, array $sources, ProviderSourceFile $decision, ProviderSourceFile $current, array $options): void
+    {
+        $pdo = $game->getConnection()->getPdo();
+        $this->require($game->getConnection()->getReadPdo() === $pdo, 'Period read seal owner differs.');
+        $rows = $this->rawRows($pdo, 'SELECT * FROM cbb_games WHERE id=? LIMIT 1', [$game->id]);
+        $this->require(count($rows) === 1 && $rows[0]['period'] === 2 && $this->hasher->hash($rows[0]) === $this->hasher->hash($expectedGame), 'Period current read context drift.');
+        $this->sealSourcesAndLinks($pdo, $sources, $decision, $current, $options);
+    }
+
+    /** Reviewed transcription authority plus actual registered primary bytes; never runtime PDF OCR or provider status.period. */
+    private function derivedFinalPeriod(Game $game): array
+    {
+        $authority = $this->spec()['final_period_authority'] ?? null;
+        $total = $this->totalSpec();
+        $this->require(is_array($authority) && array_keys($authority) === ['version', 'basis', 'value', 'primary', 'reviewed_printed_structure', 'school_correspondence', 'interpretation_limit']
+            && $authority['version'] === 'cbb7959-derived-final-period-v1' && $authority['basis'] === 'derived_from_reviewed_full_final_period_structure' && $authority['value'] === 2,
+            'Explicit reviewed derived final-period authority required.');
+        $structure = ['headers' => [1, 2, 'Total'], 'home_periods' => [30, 31], 'away_periods' => [35, 49], 'home_final' => 61, 'away_final' => 84, 'extra_period_columns' => []];
+        $this->require($authority['reviewed_printed_structure'] === $structure && $structure['home_periods'] === $this->spec()['new_home'] && $structure['away_periods'] === $this->spec()['new_away']
+            && array_sum($structure['home_periods']) === (int) $game->home_score && array_sum($structure['away_periods']) === (int) $game->away_score,
+            'Reviewed complete two-period final structure differs.');
+        $primary = $authority['primary'];
+        $this->require($primary === ['sha256' => $total['primary']['sha256'], 'bytes' => $total['primary']['bytes'], 'page' => 1], 'Derived primary PDF identity differs.');
+        $this->require($authority['school_correspondence'] === ['sha256' => 'f5dc2e33c8f307a43f0768ed80804833c509ce389e3ef4af25d7bf85c90814a3', 'bytes' => 1175585, 'pointer' => '/data/2/result/line_scores/periods', 'value' => ['1', '2', 'F'], 'verification' => 'reviewed_retained_school_structure_not_runtime_body_verification'],
+            'Reviewed corroborating school final structure differs.');
+        $file = $this->source($game, 'cbb_official_team_totals_pdf', $primary['sha256']);
+        $path = 'cbb/sources/7959/school-official/'.$primary['sha256'].'.pdf';
+        $this->totals->verifySource($file, 'cbb_official_team_totals_pdf', $primary['sha256'], $path, $primary['bytes'], 'application/pdf');
+        $body = $this->totals->readEvidence($this->totals->disk(), $path, $primary['bytes']);
+        $this->require(str_starts_with($body, '%PDF-') && hash_equals($primary['sha256'], hash('sha256', $body)), 'Derived primary PDF bytes differ.');
+
+        return ['proof' => [...$authority, 'primary_source_file_id' => $file->id], 'source' => $file];
     }
 
     private function components(Game $game): array
@@ -350,7 +447,7 @@ class CbbOfficialPeriodCorrection
 
     private function gameHashExceptAway(Game $game): string
     {
-        return $this->hasher->hash(array_diff_key($game->getRawOriginal(), ['away_linescores' => true]));
+        return $this->hasher->hash(array_diff_key($game->getRawOriginal(), ['away_linescores' => true, 'period' => true]));
     }
 
     private function target(Game $game): array
@@ -377,7 +474,7 @@ class CbbOfficialPeriodCorrection
     private function spec(): array
     {
         $spec = config('cbb_period_corrections.401928625');
-        $this->require(is_array($spec) && $spec['scope'] === 'game_period_projection_only' && $spec['old_home'] === [30, 31] && $spec['old_away'] === [33, 51] && $spec['new_home'] === [30, 31] && $spec['new_away'] === [35, 49], 'Exact reviewed period policy required.');
+        $this->require(is_array($spec) && $spec['version'] === 'cbb-period-correction-v2' && $spec['scope'] === 'game_period_projection_only' && $spec['old_home'] === [30, 31] && $spec['old_away'] === [33, 51] && $spec['new_home'] === [30, 31] && $spec['new_away'] === [35, 49], 'Exact reviewed period policy required.');
 
         return $spec;
     }

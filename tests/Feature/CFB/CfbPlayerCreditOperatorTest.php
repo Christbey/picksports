@@ -292,3 +292,32 @@ it('preserves a preexisting raw acceptance marker and immutable head through bot
         ->and(SourceAssessmentRevision::where('game_data_check_id', $raw->id)->orderByDesc('id')->firstOrFail()->getRawOriginal())->toBe($head);
     File::deleteDirectory($directory);
 });
+
+it('never advertises or reapplies an old execution fingerprint through read-only editorial continuity', function () {
+    [$game, $proposal] = creditOperatorFixture('cfb7045');
+    config(['cfb_player_credit_continuity.enabled' => true]);
+    $operator = app(CfbPlayerCreditOperator::class);
+    $boundary = app(CfbPlayerCreditOperatorBoundary::class);
+    $reference = $boundary->reviewReference($game);
+    $plan = $operator->inspect($game, 'player', $reference, $proposal);
+    expect($operator->apply($game, $plan, $plan['fingerprint'], $proposal)['outcome'])->toBe('applied');
+    $team = $operator->inspect($game, 'team', $reference);
+    expect($operator->apply($game, $team, $team['fingerprint'])['outcome'])->toBe('applied');
+    expect($operator->inspect($game, 'player', $reference, $proposal)['state'])->toBe('already_applied');
+    $target = app(CfbOfficialPlayerCreditRepair::class)->executionTarget($game);
+    $payload = app(Inspection::class)->check($game, $proposal['raw_check_id'])['payload'];
+    $payload['news'] = ['new editorial observation'];
+    $raw = app(CfbSourceRevision::class)->record($game, 'boxscore', $payload,
+        ['state' => 'complete', 'discrepancies' => [], 'evidence' => ['synthetic_operator_fixture' => true]]);
+    expect(app(CfbOfficialPlayerCreditRepair::class)->currentProof($game))->not->toBeNull()
+        ->and(app(CfbOfficialPlayerCreditRepair::class)->executionTarget($game))->toBe($target);
+    $before = [ProviderSourceFile::count(), SourceAssessmentRevision::count(), app(Inspection::class)->cohort($game), Storage::disk('credit-inspection')->allFiles()];
+    expect(fn () => $operator->inspect($game, 'player', $reference, $proposal))->toThrow(RuntimeException::class)
+        ->and(fn () => $operator->inspect($game, 'team', $reference))->toThrow(RuntimeException::class)
+        ->and(fn () => $operator->apply($game, $plan, $plan['fingerprint'], $proposal))->toThrow(RuntimeException::class)
+        ->and(fn () => $operator->apply($game, $team, $team['fingerprint']))->toThrow(RuntimeException::class);
+    // Even an attempted source-pin reattachment cannot turn the old decision into a write plan.
+    $plan['source_pins']['raw_boxscore_sha256'] = $raw->source_hash;
+    expect(fn () => $boundary->assert($game, 'player', $plan))->toThrow(RuntimeException::class)
+        ->and([ProviderSourceFile::count(), SourceAssessmentRevision::count(), app(Inspection::class)->cohort($game), Storage::disk('credit-inspection')->allFiles()])->toBe($before);
+});

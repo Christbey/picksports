@@ -81,7 +81,7 @@ class CfbPlayerCreditAuthority
                 $fields[$field] = ['state' => $effective['state'], 'value' => $effective['value'],
                     'readable' => in_array($effective['state'], ['observed', 'corrected'], true), 'admitted' => true,
                     'provenance' => ['kind' => 'effective_field_decision', 'receipt_id' => $proof['receipt_id'],
-                        'fingerprint' => $proof['fingerprint'], 'raw' => $decision['raw'], 'decision' => $effective['evidence']]];
+                        'fingerprint' => $proof['fingerprint'], 'source_continuity' => $proof['source_continuity'] ?? null, 'raw' => $decision['raw'], 'decision' => $effective['evidence']]];
             }
             $out[$row->id] = ['configured' => $configured, 'affected' => $affected !== [], 'verified' => $proof !== null,
                 'receipt_id' => $proof['receipt_id'] ?? null, 'fingerprint' => $proof['fingerprint'] ?? null,

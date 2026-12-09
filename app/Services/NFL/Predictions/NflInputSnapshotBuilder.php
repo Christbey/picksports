@@ -76,8 +76,9 @@ class NflInputSnapshotBuilder extends FootballInputSnapshotBuilder
                         }
                     }
 
-                    return $this->tabularPreparation !== null || $this->recoveryGameHash !== null || $fractionalClock || $foreignWallClock
-                        ? app(NflFrozenInputSnapshot::class)->record($data) : $data;
+                    $freezeClock = $this->tabularPreparation !== null || $this->recoveryGameHash !== null || $fractionalClock || $foreignWallClock;
+
+                    return app(NflSnapshotJsonStorage::class)->freeze($data, $event->getConnection(), $freezeClock);
                 } finally {
                     $this->recommendationContext = null;
                     $this->tabularPreparation = null;

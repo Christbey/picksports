@@ -69,7 +69,7 @@ class SyncGamesFromSchedule extends AbstractSyncGamesFromSchedule
     protected function existingGameAttributes(GameData $dto, array $rawGame, Model $homeTeam, Model $awayTeam, Model $existingGame): array
     {
         $attributes = $this->gameAttributes($dto, $rawGame, $homeTeam, $awayTeam);
-        if ($existingGame->status === 'STATUS_FINAL'
+        if (in_array($existingGame->status, GameData::finalStatuses(), true)
             && (int) $existingGame->home_team_id === (int) $homeTeam->id
             && (int) $existingGame->away_team_id === (int) $awayTeam->id
             && ($dto->homeScore === null || $dto->awayScore === null)) {

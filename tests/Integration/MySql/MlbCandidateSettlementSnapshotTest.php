@@ -7,13 +7,12 @@ use App\Services\MLB\Picks\BetDecisionRecorder;
 use App\Services\MLB\Picks\MlbPickGradingService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Tests\TestCase;
+use Tests\StandaloneDatabaseTestCase;
 
-uses(TestCase::class);
+uses(StandaloneDatabaseTestCase::class);
 
 beforeEach(function () {
     expect(DB::connection()->getDriverName())->toBe('mysql');
-    $this->artisan('migrate:fresh', ['--force' => true])->assertSuccessful();
     $this->originalConnection = DB::getDefaultConnection();
     config(['database.connections.mlb_result_writer' => config('database.connections.mysql')]);
 });

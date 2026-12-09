@@ -145,9 +145,9 @@ it('registers NFL research coverage in both validator scopes and uses batched qu
     }
     DB::enableQueryLog();
     researchCoverageResult();
-    $queries = collect(DB::getQueryLog())->filter(fn ($query) => str_starts_with(strtolower($query['query']), 'select') && ! str_contains($query['query'], 'sqlite_master'));
+    $queries = collect(DB::getQueryLog())->filter(fn ($query) => preg_match('/\bfrom [\"`]*(?:nfl_games|nfl_research_revisions|sports_game_context_reports)[\"`]*/i', $query['query']) === 1);
     DB::disableQueryLog();
-    expect($queries)->toHaveCount(3);
+    expect($queries)->toHaveCount(5);
     $validator = app(SportValidator::class);
     foreach (['fullChecks', 'dataChecks'] as $property) {
         $checks = (new ReflectionProperty($validator, $property))->getValue($validator);
@@ -207,4 +207,46 @@ it('readiness fails data holds and stale markets but accepts a completed no-edge
     $game->update(['odds_data' => $odds]);
     // A new retrieval timestamp must not disguise an old provider quote.
     $this->artisan('nfl:research-readiness')->assertFailed();
+});
+
+it('fetches latest evidence payloads by materialized IDs while retaining an older linked report', function () {
+    $game = researchCoverageGame();
+    $old = researchCoverageReport($game, ['expires_at' => now()->subMinute()]);
+    researchCoverageRevision($game, $old, ['status' => 'hold', 'data_complete' => false]);
+    $linked = researchCoverageReport($game);
+    researchCoverageRevision($game, $linked);
+    researchCoverageReport($game, ['status' => 'partial']);
+
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    try {
+        $result = researchCoverageResult();
+        $payloadQueries = collect(DB::getQueryLog())->pluck('query')->filter(fn ($sql) => str_contains(strtolower($sql), 'select') && (str_contains($sql, '"brief"') || str_contains($sql, '`brief`')
+                || str_contains($sql, '"sources"') || str_contains($sql, '`sources`')));
+    } finally {
+        DB::disableQueryLog();
+    }
+    expect($result['status'])->toBe('warning')
+        ->and($result['metadata']['partial_game_ids'])->toBe([$game->id])
+        ->and($result['metadata']['unlinked_revision_game_ids'])->toBe([])
+        ->and($result['metadata']['data_hold_game_ids'])->toBe([])
+        ->and($payloadQueries)->toHaveCount(2);
+    foreach ($payloadQueries as $sql) {
+        expect(strtolower($sql))->not->toContain('select max(');
+    }
+    Http::assertNothingSent();
+});
+
+it('keeps empty and report-only slates independent from historical revisions', function () {
+    expect(researchCoverageResult()['metadata']['eligible_game_ids'])->toBe([]);
+    $past = researchCoverageGame(-24);
+    researchCoverageRevision($past, researchCoverageReport($past));
+    $game = researchCoverageGame();
+    researchCoverageReport($game);
+    $result = researchCoverageResult();
+    expect($result['status'])->toBe('failing')
+        ->and($result['metadata']['eligible_game_ids'])->toBe([$game->id])
+        ->and($result['metadata']['unlinked_revision_game_ids'])->toBe([$game->id])
+        ->and($result['metadata']['missing_game_ids'])->toBe([]);
+    Http::assertNothingSent();
 });

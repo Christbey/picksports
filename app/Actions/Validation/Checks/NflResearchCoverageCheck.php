@@ -37,15 +37,19 @@ class NflResearchCoverageCheck implements ValidationCheck
         $reports = collect();
         $revisions = collect();
         if ($ids !== [] && Schema::hasTable('nfl_research_revisions')) {
-            $latest = DB::table('nfl_research_revisions')->whereIn('game_id', $ids)->selectRaw('MAX(id)')->groupBy('game_id');
+            // Materialize the small ID set before fetching JSON payloads. A nested
+            // MAX subquery can make MySQL scan every historical revision.
+            $latest = DB::table('nfl_research_revisions')->whereIn('game_id', $ids)
+                ->selectRaw('MAX(id) AS latest_id')->groupBy('game_id')->pluck('latest_id')->all();
             $revisions = DB::table('nfl_research_revisions')->whereIn('id', $latest)
                 ->get(['id', 'game_id', 'report_id', 'brief'])->keyBy('game_id');
         }
         if ($ids !== [] && Schema::hasTable('sports_game_context_reports')) {
             $latest = DB::table('sports_game_context_reports')->where('sport', 'nfl')->whereIn('game_id', $ids)
-                ->selectRaw('MAX(id)')->groupBy('game_id');
+                ->selectRaw('MAX(id) AS latest_id')->groupBy('game_id')->pluck('latest_id')->all();
+            $reportIds = array_values(array_unique([...$latest, ...$revisions->pluck('report_id')->filter()->all()]));
             $reports = DB::table('sports_game_context_reports')->where('sport', 'nfl')
-                ->where(fn ($query) => $query->whereIn('id', $latest)->orWhereIn('id', $revisions->pluck('report_id')->filter()->all()))
+                ->whereIn('id', $reportIds)
                 ->get(['id', 'game_id', 'status', 'sources', 'researched_at', 'expires_at'])->keyBy('id');
         }
         $latestReports = $reports->sortByDesc('id')->unique('game_id')->keyBy('game_id');

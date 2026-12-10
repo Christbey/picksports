@@ -107,6 +107,10 @@ class NflWebContextResearchService
             ];
         }
         $input['grounding_reference_catalog'] = app(ResearchClaimGrounding::class)->referenceCatalog($input);
+        $groundingChoices = $suppliedSourcesOnly ? [
+            'document_ids' => array_column($documents, 'id'),
+            'references' => $input['grounding_reference_catalog']['references'],
+        ] : null;
         $prompt = $this->prompt($input);
         $provider ??= (string) config('ai.features.nfl_game_context_research.provider', 'openai');
         $model ??= (string) config('ai.features.nfl_game_context_research.model', 'gpt-5.6-luna');
@@ -141,7 +145,7 @@ class NflWebContextResearchService
 
         try {
             if ($provider === 'openai' && ! NflGameContextResearchAgent::isFaked()) {
-                $result = $this->openAiClient->research($prompt, $model);
+                $result = $this->openAiClient->research($prompt, $model, $groundingChoices);
                 $telemetry = $result;
                 $decoded = $result['structured'];
                 $providerCitationUrls = $result['citation_urls'];
@@ -151,7 +155,7 @@ class NflWebContextResearchService
                 $usage = $result['usage'];
                 $webSearchCalls = $result['web_search_calls'];
             } else {
-                $response = app(NflGameContextResearchAgent::class)->prompt(
+                $response = app(NflGameContextResearchAgent::class)->withGroundingChoices($groundingChoices)->prompt(
                     $prompt,
                     provider: $provider,
                     model: $model,

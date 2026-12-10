@@ -141,3 +141,28 @@ finals may extend the cohort; do not reuse an expired drain or freeze a stale
 an actual normal CBB pipeline run before claiming completion. Database cleanup
 and card_catalog remain outside this work. Production acceptance is still
 pending at this source-release checkpoint.
+
+
+### Post-fix production cutover verification
+
+Source fix `dc01fe65ff0548e61aea6e68df001d58c8f6b7b9` deployed at
+**2026-12-10 02:55:29 UTC**; fast quality run48460113114 passed. The retained
+two-game checkpoint was verified before resuming; no baseline admission or
+rollover was repeated. Game7990 then passed the unchanged calculator guards
+(`comm-a36cae73-dcb5-40a1-afc5-acd2bace6a0a`). Fresh normal finals expanded the
+frozen cohort to462. All462 games completed in bounded batches.
+
+Independent read-only verification
+**`comm-a36cb08c-f6e0-4ea3-98a2-a2a487167cb8`** passed:828 initialization
+receipts,753 heads,462 applications,924 effects and20,294 total history rows.
+It verified all receipt hashes, effect/history links, team/head ratings, the
+exact chronological cohort, all19,370 original history rows, unowned CBB
+source fields and protected NBA/NFL/other-sport state. CBB is now active at
+generation4. The unrelated archived `Regular Season` rows were not rewritten.
+
+Both shared queues were restored to their original running state
+(`comm-a36cb108-55f9-409d-b9d9-df912e536b10`). Scheduler restoration was
+acknowledged at03:10:39 UTC and is combined with the subsequent focused NFL
+release. Normal CBB worker pipeline/forecast acceptance is the remaining
+verification at this checkpoint; the successful cutover alone is not a
+claim that all forecast or research coverage is complete.

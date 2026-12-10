@@ -291,7 +291,7 @@ function cbbPeerHistory(int $pairs = 8): void
 it('learns missing-team priors from supported prior-season peer groups without assuming unknown classifications', function (): void {
     cbbPeerHistory();
     $this->home->update(['division' => 'NCAA Basketball', 'conference' => 'NCAA Division I']);
-    $this->away->update(['division' => 'NCAA Basketball', 'conference' => 'Non-NCAA Division I']);
+    $this->away->update(['division' => 'Non-NCAA Division I', 'conference' => null]);
     $service = app(CbbScoreMarginRatings::class);
     expect($service->forGame($this->game)['available'])->toBeFalse();
     config(['cbb.prediction.score_margin.peer_prior.enabled' => true]);
@@ -301,6 +301,7 @@ it('learns missing-team priors from supported prior-season peer groups without a
         ->and($rating['home']['prior_games'])->toBe(0)
         ->and($rating['home']['prior_source'])->toBe('peer_group')
         ->and($rating['home']['peer_group'])->toBe('division_i')
+        ->and($rating['away']['peer_group'])->toBe('non_division_i')
         ->and($rating['peer_prior']['groups']['non_division_i'])->toMatchArray(['rating' => -20.0, 'teams' => 8]);
     $unknown = Team::factory()->create(['division' => null, 'conference' => null]);
     $target = clone $this->game;

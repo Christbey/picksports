@@ -104,7 +104,6 @@ return [
             'Big 12',
             'Big East',
             'Big Ten',
-            'Pac-12',
             'SEC',
         ],
     ],

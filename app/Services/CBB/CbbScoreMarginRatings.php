@@ -119,7 +119,7 @@ class CbbScoreMarginRatings
             return 'division_i';
         }
         if ($team->conference === 'Non-NCAA Division I'
-            || in_array($team->division, ['NCAA Division II', 'NCAA Division III', 'Division II', 'Division III'], true)) {
+            || in_array($team->division, ['Non-NCAA Division I', 'NCAA Division II', 'NCAA Division III', 'Division II', 'Division III'], true)) {
             return 'non_division_i';
         }
 

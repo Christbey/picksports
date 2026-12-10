@@ -1,12 +1,7 @@
 name: tests
 
 on:
-  push:
-    branches:
-      - develop
-      - main
-      - master
-      - workos
+  # Temporarily disabled on push at the user's request, December 9, 2026.
   pull_request:
     branches:
       - develop

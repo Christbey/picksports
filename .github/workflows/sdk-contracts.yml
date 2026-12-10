@@ -1,18 +1,9 @@
 name: SDK Contracts
 
 on:
+  # Temporarily disabled on push at the user's request, December 9, 2026.
+  workflow_dispatch:
   pull_request:
-    paths:
-      - docs/openapi-v2.json
-      - app/Console/Commands/Api/V2OpenApiGenerateCommand.php
-      - routes/api-v2.php
-      - .github/workflows/sdk-contracts.yml
-      - scripts/prepare_sdk_spec.py
-      - scripts/test_prepare_sdk_spec.py
-      - scripts/prepare_sdk_typescript_template.py
-      - scripts/test_generated_sdk_dates.mjs
-  push:
-    branches: [main]
     paths:
       - docs/openapi-v2.json
       - app/Console/Commands/Api/V2OpenApiGenerateCommand.php

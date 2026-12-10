@@ -9,6 +9,8 @@
 - [Production access](operations/production-access.md)
 - [Database access](operations/database-access.md)
 
+Current repair: [CBB conference classifications and verified 365-team coverage](operations/cbb-conference-classification-2026-12-09.md).
+
 ## Operating contracts
 
 See [release readiness](release-readiness.md) for the tracked candidate, current PR checks and explicit operational/feature gates.

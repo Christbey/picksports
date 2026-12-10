@@ -19,6 +19,14 @@ class SyncCurrentWeekCommand extends AbstractSyncCurrentRangeCommand
 
     private const MAX_WINDOW_DAYS = 31;
 
+    public function __construct()
+    {
+        parent::__construct();
+
+        // Keep schedule ingestion aligned with the NFL pregame and stored-odds horizon.
+        $this->getDefinition()->getOption('days-forward')->setDefault(8);
+    }
+
     protected function buildSignature(): string
     {
         return parent::buildSignature()."\n {--skip-teams : Skip the all-teams refresh and only queue the current calendar window}";

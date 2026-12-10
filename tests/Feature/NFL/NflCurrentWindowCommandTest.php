@@ -17,10 +17,10 @@ it('dispatches the actual current calendar window without a guessed season or we
     $dates = Bus::dispatched(FetchGamesFromScoreboard::class)->map(fn ($job) => $job->date)->all();
     $legacy = Bus::dispatched(FetchGames::class)->map(fn ($job) => ['season' => $job->season, 'season_type' => $job->seasonType, 'week' => $job->week])->all();
     $this->assertContains(now()->format('Ymd'), $dates, 'Actual legacy week jobs: '.json_encode($legacy));
-    expect($dates)->toHaveCount(15)->toContain(now()->subDays(7)->format('Ymd'))->toContain(now()->addDays(7)->format('Ymd'));
+    expect($dates)->toHaveCount(16)->toContain(now()->subDays(7)->format('Ymd'))->toContain(now()->addDays(8)->format('Ymd'));
     Bus::assertNotDispatched(FetchGames::class);
     Bus::assertNotDispatched(FetchTeams::class);
-})->with(['January current window' => '2027-01-15 12:00:00', 'September current window' => '2026-09-10 12:00:00']);
+})->with(['January current window' => '2027-01-15 12:00:00', 'September current window' => '2026-09-10 12:00:00', 'eighth-day production regression' => '2026-12-09 08:00:00']);
 
 it('can construct the command without input and retains default team refresh', function () {
     $command = new SyncCurrentWeekCommand;
@@ -51,7 +51,7 @@ it('accepts exact zero and maximum calendar bounds without dispatching week jobs
     Bus::assertDispatched(FetchGamesFromScoreboard::class, $count);
     Bus::assertNotDispatched(FetchGames::class);
     Bus::assertNotDispatched(FetchTeams::class);
-})->with(['single date' => [0, 0, 1], 'maximum range' => [30, 0, 31]]);
+})->with(['single date' => [0, 0, 1], 'explicit shorter window' => [0, 7, 8], 'maximum range' => [30, 0, 31]]);
 
 it('retains the scheduled command identity skip option and configured month guard', function (string $clock, bool $admitted) {
     $this->travelTo(CarbonImmutable::parse($clock, 'America/Chicago'));

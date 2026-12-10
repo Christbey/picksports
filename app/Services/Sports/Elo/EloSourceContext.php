@@ -173,9 +173,12 @@ class EloSourceContext
                 continue;
             }
             $forced = in_array((int) $id, $required, true);
-            $related = in_array((int) $game->home_team_id, $participants['team'] ?? [], true)
-                || in_array((int) $game->away_team_id, $participants['team'] ?? [], true)
-                || ($sport === 'mlb' && $this->pitcherRelevant($game, $participants['pitcher'] ?? []));
+            // Discovery also locks ancestor seasons; only matching dependency windows make
+            // those older games sources beyond the caller's direct season scope.
+            $related = in_array((int) $game->season, $rangeSeasons ?? $seasons, true)
+                && (in_array((int) $game->home_team_id, $participants['team'] ?? [], true)
+                    || in_array((int) $game->away_team_id, $participants['team'] ?? [], true)
+                    || ($sport === 'mlb' && $this->pitcherRelevant($game, $participants['pitcher'] ?? [])));
             $dependencyRelated = $this->dependencies->requiresSource($dependencyPlan, $game, $sport === 'mlb' ? $this->pitchingSource($connection, $game) : []);
             if (! $forced && ! $related && ! $dependencyRelated) {
                 continue;

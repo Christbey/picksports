@@ -260,3 +260,96 @@ it('refuses a newly known final in an intervening season previously rolled over 
     expect(fn () => (new CalculateElo)->execute($target))->toThrow(EloAdmissionRefused::class, 'dependency_unreceipted_ancestor_final');
     expect(SportEloApplication::count())->toBe(4)->and(SportEloEntityHead::where('last_game_id', $target->id)->count())->toBe(0);
 });
+
+/** One opaque current-season admission and one explicitly rolled prior-season admission. */
+function mixedCbbSourceSeasonFixture(): array
+{
+    Http::preventStrayRequests();
+    config(['elo_integrity.enabled' => true]);
+    $definition = app(EloSportRegistry::class)->resolve('cbb', 'team');
+    SportEloWriterGate::whereKey('cbb')->update(['mode' => 'admitting', 'protocol_version' => 1,
+        'calculation_version' => $definition['version'], 'configuration_hash' => $definition['configuration_hash'],
+        'drain_reference' => 'synthetic-mixed-cbb-seasons', 'drain_verified_at' => now()->subMinute()]);
+    [$a, $b, $c, $d] = App\Models\CBB\Team::factory()->count(4)->create(['elo_rating' => 1500])->all();
+    foreach ([[$a, $c, 2027, '2026-11-01'], [$b, $d, 2026, '2026-03-01']] as [$home, $away, $season, $date]) {
+        $game = App\Models\CBB\Game::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $away->id,
+            'sport_event_id' => null, 'season' => $season, 'season_type' => '2', 'week' => 1,
+            'status' => 'STATUS_FINAL', 'home_score' => 20, 'away_score' => 10,
+            'game_date' => $date, 'game_time' => '18:00:00']);
+        foreach ([$home, $away] as $team) {
+            App\Models\CBB\EloRating::create(['team_id' => $team->id, 'game_id' => $game->id,
+                'season' => $season, 'week' => 1, 'date' => $date, 'elo_rating' => 1500, 'elo_change' => 0]);
+        }
+    }
+    $admission = app(EloBaselineAdmission::class);
+    foreach ([[$a, 2027], [$b, 2026]] as [$team, $season]) {
+        $report = $admission->inspect('cbb', $season, 'team', [$team->id]);
+        expect($report['items'][0]['baseline_kind'])->toBe('reviewed_legacy_current');
+        $admission->apply('cbb', $season, 'team', [$team->id], $report['fingerprint'], 'synthetic-mixed-season-reviewed');
+    }
+    config(['elo_integrity.write_target_fingerprints.cbb' => app(EloWriteTargetIdentity::class)->describe(DB::connection())['fingerprint']]);
+    SportEloWriterGate::whereKey('cbb')->update(['mode' => 'active']);
+    $rollover = app(EloSeasonRollover::class);
+    $plan = $rollover->inspect('cbb', 2027, ['team' => '0.3'], [$b->id]);
+    expect($rollover->execute('cbb', 2027, ['team' => '0.3'], $plan['fingerprint'], [$b->id])['changed_entities'])->toBe(1);
+    $target = App\Models\CBB\Game::factory()->create(['home_team_id' => $a->id, 'away_team_id' => $b->id,
+        'sport_event_id' => null, 'season' => 2027, 'season_type' => '2', 'week' => 2,
+        'status' => 'STATUS_FINAL', 'home_score' => 25, 'away_score' => 20,
+        'game_date' => '2026-12-01', 'game_time' => '18:00:00']);
+
+    return [$a, $b, $c, $d, $target];
+}
+
+function mixedCbbSourceSeasonRows(): array
+{
+    $rows = [];
+    foreach (['cbb_teams', 'cbb_games', 'cbb_elo_ratings', 'sport_elo_writer_gates',
+        'sport_elo_season_initializations', 'sport_elo_entity_heads', 'sport_elo_applications', 'sport_elo_application_effects'] as $table) {
+        $rows[$table] = DB::table($table)->orderBy($table === 'sport_elo_writer_gates' ? 'sport' : 'id')->get()
+            ->map(fn ($row) => (array) $row)->all();
+    }
+
+    return $rows;
+}
+
+it('keeps unrelated old CBB finals outside mixed current and rollover source seasons', function () {
+    [$a, $b, $c, $d, $target] = mixedCbbSourceSeasonFixture();
+    $opaque = App\Models\CBB\Game::factory()->create(['home_team_id' => $a->id, 'away_team_id' => $c->id,
+        'sport_event_id' => null, 'season' => 2026, 'season_type' => 'Regular Season',
+        'status' => 'STATUS_FINAL', 'game_date' => '2026-03-15', 'game_time' => '18:00:00']);
+    $before = mixedCbbSourceSeasonRows();
+    $result = (new App\Actions\CBB\CalculateElo)->execute($target);
+    $after = mixedCbbSourceSeasonRows();
+    expect($result['skipped'])->toBeFalse()
+        ->and($after['cbb_games'])->toBe($before['cbb_games'])
+        ->and(array_slice($after['cbb_elo_ratings'], 0, count($before['cbb_elo_ratings'])))->toBe($before['cbb_elo_ratings'])
+        ->and($after['sport_elo_season_initializations'])->toBe($before['sport_elo_season_initializations'])
+        ->and(count($after['sport_elo_applications']))->toBe(1)
+        ->and(count($after['sport_elo_application_effects']))->toBe(2)
+        ->and(count($after['cbb_elo_ratings']))->toBe(count($before['cbb_elo_ratings']) + 2)
+        ->and(DB::table('cbb_games')->where('id', $opaque->id)->value('season_type'))->toBe('Regular Season');
+});
+
+it('still refuses unknown CBB finals in the actual rolled ancestor season', function () {
+    [$a, $b, $c, $d, $target] = mixedCbbSourceSeasonFixture();
+    App\Models\CBB\Game::factory()->create(['home_team_id' => $b->id, 'away_team_id' => $d->id,
+        'sport_event_id' => null, 'season' => 2026, 'season_type' => 'Regular Season',
+        'status' => 'STATUS_FINAL', 'game_date' => '2026-03-15', 'game_time' => '18:00:00']);
+    $before = mixedCbbSourceSeasonRows();
+    expect(fn () => (new App\Actions\CBB\CalculateElo)->execute($target))->toThrow(
+        EloAdmissionRefused::class, 'unknown_final_season_type',
+    );
+    expect(mixedCbbSourceSeasonRows())->toBe($before);
+});
+
+it('still refuses unknown current CBB finals with mixed season heads', function () {
+    [$a, $b, $c, $d, $target] = mixedCbbSourceSeasonFixture();
+    App\Models\CBB\Game::factory()->create(['home_team_id' => $a->id, 'away_team_id' => $c->id,
+        'sport_event_id' => null, 'season' => 2027, 'season_type' => 'Regular Season',
+        'status' => 'STATUS_FINAL', 'game_date' => '2026-11-15', 'game_time' => '18:00:00']);
+    $before = mixedCbbSourceSeasonRows();
+    expect(fn () => (new App\Actions\CBB\CalculateElo)->execute($target))->toThrow(
+        EloAdmissionRefused::class, 'unknown_final_season_type',
+    );
+    expect(mixedCbbSourceSeasonRows())->toBe($before);
+});

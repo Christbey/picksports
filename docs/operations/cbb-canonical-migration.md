@@ -78,3 +78,66 @@ Recording completion does not clear the existing Elo lineage/cutover guards,
 prove source completeness, or authorize activation. Historical child receipts
 are not backfilled from outer pipeline successes. The separate canonical CFB
 requirement for a completed worker receipt is unchanged.
+
+
+## December 9, 2026: mixed-season Elo source scope
+
+Production game **7990**, North Carolina A&T (199) versus Washington Adventist
+(585), exposed an unrelated historical-source check during managed Elo cutover.
+Both heads were season2027; Washington Adventist had a reviewed2026 baseline
+and explicit2027 rollover. Its dependency range caused conservative discovery
+to lock2026 games for both participants. `EloSourceContext::lockGames()` then
+classified every discovered game involving either participant as a direct
+source, regardless of the caller's season range.
+
+Read-only receipt `comm-a36ca89e-2e2d-4f18-a5ba-f1fecff77e4c` found41 discovered
+games, including24 unrelated North Carolina A&T2026 rows labeled
+`Regular Season`. Example: game574 / ESPN401812023. These archived labels are
+already recognized by `CbbSeasonTypes` analytics; they were not actual
+historical dependencies of its opaque, reviewed2027 baseline. The strict
+numeric Elo eligibility check returned `unknown_final_season_type`.
+
+The repair bounds **direct participant relevance** to the original requested
+season range (`$rangeSeasons ?? $seasons`). Discovery locks and limits remain
+unchanged. Explicit required rows and `EloDependencyGraph::requiresSource()`
+continue to independently include and validate genuine historical ancestors.
+No eligibility codes, model weights, configuration hashes, historical rows,
+approval rules or schemas are changed.
+
+The regression cases live in existing
+`tests/Integration/SQLite/EloTransitiveDependencyTest.php`: a mixed current and
+rolled baseline succeeds without changing the unrelated old game; unknown
+actual historical dependencies and unknown current-season finals still refuse
+without changing persisted state. The complete focused file passed
+**21 tests /112 assertions in36.87seconds**, using explicit SQLite memory
+configuration; Pint passed for both modified PHP files. Push-triggered test
+suites remain disabled at the user's direction. No full-suite pass is claimed.
+
+### Cutover checkpoint before this source release
+
+The user-approved recovery projection contains754 teams,6,349 games,1,826
+selected history rows and6,082 events. Its raw SHA256 is
+`ce51024830ba764a00aa5ec83ec217fed3abdc4b6cc3cc38c46fbfa4b5cf62be`;
+source receipt `comm-a36c975c-c47c-4055-8688-808828d260bc`. The append-only local
+restore and446-game rehearsal passed, but did not include the unrelated
+historical cross-product which production discovery exposed. This is scoped
+Elo recovery evidence, not a complete database backup. Production's entire
+**19,370 original history rows** must be preserved independently.
+
+Production admitted753 baselines, rolled75 teams and applied games7977/7978
+before game7990 refused. Preserve all828 initialization receipts,753 heads,
+two applications andfour effects; do not repeat admissions/rollovers or reset
+history. CBB alone was held at **admitting/generation3**
+(`comm-a36ca677-67b8-4df2-83f9-ee8c2e9dbc7f`). Shared queues resumed
+(`comm-a36ca625-9cfb-4f22-9d82-824fb87b80c7`), and scheduler restoration completed
+on unchanged a8bd source at **2026-12-10 02:44:37 UTC**
+(`depl-a36ca71a-3a3b-4975-95dd-916501f45aa4`). NBA/NFL gates stayed active2.
+
+After deploying the source fix, obtain a fresh paused-writer plan from the
+**stored baseline receipts**, confirm the committed chronological prefix and
+original history, then resume from gate3 to4 and the next game. New normal
+finals may extend the cohort; do not reuse an expired drain or freeze a stale
+455-game count. Independently verify receipts, heads, source preservation and
+an actual normal CBB pipeline run before claiming completion. Database cleanup
+and card_catalog remain outside this work. Production acceptance is still
+pending at this source-release checkpoint.

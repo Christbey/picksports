@@ -11,6 +11,8 @@ use App\Services\Sports\Elo\EloLegacySeasonRollover;
 use App\Services\Sports\Elo\EloRefusalDiagnostic;
 use App\Services\Sports\Elo\EloSeasonRollover;
 use App\Services\Sports\Elo\EloSourceContext;
+use App\Services\Sports\Elo\EloSportRegistry;
+use App\Services\Sports\Elo\EloSqlClockPolicy;
 use App\Services\Sports\Elo\EloWriterProtocol;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
@@ -358,10 +360,84 @@ abstract class AbstractCalculateEloCommand extends Command
         return Command::SUCCESS;
     }
 
-    /** Other sports retain their existing per-game verification. */
+    /** Audit the covered graph once; pending games still use the ordinary guarded writer. */
     protected function pendingCoordinatedGames(Collection $games): Collection
     {
-        return $games;
+        $sport = strtolower($this->getSportName());
+        if (! in_array($sport, ['cbb', 'wcbb'], true)) {
+            return $games;
+        }
+        $teamModel = $this->getTeamModel();
+        $connection = (new $teamModel)->getConnection();
+        if ($connection->transactionLevel() !== 0 || $connection->getPdo()->inTransaction()) {
+            throw new EloAdmissionRefused('elo_command_requires_standalone_entry', [], []);
+        }
+        $season = (int) $this->option('season');
+        $definition = app(EloSportRegistry::class)->resolve($sport, 'team');
+        $protocol = app(EloWriterProtocol::class);
+        $sources = app(EloSourceContext::class);
+        $clocks = app(EloSqlClockPolicy::class);
+        $clock = $clocks->capture($connection);
+        $teamIds = $games->flatMap(fn (Model $game): array => [(int) $game->home_team_id, (int) $game->away_team_id])
+            ->unique()->sort()->values()->all();
+
+        return $connection->transaction(function () use ($connection, $games, $season, $definition, $protocol, $sources, $clocks, $clock, $teamIds, $sport, $teamModel): Collection {
+            $clocks->assertUnchanged($clock, $connection);
+            $protocol->lockGate($connection, $sport, $definition);
+            $sources->beginObservation();
+            $locked = $sources->lockGames($connection, $sport, $definition, ['team' => $teamIds],
+                $games->modelKeys(), $season, [$season]);
+            $eligibility = app(EloEligibilityPolicy::class);
+            foreach ($games as $requested) {
+                $game = $locked['games'][$requested->id] ?? null;
+                // Forced target rows must not bypass the classification checked before locking.
+                if ($game === null || $eligibility->classify($sport, $game->getRawOriginal('season_type')) !== 'competitive') {
+                    $sources->refuse('eligibility_changed_outside_planned_sources', (int) $requested->id);
+                }
+            }
+            $teams = $teamModel::on($connection->getName())->whereIn('id', $teamIds)->orderBy('id')->lockForUpdate()->get();
+            if ($teams->count() !== count($teamIds)) {
+                $sources->refuse('command_batch_participants_changed');
+            }
+            $heads = [];
+            foreach ($teams as $team) {
+                $head = $protocol->lockHead($connection, $sport, 'team', $team, $definition);
+                $sources->verifyHead($connection, $head, $locked);
+                $heads[(int) $team->id] = $head;
+            }
+            $cutoffs = [];
+            foreach ($heads as $id => $head) {
+                $cutoffs[$id] = $sources->reviewedCutoff($connection, $head, $season, $definition, $locked);
+                // A declared default has no covered interval. Its first final remains pending.
+                if ($head->last_played_at !== null) {
+                    $sources->verifyPending($connection, $head, $definition, $locked, throughOverride: [
+                        $head->last_played_at->format('Y-m-d H:i:s.u'), (int) $head->last_game_id,
+                    ]);
+                }
+            }
+            $sources->verifyDependencies($connection, $sport, $definition, $locked, array_values($heads));
+
+            $pending = $games->filter(function (Model $requested) use ($locked, $heads, $cutoffs, $season, $sources): bool {
+                $game = $locked['games'][$requested->id] ?? null;
+                if ($game === null || (int) $game->season !== $season
+                    || ! isset($heads[(int) $game->home_team_id], $heads[(int) $game->away_team_id])) {
+                    $sources->refuse('command_batch_game_identity_changed', (int) $requested->id);
+                }
+                if (isset($locked['dependency_plan']['target_apps'][(int) $game->id])) {
+                    return false;
+                }
+                $homeCovered = $sources->beforeCutoff($game, $cutoffs[(int) $game->home_team_id]);
+                $awayCovered = $sources->beforeCutoff($game, $cutoffs[(int) $game->away_team_id]);
+                if ($homeCovered !== $awayCovered) {
+                    $sources->refuse('one_sided_reviewed_baseline_cutoff', (int) $game->id);
+                }
+
+                return ! $homeCovered;
+            })->values();
+            $clocks->assertUnchanged($clock, $connection);
+
+            return $pending;
+        });
     }
 
     protected function applyAdditionalAnalyticsFilters(Builder $query): void {}

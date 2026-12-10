@@ -79,3 +79,65 @@ The selected IDs and selection-policy version are included in the target-bound p
 An operational cutover must derive the complete needed cohort from actual season participants, qualify each prior-season baseline and the whole cross-team cutoff cohort, and keep participating writers/input capture drained through gate transition, selected rollover and forward validation. Baseline application uses the existing admitting gate; managed rollover still requires the existing coherent active gate, enabled sport and exact physical target. Do not release ordinary workers in the intermediate state. The normal CBB pipeline does not pass `--regress`; its managed command and forecast paths bypass the legacy global initializer. Global `--regress` remains a whole-roster request and can correctly refuse a mixed-season roster.
 
 The factor is an explicit reviewed scientific choice. Zero carries admitted ratings unchanged; another factor applies the existing regression formula once. A scoped dry run is not activation, source repair, native qualification or production write approval. No schema change, history deletion, fabricated time, inferred period, source acceptance or automatic replay follows from this capability.
+
+## Reviewed WCBB season rebuild
+
+The existing `wcbb:calculate-elo` command has an explicit rebuild mode for a
+season whose legacy team cutoffs cannot form a coherent forward cohort. It
+reuses `WCBB\CalculateElo::previewChanges()`; it does not change the Elo formula
+or create a new table. Ordinary command execution retains its guarded path.
+
+```sh
+php artisan wcbb:calculate-elo --season=2027 --rebuild
+php artisan wcbb:calculate-elo --season=2027 \
+  --apply-rebuild=<reviewed-fingerprint> \
+  --review-reference=<approved-recovery-and-model-review>
+```
+
+The approved policy starts a team with its stored prior-season closing rating
+regressed 30% toward 1500, or 1500 when the prior rating is missing. For example,
+1600 becomes1570 and1400 becomes1430. A missing prior rating's1500 is an
+explicit model assumption, not a recovered historical observation. Stored
+eligible final results are replayed in observed kickoff order using the
+existing neutral-site, home advantage, K-factor and margin calculations.
+Conflicting participant clocks, incomplete current results, invalid prior
+pairs and uncovered later prior-season results refuse the candidate.
+
+Preview returns a physical-target/source/configuration fingerprint and makes
+no rating/history changes. Apply requires that exact current fingerprint and
+a bounded review reference, starts its own transaction, and requires WCBB's
+durable state to remain pristine: disabled generation0 and no managed ledger
+rows. A staged scoped flag alone does not authorize normal forward writes.
+Any durable admission or active managed state prohibits this legacy rebuild.
+Partial date/week filters, `--reset` and a second `--regress` cannot be combined
+with rebuild mode.
+
+Before applying, preserve the complete old WCBB history and rating evidence in
+an approved private recovery copy and verify an append-only restore/rehearsal
+in the existing disposable database. Do not reset that database or overwrite
+other sports. Apply replaces only the requested season's WCBB history and
+selected team rating projections; prior-season history, source games,
+unowned team fields, other sports and immutable forecasts must be preserved.
+An uncertain acknowledgement requires independent readback, not a blind retry.
+
+Rebuild alone does not enable the production pipeline. Keep participating
+writers/capture paths drained, verify the rebuilt cross-team cutoff cohort,
+then use existing reviewed baseline admission and the scoped managed gate.
+Restore the original queue/scheduler controls and require a real successful
+normal WCBB worker pipeline, fresh canonical forecasts and healthy model
+heartbeats before claiming production acceptance. Database cleanup is separate.
+
+CBB and WCBB reuse the covered-game batch audit in
+`Sports\AbstractCalculateEloCommand::pendingCoordinatedGames()`. It verifies
+locked eligibility, heads, historical source/effect receipts and chronological
+gaps once, then sends genuinely pending games through the normal writer.
+Other sports retain their existing per-game command behavior.
+
+Focused qualification for this implementation: WCBB16 tests/99 assertions and
+CBB16 tests/56 assertions passed using explicit SQLite-memory configuration.
+The restored production-sized native MySQL rehearsal rebuilt2,038 games for
+684teams (363prior closers,321defaults) in2.346seconds, replacing3,038 current
+season rows with4,076 replay rows. Independent hashes preserved other sports,
+WCBB source games, prior history and unowned team fields. This is local
+qualification; production admission and actual worker acceptance remain
+separate operational checks. Push-triggered test suites remain disabled.

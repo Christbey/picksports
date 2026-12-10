@@ -2,6 +2,7 @@
 
 use App\Exceptions\EloAdmissionRefused;
 use App\Models\CommandHeartbeat;
+use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Sports\PipelineCommandRunner;
 use Illuminate\Console\Events\CommandFinished;
 use Illuminate\Support\Facades\Artisan;
@@ -48,4 +49,34 @@ it('reports an allowlisted Elo refusal while keeping subsequent pipeline writers
     'bounded trailing refusal' => [str_repeat('x', 20000).'{"reason":"legacy_unrecorded_predecessor_requires_cutover"}', 'legacy_unrecorded_predecessor_requires_cutover'],
     'typed initializer refusal' => [new EloAdmissionRefused('cbb_initialization_owner_changed', [], []), 'cbb_initialization_owner_changed'],
     'untrusted output' => ['{"reason":"private_source_token","url":"https://private.example"}', 'unclassified_elo_failure'],
+]);
+
+it('forwards the pipeline horizon only to canonical generation', function (bool $retired, bool $canonical, ?int $requested, int $expected) {
+    $delivery = Mockery::mock(PredictionDeliverySource::class);
+    $delivery->shouldReceive('legacyWriterRetired')->with('cbb')->andReturn($retired);
+    app()->instance(PredictionDeliverySource::class, $delivery);
+    config()->set('prediction_lifecycle.canonical_pipeline.cbb', $canonical);
+    $runner = Mockery::mock(PipelineCommandRunner::class);
+    foreach (['espn:sync-cbb-games-scoreboard', 'espn:sync-cbb-game-details', 'cbb:grade-predictions', 'cbb:calculate-elo', 'cbb:calculate-team-metrics'] as $command) {
+        $runner->shouldReceive('call')->once()->with($command, Mockery::type('array'))->andReturn(0);
+    }
+    $arguments = ['--season' => 2027, '--no-interaction' => true];
+    if (! $retired) {
+        $runner->shouldReceive('call')->once()->with('cbb:generate-predictions', $arguments)->andReturn(0);
+    }
+    if ($retired || $canonical) {
+        $runner->shouldReceive('call')->once()->with('cbb:generate-canonical-predictions', ['--season' => 2027, '--days-forward' => $expected, '--no-interaction' => true])->andReturn(0);
+    } else {
+        $runner->shouldNotReceive('call')->with('cbb:generate-canonical-predictions', Mockery::any());
+    }
+    app()->instance(PipelineCommandRunner::class, $runner);
+    $this->artisan('cbb:run-pregame-pipeline', ['--season' => 2027, ...($requested === null ? [] : ['--days-forward' => $requested])])->assertSuccessful();
+})->with([
+    'retired default' => [true, false, null, 2],
+    'retired explicit' => [true, false, 4, 4],
+    'optional canonical default' => [false, true, null, 2],
+    'optional canonical explicit' => [false, true, 4, 4],
+    'legacy only unchanged' => [false, false, 4, 4],
+    'existing upper bound' => [true, false, 20, 7],
+    'same day horizon' => [true, false, 0, 0],
 ]);

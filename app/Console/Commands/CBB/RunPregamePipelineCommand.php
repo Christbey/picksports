@@ -28,16 +28,17 @@ class RunPregamePipelineCommand extends Command
         try {
             $season = (int) ($this->option('season') ?: BasketballSeason::forDate());
             $days = min(7, max(0, (int) $this->option('days-forward')));
+            $legacyRetired = app(PredictionDeliverySource::class)->legacyWriterRetired('cbb');
             $steps = [
                 ['espn:sync-cbb-games-scoreboard', ['--sync' => true, '--from-date' => now('America/Chicago')->toDateString(), '--to-date' => now('America/Chicago')->addDays($days)->toDateString()]],
                 ['espn:sync-cbb-game-details', ['--sync' => true, '--lookback-days' => 7, '--days-forward' => 0, '--limit' => min(100, max(1, (int) $this->option('detail-limit'))), '--latest' => true]],
                 ['cbb:grade-predictions', ['--season' => $season]],
                 ['cbb:calculate-elo', ['--season' => $season]],
                 ['cbb:calculate-team-metrics', ['--season' => $season]],
-                [app(PredictionDeliverySource::class)->legacyWriterRetired('cbb') ? 'cbb:generate-canonical-predictions' : 'cbb:generate-predictions', ['--season' => $season]],
+                [$legacyRetired ? 'cbb:generate-canonical-predictions' : 'cbb:generate-predictions', ['--season' => $season, ...($legacyRetired ? ['--days-forward' => $days] : [])]],
             ];
-            if (config('prediction_lifecycle.canonical_pipeline.cbb') && ! app(PredictionDeliverySource::class)->legacyWriterRetired('cbb')) {
-                $steps[] = ['cbb:generate-canonical-predictions', ['--season' => $season]];
+            if (config('prediction_lifecycle.canonical_pipeline.cbb') && ! $legacyRetired) {
+                $steps[] = ['cbb:generate-canonical-predictions', ['--season' => $season, '--days-forward' => $days]];
             }
             $detailFailure = false;
             foreach ($steps as [$command, $arguments]) {

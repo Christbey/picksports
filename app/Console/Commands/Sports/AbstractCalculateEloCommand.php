@@ -14,6 +14,7 @@ use App\Services\Sports\Elo\EloSourceContext;
 use App\Services\Sports\Elo\EloWriterProtocol;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 abstract class AbstractCalculateEloCommand extends Command
@@ -291,7 +292,29 @@ abstract class AbstractCalculateEloCommand extends Command
             }
         }
 
+        $covered = 0;
+        if ($coordinated && $games->isNotEmpty()) {
+            try {
+                $pending = $this->pendingCoordinatedGames($games);
+                $covered = $games->count() - $pending->count();
+                $games = $pending;
+            } catch (EloAdmissionRefused $exception) {
+                $this->reportAdmissionRefusal($exception);
+
+                return Command::FAILURE;
+            } catch (\RuntimeException $exception) {
+                $this->error($exception->getMessage());
+
+                return Command::FAILURE;
+            }
+        }
+
         if ($games->isEmpty()) {
+            if ($covered > 0) {
+                $this->info("Verified {$covered} covered games; no new Elo history required.");
+
+                return Command::SUCCESS;
+            }
             $this->warn('No completed games found matching the criteria.');
 
             return Command::SUCCESS;
@@ -303,7 +326,7 @@ abstract class AbstractCalculateEloCommand extends Command
         $bar->start();
 
         $processed = 0;
-        $skipped = $excluded;
+        $skipped = $excluded + $covered;
 
         foreach ($games as $game) {
             try {
@@ -333,6 +356,12 @@ abstract class AbstractCalculateEloCommand extends Command
             : "Skipped {$skipped} games (already calculated).");
 
         return Command::SUCCESS;
+    }
+
+    /** Other sports retain their existing per-game verification. */
+    protected function pendingCoordinatedGames(Collection $games): Collection
+    {
+        return $games;
     }
 
     protected function applyAdditionalAnalyticsFilters(Builder $query): void {}

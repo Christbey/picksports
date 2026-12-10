@@ -166,3 +166,51 @@ acknowledged at03:10:39 UTC and is combined with the subsequent focused NFL
 release. Normal CBB worker pipeline/forecast acceptance is the remaining
 verification at this checkpoint; the successful cutover alone is not a
 claim that all forecast or research coverage is complete.
+
+
+### Normal pipeline timeout and covered-game audit repair
+
+The first normal worker run after cutover timed out at **2026-12-10
+03:45:18 UTC**, receipt606028. Child receipts606008 (Elo) and606021
+(metrics) succeeded; forecast generation did not finish within the existing
+1,700-second parent budget. The timeout is not evidence of a failed Elo
+cutover. A later read confirmed465 applications and20,300 history rows.
+
+`CBB/CalculateEloCommand::pendingCoordinatedGames()` now verifies the covered
+source/head/dependency graph once for the requested batch. Previously all
+2,107 completed season games independently rediscovered overlapping current
+head graphs before determining they were already covered. The existing
+`EloSourceContext` and `EloWriterProtocol` still check source corrections,
+legacy history, receipt hashes, heads, chronological gaps and baseline
+cutoffs. Only verified covered games are skipped. New games continue through
+the ordinary guarded calculator after the audit transaction closes; no
+transaction-spanning verification cache is introduced. Other sports retain
+their per-game path through the default hook in `AbstractCalculateEloCommand`.
+
+For example, a three-game covered fixture performs one graph plan and81 SQL
+queries instead of three plans and239 queries, with identical persisted rows
+and zero DML. A final inserted inside the covered chronological interval must
+still refuse as missing history; a corrected ancestor outside `--from-date`
+must still refuse. This measurement demonstrates removed repetition, not a
+production latency guarantee.
+
+`CBB/RunPregamePipelineCommand` also passes its existing clamped
+`--days-forward` value to canonical generation. The default two-day ingest
+window previously led to an implicit eight-day forecast window. For example,
+`cbb:run-pregame-pipeline --days-forward=4` now uses four days for both.
+Legacy generation is unchanged. No timeouts, guards, schema, model weights
+or provider budgets are changed. Push-triggered tests remain disabled.
+Production performance and normal-worker acceptance must be recorded after
+this repair deploys; the earlier timeout remains a failed run.
+
+
+Focused checks: existing CBB Elo integration file16 tests/56 assertions
+passed in27.24seconds with explicit SQLite-memory configuration; the final
+prebaseline eligibility-race fixture separately passed1 test/5 assertions.
+Existing pipeline observability file13 tests/105 assertions passed in2.27
+seconds. Pint and diff checks passed. No full suite was run.
+
+The ordinary odds command also succeeded on unchanged3689725c source at
+04:11:21 UTC (`comm-a36cc6ce-74cc-416c-a461-b3c67f6113c3`):20 matches committed
+through the existing identity guard. The earlier worker identity-conflict
+was not reproduced; this manual command is not a new worker-success receipt.

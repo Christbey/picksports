@@ -140,7 +140,11 @@ class NflGameQuarterbackIdentitySync
                     }
                 }
                 $evidence['play_observations'] = $roles;
-                $game->fill([...$updates, 'quarterback_identity_evidence' => $evidence]);
+                $game->fill($updates);
+                // MySQL JSON storage may reorder object keys; that is not new evidence.
+                if ($this->evidenceForComparison($game->quarterback_identity_evidence ?? []) !== $this->evidenceForComparison($evidence)) {
+                    $game->quarterback_identity_evidence = $evidence;
+                }
                 $changed = $game->isDirty();
                 if ($apply && $changed) {
                     $game->save();
@@ -259,6 +263,20 @@ class NflGameQuarterbackIdentitySync
         }
 
         return $roles;
+    }
+
+    private function evidenceForComparison(array $evidence): array
+    {
+        foreach ($evidence as $key => $value) {
+            if (is_array($value)) {
+                $evidence[$key] = $this->evidenceForComparison($value);
+            }
+        }
+        if (! array_is_list($evidence)) {
+            ksort($evidence);
+        }
+
+        return $evidence;
     }
 
     /** Validate a maintainer-reviewed assertion's linkage, not arbitrary prose semantics. */

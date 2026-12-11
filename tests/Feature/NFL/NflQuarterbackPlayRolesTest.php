@@ -359,3 +359,40 @@ it('holds a different-first-QB lineup review without compatible opening-drive pa
     expect($result['games'][0]['status'])->toBe('held')
         ->and($game->fresh()->getAttributes())->toBe($before);
 })->with(['missing-drive', 'later-drive', 'conflicting-opening-action', 'corroboration-only']);
+
+it('compares persisted role JSON independently of object key order while preserving types and list order', function (string $change, int $expectedChanges) {
+    [$game, $review] = reviewedStarterFixture();
+    DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('possession_team_id', $game->home_team_id)
+        ->update(['fixed_drive' => 1]);
+    DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('play_id', '3')
+        ->update(['play_type' => 'run', 'passer_player_id' => null, 'rusher_player_id' => '00-0000001']);
+    $sync = app(NflGameQuarterbackIdentitySync::class);
+    $sync->syncStoredPlays(2026, true, $game->id, ['home' => $review]);
+    $evidence = $game->fresh()->quarterback_identity_evidence;
+    if ($change === 'object-order') {
+        $reorder = function (array $value) use (&$reorder): array {
+            foreach ($value as $key => $child) {
+                if (is_array($child)) {
+                    $value[$key] = $reorder($child);
+                }
+            }
+
+            return array_is_list($value) ? $value : array_reverse($value, true);
+        };
+        $evidence = $reorder($evidence);
+    } elseif ($change === 'scalar-type') {
+        $evidence['play_observations']['home']['first_observed']['quarter'] = '1';
+    } else {
+        $evidence['play_observations']['home']['participants'] = array_reverse($evidence['play_observations']['home']['participants']);
+    }
+    DB::table('nfl_games')->where('id', $game->id)->update([
+        'quarterback_identity_evidence' => json_encode($evidence, JSON_THROW_ON_ERROR),
+    ]);
+    $before = $game->fresh()->getAttributes();
+    expect($sync->syncStoredPlays(2026, false, $game->id)['changed_games'])->toBe($expectedChanges)
+        ->and($game->fresh()->getAttributes())->toBe($before)
+        ->and($sync->syncStoredPlays(2026, true, $game->id)['changed_games'])->toBe($expectedChanges);
+    if ($expectedChanges === 0) {
+        expect($game->fresh()->getAttributes())->toBe($before);
+    }
+})->with(['object order' => ['object-order', 0], 'scalar type' => ['scalar-type', 1], 'participant sequence' => ['list-change', 1]]);

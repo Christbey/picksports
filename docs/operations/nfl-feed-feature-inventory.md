@@ -20,7 +20,7 @@ For example, local player `123` and GSIS `00-0000123` are unrelated identifiers 
 | --- | --- | --- |
 | [ESPN team/player actions](../../app/Actions/ESPN/NFL) | Teams and athletes keyed by provider IDs; player team becomes a local FK | Rosters, player stats, depth and injury resolution. Missing teams must not be replaced with guessed identities. |
 | ESPN game/scoreboard actions in the same directory | Provider participants resolve to local teams; game identity flows through [canonical synchronization](../../app/Services/Sports/SportEventIdentitySynchronizer.php) | Schedule, results, forecast target and canonical event linkage. Mutable state preservation is separate from identity validation. |
-| [nflverse schedules importer](../../app/Console/Commands/NFL/ImportNflverseSchedulesCommand.php) | Existing provider IDs first, otherwise season/participants/date/score matching; synthetic IDs support records without ESPN IDs | Schedule coverage, final results and QB labels. Existing populated QB identity survives missing source values. |
+| [nflverse schedules importer](../../app/Console/Commands/NFL/ImportNflverseSchedulesCommand.php) | Existing provider IDs first, otherwise unique season/participants/date matching; synthetic IDs support records without ESPN IDs | Schedule coverage, final results and QB labels. Existing populated QB identity survives missing source values. |
 | [nflverse layer importer](../../app/Console/Commands/NFL/ImportNflverseLayerCommand.php) | Exact nflverse game ID first; constrained regular-season fallback requires one matching candidate and source-calendar date | Roster, weekly player and other layer records feed configured model paths. Merely importing a layer does not activate its feature. |
 | [Final QB identity sync](../../app/Services/NFL/NflGameQuarterbackIdentitySync.php) | Unique ESPN source row, final status, season/type/week, participants, date and known scores; fills missing GSIS/name only | Historical starter labels, with `pregame_observed=false`. These labels do not prove what was known before kickoff. Conflicting existing identities stay held. |
 | Depth snapshots, injury observations and [availability service](../../app/Services/NFL/QuarterbackAvailability.php) | Season/week/source clocks and team/player resolution constrain admissible observations | Projected QB selection and availability adjustments. Depth rank is not confirmation. Injury and different-starter guards remain intact. |
@@ -63,10 +63,26 @@ Two local regressions failed before their fixes: equivalent ARZ/ARI and JAC/JAX 
 
 Remaining review points are explicit, not claims of production corruption:
 
-1. Schedule import exact-ID matching uses an OR lookup followed by `first()`; fallback selection and canonical synchronization need a focused ambiguity/collision review. The game save precedes canonical synchronization, so inspect failure atomicity before altering this path.
-2. Importer normalized-team maps can mask duplicate local abbreviations. A read-only production identity/coverage audit is needed to determine whether duplicates actually exist.
+1. Schedule import collision/atomicity review is complete locally; see the command contract below. Native concurrent-writer behavior has not been qualified by the SQLite checks.
+2. The importer now refuses duplicate normalized team abbreviations instead of silently overwriting its lookup. A read-only production identity/coverage audit is still needed to determine whether duplicates actually exist.
 3. Forecast `qb_id` has mixed namespaces. Frozen capture retains ID/name/status but not all source metadata. Review downstream interpretation before introducing any merge or identifier conversion.
 4. nflverse roster lookup can fall back to a latest other-season record for name/experience. Review time scoping separately; that fallback is not current-team proof.
 5. Production freshness, unmatched feed rows and per-game feature activation still need measured receipts. This code inventory does not certify the full slate or resolve all partial research reports.
 
-Next: inspect schedule importer collision/atomicity behavior locally, then review the evidence and intended changes with the user before any release. Database cleanup remains deferred.
+Next: review mixed QB namespace/source visibility and roster time scoping locally. Review the evidence and intended changes with the user before any release. Database cleanup remains deferred.
+
+
+## Schedule importer collision and transaction contract
+
+`nfl:import-nflverse-schedules <file>` keeps its existing options and source format. The local repair uses the existing database transactions and canonical synchronizer; no new resolver or table is introduced.
+
+- Duplicate normalized team codes refuse the command before game writes. For example, simultaneous local OAK/LV rows cannot silently select the last row.
+- All exact provider-key candidates are loaded with a locking read. If the CSV ESPN key resolves to game A while its nflverse key resolves to game B, the row is refused; neither game is selected arbitrarily.
+- A single match must agree on home/away local team IDs and season. Populated nflverse IDs and real ESPN IDs cannot be reassigned by incidental enrichment.
+- Fallback matching requires exactly one season/participants/date candidate. Matching scores no longer choose among duplicate games; ambiguous records require explicit identity review. Kickoff corrections for an otherwise compatible exact identity remain supported.
+- Matching and the game update/create, canonical synchronization, closing snapshot and weather write share one row-level transaction. Any exception rolls back that row, including canonical events/mappings. Previously committed rows in the file remain committed; this is not file-wide atomicity.
+- Identity refusal raises an error and stops the command. Inspect the conflicting identities before retrying; do not delete records or change provider IDs merely to make the import pass. Existing legacy-archive, missing-clock, known-result and QB-preservation guards remain in place. Dry-run performs identity checks but writes nothing.
+
+Local regressions reproduced five collision classes and both create/update partial writes before repair. A late weather-write failure also verifies rollback of the already-written game, canonical links and closing line. Focused importer/archive/unknown-clock/canonical checks: **45 passed, 245 assertions, 3.48 seconds**; formatting and whitespace passed. An older completed-game fixture now specifies season2026 explicitly to match its source row. QB-preservation checks also assert that legitimate game enrichment still completes.
+
+These are deterministic SQLite checks, not a native MySQL concurrency test or a production data audit. Existing database constraints and canonical conflict handling remain responsible for concurrent creation races; lock ordering/performance across live writers is not certified here. No production access, push, deployment, cleanup or model-setting change occurred.

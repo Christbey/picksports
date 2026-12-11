@@ -11,7 +11,9 @@ use App\Support\NFL\NflGameStart;
 use App\Support\NflGameStateGuard;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use RuntimeException;
 
 class ImportNflverseSchedulesCommand extends Command
 {
@@ -36,10 +38,11 @@ class ImportNflverseSchedulesCommand extends Command
             return self::FAILURE;
         }
 
-        $this->teamsByAbbreviation = Team::query()
-            ->get()
-            ->keyBy(fn (Team $team): string => $this->normalizeTeam($team->abbreviation))
-            ->all();
+        $teams = Team::query()->get()->groupBy(fn (Team $team): string => $this->normalizeTeam($team->abbreviation));
+        if ($teams->contains(fn ($matches): bool => $matches->count() > 1)) {
+            throw new RuntimeException('Ambiguous normalized NFL team identities; review duplicate team codes before importing.');
+        }
+        $this->teamsByAbbreviation = $teams->map(fn ($matches) => $matches->first())->all();
 
         $rows = $this->readCsv($file);
         if ($rows === []) {
@@ -79,85 +82,87 @@ class ImportNflverseSchedulesCommand extends Command
                 continue;
             }
 
-            $existing = $this->findExistingGame($row, $homeTeam, $awayTeam, $nflverseGameId);
-            if ($existing && $legacyArchiveGames->has($existing->id)) {
-                $legacyBlocked++;
-                $skipped++;
-
-                continue;
-            }
-
-            $unknownRefresh = $existing && $this->kickoff($row) === null;
-            if ($unknownRefresh) {
-                if (filled($existing->nflverse_game_id) && (string) $existing->nflverse_game_id !== $nflverseGameId) {
-                    $clockConflicts++;
+            DB::transaction(function () use ($row, $homeTeam, $awayTeam, $nflverseGameId, $legacyArchiveGames, &$imported, &$updated, &$snapshots, &$weather, &$skipped, &$legacyBlocked, &$clockConflicts) {
+                $existing = $this->findExistingGame($row, $homeTeam, $awayTeam, $nflverseGameId);
+                if ($existing && $legacyArchiveGames->has($existing->id)) {
+                    $legacyBlocked++;
                     $skipped++;
 
-                    continue;
+                    return;
                 }
-                $known = NflGameStart::for($existing);
-                $sourceDay = $known?->setTimezone('America/New_York')->toDateString();
-                if ($sourceDay === null && NflGameStart::knownMissingImportedClock($existing)) {
-                    $sourceDay = substr((string) $existing->getRawOriginal('game_date'), 0, 10);
-                }
-                if ($sourceDay === null || $sourceDay !== $this->stringValue($row, 'gameday')) {
-                    $clockConflicts++;
-                    $skipped++;
 
-                    continue; // Never attach an old clock/odds tuple to an unverified rescheduled day.
-                }
-            }
-
-            if ($this->option('dry-run')) {
-                $imported++;
-
-                continue;
-            }
-
-            $attributes = $this->gameAttributes($row, $homeTeam, $awayTeam, $nflverseGameId);
-            if ($existing) {
-                unset($attributes['espn_event_id'], $attributes['espn_uid']);
+                $unknownRefresh = $existing && $this->kickoff($row) === null;
                 if ($unknownRefresh) {
-                    // Same source-calendar omission retains the entire prior timing/market packet.
-                    unset($attributes['game_date'], $attributes['game_time'], $attributes['odds_data'], $attributes['odds_updated_at']);
-                }
-                // A blank schedule refresh must not erase a verified starter;
-                // existing identities require an explicit reviewed correction.
-                foreach (['home', 'away'] as $side) {
-                    if (filled($existing->{$side.'_qb_id'}) || filled($existing->{$side.'_qb_name'})) {
-                        unset($attributes[$side.'_qb_id'], $attributes[$side.'_qb_name']);
+                    if (filled($existing->nflverse_game_id) && (string) $existing->nflverse_game_id !== $nflverseGameId) {
+                        $clockConflicts++;
+                        $skipped++;
 
-                        continue;
+                        return;
                     }
-                    foreach (['id', 'name'] as $field) {
-                        $key = $side.'_qb_'.$field;
-                        if (blank($attributes[$key] ?? null)) {
-                            unset($attributes[$key]);
+                    $known = NflGameStart::for($existing);
+                    $sourceDay = $known?->setTimezone('America/New_York')->toDateString();
+                    if ($sourceDay === null && NflGameStart::knownMissingImportedClock($existing)) {
+                        $sourceDay = substr((string) $existing->getRawOriginal('game_date'), 0, 10);
+                    }
+                    if ($sourceDay === null || $sourceDay !== $this->stringValue($row, 'gameday')) {
+                        $clockConflicts++;
+                        $skipped++;
+
+                        return; // Never attach an old clock/odds tuple to an unverified rescheduled day.
+                    }
+                }
+
+                if ($this->option('dry-run')) {
+                    $imported++;
+
+                    return;
+                }
+
+                $attributes = $this->gameAttributes($row, $homeTeam, $awayTeam, $nflverseGameId);
+                if ($existing) {
+                    unset($attributes['espn_event_id'], $attributes['espn_uid']);
+                    if ($unknownRefresh) {
+                        // Same source-calendar omission retains the entire prior timing/market packet.
+                        unset($attributes['game_date'], $attributes['game_time'], $attributes['odds_data'], $attributes['odds_updated_at']);
+                    }
+                    // A blank schedule refresh must not erase a verified starter;
+                    // existing identities require an explicit reviewed correction.
+                    foreach (['home', 'away'] as $side) {
+                        if (filled($existing->{$side.'_qb_id'}) || filled($existing->{$side.'_qb_name'})) {
+                            unset($attributes[$side.'_qb_id'], $attributes[$side.'_qb_name']);
+
+                            continue;
+                        }
+                        foreach (['id', 'name'] as $field) {
+                            $key = $side.'_qb_'.$field;
+                            if (blank($attributes[$key] ?? null)) {
+                                unset($attributes[$key]);
+                            }
                         }
                     }
+                    $attributes = NflGameStateGuard::preserve($existing, $attributes);
+                    $existing->fill($attributes);
+                    $existing->nflverse_game_id = $nflverseGameId;
+                    $existing->save();
+                    $game = $existing;
+                } else {
+                    $game = Game::query()->create([
+                        'nflverse_game_id' => $nflverseGameId,
+                        ...$attributes,
+                    ]);
                 }
-                $attributes = NflGameStateGuard::preserve($existing, $attributes);
-                $existing->fill($attributes);
-                $existing->nflverse_game_id = $nflverseGameId;
-                $existing->save();
-                $game = $existing;
-            } else {
-                $game = Game::query()->create([
-                    'nflverse_game_id' => $nflverseGameId,
-                    ...$attributes,
-                ]);
-            }
 
-            app(SportEventIdentitySynchronizer::class)->sync('nfl', $game);
-            $existing ? $updated++ : $imported++;
+                app(SportEventIdentitySynchronizer::class)->sync('nfl', $game);
+                $existing ? $updated++ : $imported++;
 
-            if ($this->storeClosingLineSnapshot($game, $row)) {
-                $snapshots++;
-            }
+                if ($this->storeClosingLineSnapshot($game, $row)) {
+                    $snapshots++;
+                }
 
-            if ($this->storeWeather($game, $row)) {
-                $weather++;
-            }
+                if ($this->storeWeather($game, $row)) {
+                    $weather++;
+                }
+            });
         }
 
         $this->info(sprintf(
@@ -197,8 +202,14 @@ class ImportNflverseSchedulesCommand extends Command
             $query->orWhere('espn_event_id', $espnId);
         }
 
-        $existing = $query->first();
+        $matches = $query->lockForUpdate()->get();
+        if ($matches->count() > 1) {
+            throw new RuntimeException('Conflicting schedule provider identities resolve to multiple NFL games.');
+        }
+        $existing = $matches->first();
         if ($existing) {
+            $this->assertCompatibleIdentity($existing, $row, $homeTeam, $awayTeam, $nflverseGameId);
+
             return $existing;
         }
 
@@ -215,19 +226,31 @@ class ImportNflverseSchedulesCommand extends Command
             })
             ->where('home_team_id', $homeTeam->id)
             ->where('away_team_id', $awayTeam->id)
-            ->get();
+            ->lockForUpdate()->get();
 
-        if ($candidates->count() === 1) {
-            return $candidates->first();
+        if ($candidates->isEmpty()) {
+            return null;
         }
+        if ($candidates->count() !== 1) {
+            throw new RuntimeException('Ambiguous NFL schedule fallback; provider identity requires review.');
+        }
+        $existing = $candidates->first();
+        $this->assertCompatibleIdentity($existing, $row, $homeTeam, $awayTeam, $nflverseGameId);
 
-        $homeScore = $this->intValue($row, 'home_score');
-        $awayScore = $this->intValue($row, 'away_score');
+        return $existing;
+    }
 
-        return $candidates->first(fn (Game $game): bool => $homeScore !== null
-            && $awayScore !== null
-            && (int) $game->home_score === $homeScore
-            && (int) $game->away_score === $awayScore);
+    private function assertCompatibleIdentity(Game $game, array $row, Team $homeTeam, Team $awayTeam, string $nflverseGameId): void
+    {
+        $espnId = $this->stringValue($row, 'espn');
+        $storedEspn = (string) $game->espn_event_id;
+        if ((int) $game->home_team_id !== (int) $homeTeam->id
+            || (int) $game->away_team_id !== (int) $awayTeam->id
+            || (int) $game->season !== $this->intValue($row, 'season')
+            || (filled($game->nflverse_game_id) && (string) $game->nflverse_game_id !== $nflverseGameId)
+            || ($espnId !== null && filled($storedEspn) && ! str_starts_with($storedEspn, 'nflverse:') && $storedEspn !== $espnId)) {
+            throw new RuntimeException('Conflicting NFL schedule participants, season or provider identity; reviewed repair required.');
+        }
     }
 
     /**

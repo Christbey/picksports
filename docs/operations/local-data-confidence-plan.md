@@ -32,7 +32,7 @@ Make the existing Laravel flow understandable and dependable: provider identity 
 
 [Source-to-storage-to-model inventory](nfl-feed-feature-inventory.md) now documents team/provider keys, local player versus GSIS QB identities, game mapping, actual QB selection, conditional features and frozen research inputs. Two local verifier fixes preserve existing behavior while accepting established ARZ/JAC aliases and rejecting an event ID changed before the locking read. Both regressions failed before correction; 70 focused checks/228 assertions passed in4.06seconds, formatting passed. No production access, push or deployment in this inventory step.
 
-Next focused item: schedule import ambiguity/collision and failure atomicity. Then review mixed QB namespace/source visibility and roster time scoping. Production coverage/freshness requires a separate read-only audit; code paths alone cannot certify it. No new tables, model settings or cleanup.
+Schedule import collision/atomicity review is now complete locally (details below). Next: review mixed QB namespace/source visibility and roster time scoping. Production coverage/freshness requires a separate read-only audit; code paths alone cannot certify it. No new tables, model settings or cleanup.
 
 ## Wider application review after the immediate NFL fixes
 
@@ -98,3 +98,10 @@ Remaining proof gaps are explicit:
 5. The production legacy-query benchmark used an empty eligible corpus. Nonempty history semantics were checked locally; no populated production corpus was manufactured for a benchmark.
 6. Older canonical captures without QB names remain incomplete. Future captures preserve supplied names; no historical reconstruction or roster-based guess was applied.
 7. Local checks are not a deployment, authenticated API/browser/UI validation, full-slate production replay or evidence of flawless coverage. Source/feature inventory, broader identity review, UI explanation and later model tweaks remain queued above. Database cleanup stays deferred.
+
+
+## Schedule importer collision and atomicity review
+
+The [inventory command contract](nfl-feed-feature-inventory.md#schedule-importer-collision-and-transaction-contract) records the local repairs. Five concrete collision cases previously selected arbitrary/conflicting records or masked duplicate team codes. The importer now refuses them before mutation, requires a unique fallback, and checks participants/season/populated provider identities. A row-level transaction covers locked discovery, game writes, canonical synchronization, odds and weather; previously completed rows remain committed if a later row fails.
+
+Create/update canonical failures reproduced partial writes before correction. The focused checks also inject a late weather failure and verify complete rollback, while preserving valid enrichment, archived-line protection and unknown-clock behavior. Result:45tests/245assertions in3.48seconds; Pint/diff pass. No new tables, production reads/writes, push or deployment. SQLite does not establish native concurrent-writer performance or production identity coverage. Next: mixed QB identifier/source propagation and roster time scoping; keep database cleanup deferred.

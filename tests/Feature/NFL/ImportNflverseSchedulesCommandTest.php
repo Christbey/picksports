@@ -4,6 +4,11 @@ use App\Models\GameOddsSnapshot;
 use App\Models\NFL\Game;
 use App\Models\NFL\GameWeather;
 use App\Models\NFL\Team;
+use App\Models\SportEvent;
+use App\Models\SportEventProviderMapping;
+use App\Services\Sports\SportEventIdentitySynchronizer;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 
 use function Pest\Laravel\artisan;
@@ -120,7 +125,7 @@ it('enriches existing espn games instead of duplicating them', function () {
 it('does not reset a completed ESPN game when an unscored schedule is imported', function () {
     $home = Team::factory()->create(['abbreviation' => 'KC']);
     $away = Team::factory()->create(['abbreviation' => 'DEN']);
-    $game = Game::factory()->create(['espn_event_id' => '401999999', 'home_team_id' => $home->id, 'away_team_id' => $away->id, 'status' => 'STATUS_FINAL', 'home_score' => 24, 'away_score' => 17, 'period' => 4]);
+    $game = Game::factory()->create(['season' => 2026, 'espn_event_id' => '401999999', 'home_team_id' => $home->id, 'away_team_id' => $away->id, 'status' => 'STATUS_FINAL', 'home_score' => 24, 'away_score' => 17, 'period' => 4]);
     $path = tempnam(sys_get_temp_dir(), 'nfl-stale-');
     File::put($path, "game_id,season,game_type,week,gameday,gametime,away_team,home_team,away_score,home_score,espn,home_coach\n2026_01_DEN_KC,2026,REG,1,2026-09-13,13:00,DEN,KC,,,401999999,Andy Reid\n");
     try {
@@ -143,8 +148,90 @@ it('preserves an existing quarterback identity when a schedule refresh is blank 
     File::put($path, "game_id,espn,season,game_type,week,gameday,gametime,home_team,away_team,home_score,away_score,home_qb_id,home_qb_name\n2026_01_NE_SEA,401872656,2026,REG,1,2026-09-10,20:00,SEA,NE,20,13,$qbId,$qbName\n");
     try {
         artisan('nfl:import-nflverse-schedules', ['file' => $path, '--from-season' => 2026, '--to-season' => 2026])->assertExitCode(0);
-        expect($game->fresh()->home_qb_name)->toBe('Sam Darnold')->and($game->fresh()->home_qb_id)->toBe('00-0035228');
+        expect($game->fresh()->home_qb_name)->toBe('Sam Darnold')->and($game->fresh()->home_qb_id)->toBe('00-0035228')
+            ->and($game->fresh()->nflverse_game_id)->toBe('2026_01_NE_SEA')
+            ->and($game->fresh()->sport_event_id)->not->toBeNull();
     } finally {
         File::delete($path);
     }
 })->with([['', ''], ['00-0035704', 'Drew Lock']]);
+
+it('refuses ambiguous or conflicting schedule identities without changing games', function (string $conflict) {
+    $home = Team::factory()->create(['abbreviation' => 'KC']);
+    $away = Team::factory()->create(['abbreviation' => 'DEN']);
+    $attributes = ['season' => 2026, 'season_type' => '2', 'week' => 1,
+        'game_date' => '2026-09-13', 'game_time' => '17:00:00',
+        'home_team_id' => $home->id, 'away_team_id' => $away->id,
+        'home_score' => 24, 'away_score' => 17];
+    Game::factory()->create([...$attributes, 'espn_event_id' => '401000001',
+        'nflverse_game_id' => $conflict === 'existing-provider' ? 'different-source-game' : null,
+        'home_team_id' => $conflict === 'participants' ? $away->id : $home->id]);
+    if (in_array($conflict, ['split-keys', 'fallback'], true)) {
+        Game::factory()->create([...$attributes, 'espn_event_id' => '401000002',
+            'nflverse_game_id' => $conflict === 'split-keys' ? '2026_01_DEN_KC' : null]);
+    }
+    if ($conflict === 'team-alias') {
+        Team::factory()->create(['abbreviation' => 'OAK']);
+        Team::factory()->create(['abbreviation' => 'LV']);
+    }
+    $before = Game::query()->orderBy('id')->get()->toArray();
+    $path = tempnam(sys_get_temp_dir(), 'nfl-collision-');
+    $espn = $conflict === 'fallback' ? '' : '401000001';
+    File::put($path, "game_id,espn,season,game_type,week,gameday,gametime,home_team,away_team,home_score,away_score\n2026_01_DEN_KC,$espn,2026,REG,1,2026-09-13,13:00,KC,DEN,24,17\n");
+    try {
+        expect(fn () => artisan('nfl:import-nflverse-schedules', ['file' => $path])->run())->toThrow(RuntimeException::class);
+        expect(Game::query()->orderBy('id')->get()->toArray())->toBe($before)
+            ->and(GameOddsSnapshot::query()->count())->toBe(0)
+            ->and(GameWeather::query()->count())->toBe(0);
+    } finally {
+        File::delete($path);
+    }
+})->with(['split-keys', 'fallback', 'participants', 'existing-provider', 'team-alias']);
+
+it('rolls back a schedule row when canonical synchronization fails', function (bool $existing) {
+    $home = Team::factory()->create(['abbreviation' => 'KC']);
+    $away = Team::factory()->create(['abbreviation' => 'DEN']);
+    if ($existing) {
+        Game::factory()->create(['espn_event_id' => '401000001', 'season' => 2026,
+            'home_team_id' => $home->id, 'away_team_id' => $away->id]);
+    }
+    $before = Game::query()->get()->toArray();
+    $real = app(SportEventIdentitySynchronizer::class);
+    $this->mock(SportEventIdentitySynchronizer::class)
+        ->shouldReceive('sync')->once()->andReturnUsing(function ($sport, $game) use ($real) {
+            $real->sync($sport, $game);
+            throw new RuntimeException('Synthetic canonical failure after writes');
+        });
+    $path = tempnam(sys_get_temp_dir(), 'nfl-atomic-');
+    File::put($path, "game_id,espn,season,game_type,week,gameday,gametime,home_team,away_team,home_score,away_score\n2026_01_DEN_KC,401000001,2026,REG,1,2026-09-13,13:00,KC,DEN,24,17\n");
+    try {
+        expect(fn () => artisan('nfl:import-nflverse-schedules', ['file' => $path])->run())->toThrow(RuntimeException::class, 'Synthetic canonical failure');
+        expect(Game::query()->get()->toArray())->toBe($before)
+            ->and(SportEvent::query()->count())->toBe(0)
+            ->and(SportEventProviderMapping::query()->count())->toBe(0)
+            ->and(GameOddsSnapshot::query()->count())->toBe(0)
+            ->and(GameWeather::query()->count())->toBe(0);
+    } finally {
+        File::delete($path);
+    }
+})->with([true, false]);
+
+it('rolls back game canonical and closing-line writes when weather storage fails', function () {
+    Team::factory()->create(['abbreviation' => 'KC']);
+    Team::factory()->create(['abbreviation' => 'DEN']);
+    DB::statement("CREATE TRIGGER refuse_test_weather BEFORE INSERT ON nfl_game_weather BEGIN SELECT RAISE(ABORT, 'Synthetic weather failure'); END");
+    $path = tempnam(sys_get_temp_dir(), 'nfl-weather-rollback-');
+    File::put($path, "game_id,season,game_type,week,gameday,gametime,home_team,away_team,home_score,away_score,spread_line,total_line,temp,wind\n2026_01_DEN_KC,2026,REG,1,2026-09-13,13:00,KC,DEN,24,17,-2.5,44.5,72,8\n");
+    try {
+        expect(fn () => artisan('nfl:import-nflverse-schedules', ['file' => $path])->run())
+            ->toThrow(QueryException::class, 'Synthetic weather failure');
+        expect(Game::query()->count())->toBe(0)
+            ->and(SportEvent::query()->count())->toBe(0)
+            ->and(SportEventProviderMapping::query()->count())->toBe(0)
+            ->and(GameOddsSnapshot::query()->count())->toBe(0)
+            ->and(GameWeather::query()->count())->toBe(0);
+    } finally {
+        DB::statement('DROP TRIGGER refuse_test_weather');
+        File::delete($path);
+    }
+});

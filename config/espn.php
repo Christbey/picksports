@@ -122,6 +122,7 @@ return [
 
             'core' => [
                 'seasons' => '/seasons',
+                'team_by_season' => '/seasons/{year}/teams/{teamId}',
                 'events' => '/events',
                 'team_injuries' => '/teams/{teamId}/injuries?limit=100',
                 'odds' => '/events/{eventId}/competitions/{competitionId}/odds',

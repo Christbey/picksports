@@ -55,3 +55,12 @@ Zero missing team identities does not certify complete game/player/statistical i
 ## Temporary automatic test policy
 
 On December 9 the user explicitly requested disabling tests on push to allow focused work tonight. The `tests` and `SDK Contracts` workflows no longer have a push trigger. Pull-request runs remain enabled; both workflows can run manually, and the existing scheduled full-suite run remains enabled. The fast `quality` workflow still runs lint, formatting and type checks on push. Application push-to-deploy remains enabled. Restore push triggers by explicit follow-up; no automatic restoration time was inferred.
+
+
+## WCBB uses the same seasonal membership contract
+
+CBB and WCBB now reuse the existing resolver through `App\Actions\ESPN\Concerns\ResolvesCollegeBasketballMembership`; each selects its own configured ESPN league and season. WCBB enables the existing core `team_by_season` route and its single-team sync command is bound to the existing WCBB action. Use `espn:sync-wcbb-teams --espn-id=<verified-provider-id>` for a targeted authorized refresh. These commands write team metadata; they are not read-only analysis requests.
+
+The site response's `groups.id=51` is not a conference. A matching seasonal team reference resolving to `id=51`, `name=Non-NCAA Division I`, `isConference=false` produces `conference=null`, `division=Non-NCAA Division I`. For example, Mobile's provider ID2920 resolves through the women's 2027 group51, not a men's group or a guessed school-name match. This broad classification does not distinguish DivisionII, DivisionIII, NAIA, NJCAA or other governing bodies. Preserve that uncertainty. Missing evidence, mismatched provider identity, wrong season/league, or incomplete conference ancestry preserve stored membership.
+
+Classification does not establish game-history coverage or authorize default efficiencies. A confirmed non-DivisionI opponent with zero observed completed games remains held under the existing WCBB metric-source policy. The repair adds no tables, schema, metrics defaults, Elo changes or cleanup.

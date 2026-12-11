@@ -80,12 +80,13 @@ class NflCalibrationHistory
             ->where('availability_status', 'observed_pregame')
             ->whereNotNull('generated_at')->whereNotNull('game_start_at')
             ->whereNotNull('features_available_at');
-        $latest = (clone $eligible)->selectRaw('MAX(id)')->groupBy('game_id');
+        $latest = (clone $eligible)->selectRaw('MAX(id) AS latest_id')->groupBy('game_id');
         $snapshots = PredictionFeatureSnapshot::query()
             ->select(['prediction_feature_snapshots.id', 'prediction_feature_snapshots.game_id',
                 'outputs', 'generated_at', 'features_available_at', 'game_start_at'])
             ->join('nfl_games', 'nfl_games.id', '=', 'prediction_feature_snapshots.game_id')
-            ->whereIn('prediction_feature_snapshots.id', $latest)
+            ->joinSub($latest, 'eligible_latest', fn ($join) => $join
+                ->on('prediction_feature_snapshots.id', '=', 'eligible_latest.latest_id'))
             ->where('nfl_games.status', 'STATUS_FINAL')
             ->whereIn('nfl_games.season_type', ['2', 'regular'])
             ->whereNotNull('nfl_games.home_score')->whereNotNull('nfl_games.away_score')

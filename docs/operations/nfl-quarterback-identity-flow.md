@@ -157,3 +157,20 @@ There are no remaining starting-role or source-admission holds in this preview. 
 The play-only comparison leaves eight starting roles unresolved; the prepared reviewed assertions resolve all eight. Twelve preserved listed/source discrepancies are resolved conclusions, not twelve remaining starter holds. Both Seattle–Washington sides share one game. All twelve games report proposed role/evidence changes, but no changes were applied.
 
 This is local retained-source qualification, not native MySQL execution of the candidate or production repair. Driver-level numeric representations and fingerprints can differ; an authorized production application must re-read sources, revalidate assertions and compute native fingerprints. The eight assertions still require explicit admission through the existing reviewed single-game workflow. Publication/first-observed distinctions, the weaker Week5 corroboration label, original forecast immutability and all injury/different-starter guards remain intact. No push, deployment, provider refresh, schema change or cleanup occurred.
+
+
+## Finishing-role source review — December 11
+
+A bounded follow-up inspected both feeds' terminal sequences, retained official game accounts and the source archive inventory for the three unknown finishing roles. All three terminal action identities matched the preceding retained-source preview. No source supplied a supported terminal-snap QB identity, so finishing remains null. The investigation is complete within the inspected sources; this is not an open code defect or evidence that a backup did enter.
+
+| Case | Supported observation | Missing evidence |
+| --- | --- | --- |
+| Giants / Week7 | McCarthy passes in overtime, then two running-back carries end the game. The official account describes the winning runs. | QB identity on the terminal winning handoff. |
+| Dallas / Week7 | Williams receives six consecutive carries on the final offensive drive. Prescott is the last observed QB. | Who hands off on the terminal carry. Passing totals and postgame quotes do not establish that snap. |
+| Chargers / Week10 | Herbert completes a pass, Hampton runs three times, then the Chargers punt before the Ravens' final plays. | QB identity on the terminal offensive carry. Generic victory prose does not establish it. |
+
+Two misleading narrative examples were explicitly excluded. A Dallas recap's related link about Milton winning another game is not a QB substitution in the Eagles game. The Chargers recap's broad statement that they ran out the clock is not an exact account of the punt and following Ravens possession shown in both play feeds. Neither text supports a finishing assertion. No automatic prose rule was added to convert these mentions into identities.
+
+No raw JSON personnel fields were present in the sixty inspected secondary rows. The retained participation archive returned by the scoped inventory is for the preceding season; it was not borrowed for these games. The existing participation importer stores package/count/coverage observations, which do not identify the quarterback athlete on a handoff. This does not certify that every possible archive location was searched.
+
+No code or assertion correction was warranted. Last-observed and starting roles remain distinct and unchanged, with all thirteen starter conclusions preserved. Reopen a finishing case only for new retained game-specific personnel, gamebook or explicit terminal-action QB evidence. Absence of an injury, a current depth rank or the lack of another passing line is insufficient. Source IDs, hashes, clocks, terminal descriptions and bounded-query receipts remain in the private dated report. No provider refresh, production write, push, deployment, schema addition or cleanup occurred.

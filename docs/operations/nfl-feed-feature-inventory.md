@@ -168,3 +168,8 @@ The December11 thirteen-case source review supports twelve proposed corrections 
 ## Thirteen-case source preview qualification
 
 The bounded retained-source replay now qualifies all thirteen starter conclusions and all eight prepared assertions locally; actual command/service results agree across twelve games. Required source fields were copied read-only and the candidate ran in query-only SQLite memory, with unchanged source-table hashes. Three terminal-action finishing identities remain unavailable: Giants Week7, Dallas Week7 and Chargers Week10. These are explicit role-evidence gaps, not unresolved starter identities or failed source admissions. See the [owning preview contract](nfl-quarterback-identity-flow.md#retained-source-reconciliation-preview--december-11) for projection/driver limits and the still-required explicit assertion admission before a future authorized production application.
+
+
+## Finishing-personnel evidence limits
+
+The three finishing-role follow-ups are reviewed, with identities still unavailable: Giants Week7, Dallas Week7 and Chargers Week10. Both play feeds identify terminal non-QB carries; retained official accounts do not identify the QB on those snaps. Last-observed QB remains separately supported. Current participation package/count/coverage imports are not per-snap QB athlete personnel, and the scoped retained participation archive is from the prior season. Related-story links and generic win/clock summaries were excluded as terminal identity proof. See the [completed source review](nfl-quarterback-identity-flow.md#finishing-role-source-review--december-11); no new identity logic, source refresh or production change was introduced.

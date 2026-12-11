@@ -369,3 +369,26 @@ it('persists bounded rejection diagnostics and supplies the matching catalog wit
         ->and($old->fresh()->getAttributes())->toBe($before);
     Http::assertNothingSent();
 })->with([false, true]);
+
+it('keeps structured evidence available while identifying the only quotable document text', function () {
+    Http::preventStrayRequests();
+    $input = groundedResearchInput();
+    $input['official_documents'][0]['title'] = 'Roster and practice context';
+    $input['official_documents'][0]['structured'] = [['player_name' => 'Jordan Love', 'status' => 'Questionable']];
+    $before = $input;
+    $prompt = (new ReflectionMethod(NflWebContextResearchService::class, 'prompt'))
+        ->invoke(app(NflWebContextResearchService::class), $input);
+    $packet = json_decode(explode("Game packet:\n", $prompt, 2)[1], true, flags: JSON_THROW_ON_ERROR);
+
+    expect($prompt)->toContain('official_documents[].text', 'one contiguous passage', 'Structured rows, titles and metadata')
+        ->and($packet)->toBe($before)->and($input)->toBe($before);
+
+    $grounded = groundedResearchClaim();
+    $structuredOnly = [...$grounded, 'evidence_excerpt' => 'Jordan Love Questionable'];
+    $result = app(ResearchClaimGrounding::class)->apply(['facts' => [$grounded, $structuredOnly]], $input);
+    expect($result['facts'])->toHaveCount(1)
+        ->and($result['analysis_quality']['verified_claims'])->toBe(1)
+        ->and($result['analysis_quality']['rejected_claims'])->toBe(1)
+        ->and($result['analysis_quality']['grounding_diagnostics']['entries'][0]['reason'])->toBe('document_excerpt_not_found');
+    Http::assertNothingSent();
+});

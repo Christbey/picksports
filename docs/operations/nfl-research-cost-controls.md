@@ -62,3 +62,10 @@ This path does not clear preseason participation, injury concerns, different pla
 ### Calibration-history query shape
 
 The legacy calibration reader joins the existing grouped latest-eligible snapshot IDs as a derived relation, then fetches snapshots by primary key. It retains the same model version, observed-pregame/safety/timestamp requirements, final regular-season results, date cutoff, ordering, sample capacity and post-load kickoff checks. This is a query-only change: it does not switch legacy/canonical evidence sources, admit older-model samples, add calibration data or change numerical settings. Read-only preview qualification keeps the same explicit10second statement deadline; a fresh Cloud command session may default to0, so the diagnostic session limit must be set explicitly without changing production configuration.
+
+
+### Quotable source text
+
+The research prompt and shared response schema explicitly identify `official_documents[].text` as the source for `evidence_excerpt`. Copy one contiguous passage of at least12characters. Structured rows, titles and metadata remain supplied for analysis; they must not be serialized or combined into invented quotation text. Application evidence continues to use an admitted application reference with a null document excerpt.
+
+The strict document-ID, URL and exact-text verifier is unchanged. Local prompt/schema checks establish that all supplied data is retained and structured-only pseudo-quotes remain rejected. They do not establish improved model output quality, semantic entailment, report readiness, or permission for additional research attempts. Existing reports, retry accounting and model settings retain their current behavior.

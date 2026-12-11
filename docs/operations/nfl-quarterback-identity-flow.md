@@ -67,3 +67,20 @@ Dated Seattle examples and command receipts remain in the private operational re
 ## Local qualification
 
 166focused tests/1458assertions passed in8.80seconds; formatting, generated OpenAPI and whitespace checks passed. Scope includes the owning calculator, availability, play roles, both existing imports, daily PBP hand-off, source identity, API/summary parity, OpenAPI and historical QB trend consumers. No full-suite run or deployment is implied. The Seattle-only native read-only preview admitted12final games; it does not qualify every NFL game or prove source completeness beyond the stated checks.
+
+## Reviewed official-document starter evidence
+
+An opening handoff can leave the QB's identity absent from the play row. The existing reconciliation can now accept a **reviewed assertion** from a retained official team document, constrained to one explicit game:
+
+```bash
+php artisan nfl:sync-game-quarterbacks --season=2026 --stored-plays \
+  --game=<game-id> --starter-evidence=<reviewed-json-file>
+```
+
+This remains a dry-run unless `--apply` is explicitly supplied in a reviewed target environment. The JSON is an object keyed by `home` and/or `away`. Each assertion requires `game_id`, `espn_event_id`, `season`, GSIS `qb_id`, `document_id`, `content_hash`, an exact `excerpt`, and a nonempty `review_reference`. The file must not exceed8KiB. This option requires `--stored-plays` and one `--game`; it cannot supply assertions to an entire season.
+
+The source must exist in `nfl_research_documents`, match the retained hash and excerpt, belong to the game's team and its configured official domain, and have a publication date within the bounded game window (seven days before through two days after). The named QB must also match the uniquely roster-resolved first observed QB; an incompatible opening action refuses the assertion. Source identity/linkage checks do **not** establish arbitrary prose semantics: the reviewer must confirm that the excerpt actually identifies the starter for this matchup, rather than mentioning availability, a backup, a photo caption or another game.
+
+Accepted evidence yields `starting_status=reviewed_official_starter`, distinct from an observed opening action. Both the reviewed assertion and prior listed identity/source are retained in the existing game evidence JSON; the current label and side-level provenance agree. Subsequent daily reconciliation revalidates the stored source assertion without scanning articles or fetching a provider. Hash, quote, team, domain, date, event or player mismatches hold the game without mutation. Source-backed reconciliation is idempotent and survives ordinary schedule/CSV refreshes.
+
+This is **postgame reconciliation**. A document published before kickoff but first observed afterward is not evidence that the original forecast had it. Original frozen forecasts remain unchanged. Reviewed assertions are not generated automatically from first-passer identity or from general natural-language matching.

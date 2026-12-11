@@ -145,3 +145,8 @@ Remaining limits: season rosters remain mutable and are not full timestamped pre
 ## Starter/finisher and injury consistency follow-up
 
 See the [owning QB flow contract](nfl-quarterback-identity-flow.md) for the local repair: both target passing-line branches respect injury exclusions, stored GSIS forecasts can enforce exact mapped local injuries without guessed names, and qualified postgame roles use the existing evidence JSON. Schedule labels, first/last participation and pregame projection are no longer treated as the same fact. Existing daily PBP processing refreshes roles after successful source/import/coverage checks; API model and summary delivery agree. Production has only been read or previewed without persistence; dated evidence remains private.
+
+
+## Reviewed starter-source follow-up
+
+Two of the three opening-handoff conflicts can be resolved by explicit retained official lineup/preparation statements plus matching play identities. The [reviewed-document contract](nfl-quarterback-identity-flow.md#reviewed-official-document-starter-evidence) adds a scoped assertion input to the existing service; it does not add a provider, table, job or automatic prose classifier. One case remains corroborated but not explicitly established as the opening starter. Publication time is kept separate from first ingestion time, and postgame repair does not rewrite pregame evidence. See the working plan for validation and the private dated review for exact cases.

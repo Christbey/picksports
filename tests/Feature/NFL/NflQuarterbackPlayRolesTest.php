@@ -192,3 +192,77 @@ it('refreshes observed QB roles after the existing daily play import passes cove
     expect($game->fresh()->quarterbackRoles()['home']['starting']['qb_name'])->toBe('Opening QB')
         ->and($game->fresh()->quarterbackRoles()['home']['finishing']['qb_name'])->toBe('Closing QB');
 });
+
+function reviewedStarterFixture(): array
+{
+    $game = qbPlayRoleFixture();
+    DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('possession_team_id', $game->home_team_id)
+        ->update(['passer_player_id' => '00-0000002']);
+    DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('play_id', '1')
+        ->update(['play_type' => 'run', 'passer_player_id' => null, 'rusher_player_id' => 'running-back']);
+    $source = DB::table('nfl_research_sources')->insertGetId(['key' => 'starter-review-fixture', 'team' => 'SEA',
+        'url' => 'https://www.seahawks.com/rss/news', 'kind' => 'rss']);
+    $quote = 'Closing QB is in the starting lineup with Opening QB backing him up.';
+    $document = DB::table('nfl_research_documents')->insertGetId(['source_id' => $source, 'team' => 'SEA',
+        'url' => 'https://www.seahawks.com/news/week-9-inactives', 'url_hash' => hash('sha256', 'fixture-url'),
+        'title' => 'Week 9 Inactives', 'body' => $quote, 'content_hash' => hash('sha256', $quote),
+        'published_at' => '2026-11-08 12:00:00', 'observed_at' => '2026-11-08 12:10:00']);
+    $review = ['game_id' => $game->id, 'espn_event_id' => $game->espn_event_id, 'season' => 2026,
+        'qb_id' => '00-0000002', 'document_id' => $document, 'content_hash' => hash('sha256', $quote),
+        'excerpt' => $quote, 'review_reference' => 'synthetic-explicit-lineup-review'];
+
+    return [$game, $review];
+}
+
+it('resolves an opening-handoff conflict with an explicitly reviewed official starter document', function () {
+    [$game, $review] = reviewedStarterFixture();
+    $sync = app(NflGameQuarterbackIdentitySync::class);
+    $before = $game->fresh()->getAttributes();
+    $preview = $sync->syncStoredPlays(2026, false, $game->id, ['home' => $review]);
+    expect($preview['games'][0]['roles']['home']['starting_status'])->toBe('reviewed_official_starter')
+        ->and($game->fresh()->getAttributes())->toBe($before);
+    $sync->syncStoredPlays(2026, true, $game->id, ['home' => $review]);
+    $game->refresh();
+    expect($game->home_qb_name)->toBe('Closing QB')
+        ->and($game->quarterbackRoles()['home']['reviewed_starter'])->toBe($review)
+        ->and($game->quarterbackRoles()['home']['prior_listed_starter']['qb_name'])->toBe('Opening QB')
+        ->and($game->quarterback_identity_evidence['home']['provider'])->toBe('reviewed_official_document_and_nflverse_pbp')
+        ->and($game->quarterback_identity_evidence['home']['pregame_observed'])->toBeFalse()
+        ->and($sync->syncStoredPlays(2026, true, $game->id)['changed_games'])->toBe(0);
+});
+
+it('refuses mismatched reviewed source assertions without changing the game', function (string $case) {
+    [$game, $review] = reviewedStarterFixture();
+    match ($case) {
+        'hash' => $review['content_hash'] = str_repeat('0', 64),
+        'event' => $review['espn_event_id'] = 'another-event',
+        'player' => $review['qb_id'] = '00-0000001',
+        'quote' => $review['excerpt'] = 'A sentence not retained in the source.',
+        'team' => DB::table('nfl_research_documents')->where('id', $review['document_id'])->update(['team' => 'ARI']),
+        'host' => DB::table('nfl_research_documents')->where('id', $review['document_id'])->update(['url' => 'https://example.test/news']),
+        'date' => DB::table('nfl_research_documents')->where('id', $review['document_id'])->update(['published_at' => '2027-11-08 12:00:00']),
+    };
+    $before = $game->fresh()->getAttributes();
+    $result = app(NflGameQuarterbackIdentitySync::class)->syncStoredPlays(2026, true, $game->id, ['home' => $review]);
+    expect($result['unresolved_games'])->toBe(1)
+        ->and($result['games'][0]['reason'])->toBe('invalid_reviewed_starter_evidence')
+        ->and($game->fresh()->getAttributes())->toBe($before);
+})->with(['hash', 'event', 'player', 'quote', 'team', 'host', 'date']);
+
+it('previews a reviewed starter file for one explicit game without HTTP or writes', function () {
+    [$game, $review] = reviewedStarterFixture();
+    Http::preventStrayRequests();
+    $path = tempnam(sys_get_temp_dir(), 'qb-reviewed-starter-');
+    file_put_contents($path, json_encode(['home' => $review], JSON_THROW_ON_ERROR));
+    $before = $game->fresh()->getAttributes();
+    try {
+        $this->artisan('nfl:sync-game-quarterbacks', ['--season' => 2026, '--stored-plays' => true,
+            '--game' => $game->id, '--starter-evidence' => $path])->assertSuccessful();
+        expect($game->fresh()->getAttributes())->toBe($before);
+        $this->artisan('nfl:sync-game-quarterbacks', ['--season' => 2026, '--stored-plays' => true,
+            '--starter-evidence' => $path])->assertFailed();
+        Http::assertNothingSent();
+    } finally {
+        unlink($path);
+    }
+});

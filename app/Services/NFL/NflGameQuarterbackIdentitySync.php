@@ -99,8 +99,11 @@ class NflGameQuarterbackIdentitySync
     }
 
     /** Persist postgame roles only; this evidence must never select a pregame QB. */
-    public function syncStoredPlays(int $season, bool $apply = false, ?int $gameId = null): array
+    public function syncStoredPlays(int $season, bool $apply = false, ?int $gameId = null, array $reviewedStarters = []): array
     {
+        if ($reviewedStarters !== [] && ($gameId === null || array_diff(array_keys($reviewedStarters), ['home', 'away']) !== [])) {
+            throw new RuntimeException('Reviewed starter evidence requires one explicit game and home/away sides.');
+        }
         $report = ['season' => $season, 'apply' => $apply, 'games' => [], 'changed_games' => 0, 'unresolved_games' => 0,
             'unresolved_starting_roles' => 0, 'unresolved_finishing_roles' => 0, 'conflicting_starter_sources' => 0];
         $ids = Game::query()->where('season', $season)->where('status', 'STATUS_FINAL')->whereIn('season_type', ['2', 'regular', 'REG', '3', 'postseason', 'POST'])
@@ -109,9 +112,9 @@ class NflGameQuarterbackIdentitySync
             return [...$report, 'unresolved_games' => 1, 'games' => [['game_id' => $gameId, 'status' => 'held', 'reason' => 'not_an_eligible_final_game']]];
         }
         foreach ($ids as $id) {
-            $result = DB::transaction(function () use ($id, $apply) {
+            $result = DB::transaction(function () use ($id, $apply, $reviewedStarters) {
                 $game = Game::with(['homeTeam', 'awayTeam'])->when($apply, fn ($q) => $q->lockForUpdate())->findOrFail($id);
-                $roles = $this->storedPlayRoles($game);
+                $roles = $this->storedPlayRoles($game, $reviewedStarters);
                 if (($roles['status'] ?? null) === 'held') {
                     return ['game_id' => $id, ...$roles];
                 }
@@ -129,7 +132,7 @@ class NflGameQuarterbackIdentitySync
                         $updates[$side.'_qb_name'] = $roles[$side]['starting']['qb_name'] ?? null;
                         $evidence[$side] = [
                             'status' => $roles[$side]['starting'] !== null ? $roles[$side]['starting_status'] : 'unresolved_conflicting_sources',
-                            'provider' => 'nflverse_pbp', 'pregame_observed' => false,
+                            'provider' => isset($roles[$side]['reviewed_starter']) ? 'reviewed_official_document_and_nflverse_pbp' : 'nflverse_pbp', 'pregame_observed' => false,
                             'qb_id' => $updates[$side.'_qb_id'], 'qb_name' => $updates[$side.'_qb_name'],
                             'source_game_id' => $roles['source_game_id'], 'source_fingerprint' => $roles['source_fingerprint'],
                             'play_row_id' => $roles[$side]['starting']['play_row_id'] ?? null,
@@ -158,7 +161,7 @@ class NflGameQuarterbackIdentitySync
         return $report;
     }
 
-    private function storedPlayRoles(Game $game): array
+    private function storedPlayRoles(Game $game, array $reviewedStarters = []): array
     {
         $held = ['status' => 'held', 'reason' => 'incomplete_or_mismatched_play_evidence'];
         if ($game->status !== 'STATUS_FINAL' || $game->home_score === null || $game->away_score === null) {
@@ -224,13 +227,48 @@ class NflGameQuarterbackIdentitySync
             $listed = $prior !== null ? (string) $prior : $listed;
             $conflict = $first !== null && $listed !== '' && $first['qb_id'] !== $listed;
             $starting = $opening ?? ($first !== null && $first['qb_id'] === $listed ? $first : null);
-            $roles[$side] = ['starting' => $starting, 'starting_status' => $opening !== null ? 'observed_opening_qb_action' : ($starting !== null ? 'listed_corroborated_by_participation' : 'unresolved'),
+            $review = $reviewedStarters[$side] ?? data_get($game->quarterback_identity_evidence, 'play_observations.'.$side.'.reviewed_starter');
+            if ($review !== null && (! is_array($review) || ! $this->matchesReviewedStarter($game, $side, $review, $first, $opening))) {
+                return ['status' => 'held', 'reason' => 'invalid_reviewed_starter_evidence'];
+            }
+            if ($review !== null) {
+                $starting = $first;
+            }
+            $roles[$side] = ['starting' => $starting, 'starting_status' => $review !== null ? 'reviewed_official_starter' : ($opening !== null ? 'observed_opening_qb_action' : ($starting !== null ? 'listed_corroborated_by_participation' : 'unresolved')),
                 'finishing' => $closing, 'finishing_status' => $closing !== null ? 'observed_terminal_qb_action' : 'unresolved',
                 'first_observed' => $first, 'last_observed' => $last, 'starter_conflict' => $conflict,
-                'participants' => $observations->filter()->unique('qb_id')->values()->all()];
+                'participants' => $observations->filter()->unique('qb_id')->values()->all(),
+                ...($review === null ? [] : ['reviewed_starter' => $review])];
         }
 
         return $roles;
+    }
+
+    /** Validate a maintainer-reviewed assertion's linkage, not arbitrary prose semantics. */
+    private function matchesReviewedStarter(Game $game, string $side, array $review, ?array $first, ?array $opening): bool
+    {
+        if ((int) ($review['game_id'] ?? 0) !== (int) $game->id
+            || (string) ($review['espn_event_id'] ?? '') !== (string) $game->espn_event_id
+            || (int) ($review['season'] ?? 0) !== (int) $game->season
+            || $first === null || ($review['qb_id'] ?? null) !== $first['qb_id']
+            || ($opening !== null && $opening['qb_id'] !== $first['qb_id'])
+            || ! is_string($review['review_reference'] ?? null) || trim($review['review_reference']) === ''
+            || ! is_string($review['excerpt'] ?? null) || strlen($review['excerpt']) < 12 || strlen($review['excerpt']) > 700) {
+            return false;
+        }
+        $document = DB::table('nfl_research_documents')->where('id', $review['document_id'] ?? 0)->first();
+        if (! $document || ! hash_equals((string) $document->content_hash, (string) ($review['content_hash'] ?? ''))
+            || $this->team((string) $document->team) !== $this->team((string) $game->{$side.'Team'}?->abbreviation)
+            || ! str_contains($document->body, $review['excerpt']) || $document->published_at === null) {
+            return false;
+        }
+        $host = parse_url($document->url, PHP_URL_HOST);
+        $expectedHost = config('nfl_research.teams.'.strtoupper($document->team));
+        $date = CarbonImmutable::parse($document->published_at);
+        $gameDate = CarbonImmutable::parse($game->game_date)->startOfDay();
+
+        return is_string($host) && is_string($expectedHost) && strtolower($host) === strtolower($expectedHost)
+            && $date->betweenIncluded($gameDate->subDays(7), $gameDate->addDays(2)->endOfDay());
     }
 
     public function matchesFinalGame(Game $game, array $row): bool

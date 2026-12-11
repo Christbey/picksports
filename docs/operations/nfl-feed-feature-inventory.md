@@ -150,3 +150,7 @@ See the [owning QB flow contract](nfl-quarterback-identity-flow.md) for the loca
 ## Reviewed starter-source follow-up
 
 Two of the three opening-handoff conflicts can be resolved by explicit retained official lineup/preparation statements plus matching play identities. The [reviewed-document contract](nfl-quarterback-identity-flow.md#reviewed-official-document-starter-evidence) adds a scoped assertion input to the existing service; it does not add a provider, table, job or automatic prose classifier. One case remains corroborated but not explicitly established as the opening starter. Publication time is kept separate from first ingestion time, and postgame repair does not rewrite pregame evidence. See the working plan for validation and the private dated review for exact cases.
+
+## Week5 evidence qualification
+
+The remaining Week5 case has official opening-possession corroboration plus one observed QB on the stored opening drive. Its local resolution is explicitly `reviewed_corroborated_starter`; it is not relabeled as direct lineup or first-snap confirmation. The existing [reviewed-source contract](nfl-quarterback-identity-flow.md#opening-drive-corroboration-is-a-separate-conclusion-level) preserves that distinction. Old and latest retained schedule sources both list a different QB, so a refresh alone does not reconcile it. CSV-only metadata now describes a schedule listing rather than independent confirmation.

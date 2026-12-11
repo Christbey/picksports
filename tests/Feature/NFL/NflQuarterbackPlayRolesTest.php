@@ -266,3 +266,43 @@ it('previews a reviewed starter file for one explicit game without HTTP or write
         unlink($path);
     }
 });
+
+it('keeps reviewed opening-drive corroboration distinct from an explicit lineup confirmation', function () {
+    [$game, $review] = reviewedStarterFixture();
+    $review['conclusion_level'] = 'corroborated_opening_drive';
+    $review['excerpt'] = "Closing QB was intercepted on the team's first possession.";
+    $review['content_hash'] = hash('sha256', $review['excerpt']);
+    DB::table('nfl_research_documents')->where('id', $review['document_id'])
+        ->update(['body' => $review['excerpt'], 'content_hash' => $review['content_hash']]);
+    DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('possession_team_id', $game->home_team_id)
+        ->update(['fixed_drive' => 2]);
+    DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->whereIn('play_id', ['1', '3', '5'])
+        ->update(['fixed_drive' => 1]);
+    $sync = app(NflGameQuarterbackIdentitySync::class);
+    $sync->syncStoredPlays(2026, true, $game->id, ['home' => $review]);
+    expect($game->fresh()->home_qb_name)->toBe('Closing QB')
+        ->and($game->fresh()->quarterbackRoles()['home']['starting_status'])->toBe('reviewed_corroborated_starter')
+        ->and($sync->syncStoredPlays(2026, true, $game->id)['changed_games'])->toBe(0);
+});
+
+it('holds an opening-drive assertion if the drive is missing ambiguous or belongs to a later QB', function (string $case) {
+    [$game, $review] = reviewedStarterFixture();
+    $review['conclusion_level'] = 'corroborated_opening_drive';
+    if ($case !== 'missing-drive') {
+        DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('possession_team_id', $game->home_team_id)
+            ->update(['fixed_drive' => 1]);
+    }
+    if ($case === 'two-qbs') {
+        DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('play_id', '5')
+            ->update(['passer_player_id' => '00-0000001']);
+    }
+    if ($case === 'later-drive') {
+        DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('play_id', '!=', '1')
+            ->where('possession_team_id', $game->home_team_id)->update(['fixed_drive' => 2]);
+    }
+    $before = $game->fresh()->getAttributes();
+    $result = app(NflGameQuarterbackIdentitySync::class)->syncStoredPlays(2026, true, $game->id, ['home' => $review]);
+    expect($result['unresolved_games'])->toBe(1)
+        ->and($result['games'][0]['reason'])->toBe('ambiguous_opening_drive_starter')
+        ->and($game->fresh()->getAttributes())->toBe($before);
+})->with(['missing-drive', 'two-qbs', 'later-drive']);

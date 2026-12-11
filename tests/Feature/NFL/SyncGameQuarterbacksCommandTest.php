@@ -29,6 +29,8 @@ it('defaults to an audited dry run and repairs only quarterback fields when appl
     $game->refresh();
     expect($game->home_qb_name)->toBe('Sam Darnold')
         ->and($game->away_qb_name)->toBe('Drake Maye')
+        ->and($game->quarterback_identity_evidence['home']['status'])->toBe('schedule_listed_final_starter')
+        ->and($game->quarterback_identity_evidence['away']['status'])->toBe('schedule_listed_final_starter')
         ->and($game->quarterback_identity_evidence['home']['pregame_observed'])->toBeFalse()
         ->and($game->quarterback_identity_evidence['home']['source_sha256'])->toBe(hash('sha256', $csv))
         ->and($game->home_score)->toBe(20)

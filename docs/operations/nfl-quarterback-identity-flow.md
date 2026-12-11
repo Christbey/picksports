@@ -84,3 +84,13 @@ The source must exist in `nfl_research_documents`, match the retained hash and e
 Accepted evidence yields `starting_status=reviewed_official_starter`, distinct from an observed opening action. Both the reviewed assertion and prior listed identity/source are retained in the existing game evidence JSON; the current label and side-level provenance agree. Subsequent daily reconciliation revalidates the stored source assertion without scanning articles or fetching a provider. Hash, quote, team, domain, date, event or player mismatches hold the game without mutation. Source-backed reconciliation is idempotent and survives ordinary schedule/CSV refreshes.
 
 This is **postgame reconciliation**. A document published before kickoff but first observed afterward is not evidence that the original forecast had it. Original frozen forecasts remain unchanged. Reviewed assertions are not generated automatically from first-passer identity or from general natural-language matching.
+
+## Opening-drive corroboration is a separate conclusion level
+
+A reviewed official game account can identify the QB on the opening possession without supplying personnel for an opening handoff. A reviewed assertion may explicitly select `conclusion_level=corroborated_opening_drive`; the default remains `explicit_lineup` for existing reviewed files.
+
+This level requires a retained `fixed_drive` identity on the first scrimmage action and exactly one uniquely roster-resolved QB observed on that opening drive. The selected QB must match that identity and the reviewed official source assertion. Missing drive IDs, multiple QBs or a QB first observed only on a later drive remain held. The source quote/hash, team/domain/date/event and player checks still apply; the excerpt's meaning is reviewed, not inferred by an automatic article parser.
+
+An accepted role is labeled `reviewed_corroborated_starter`, distinct from `reviewed_official_starter` and `observed_opening_qb_action`. This records a supported conclusion without claiming direct first-snap personnel proof. Original schedule labels and their source remain preserved, normal refreshes cannot undo the reconciliation, and postgame evidence does not rewrite a pregame forecast.
+
+New CSV-only fills now use `schedule_listed_final_starter`, replacing the overstated `confirmed_final_game_starter` label. Matching provider identity/date/score validates the source linkage; it cannot independently confirm a QB label when retained sources disagree. No existing production records are relabeled by this local change, and no prediction/approval status or numerical setting changes.

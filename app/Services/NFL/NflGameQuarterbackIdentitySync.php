@@ -8,7 +8,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
 
-/** Confirmed final-game starter labels, never projected depth-chart ranks or passing leaders. */
+/** Schedule-listed and source-qualified postgame roles, never pregame confirmation. */
 class NflGameQuarterbackIdentitySync
 {
     public const SOURCE_URL = 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv';
@@ -76,7 +76,7 @@ class NflGameQuarterbackIdentitySync
                         }
                     }
                     if (isset($updates[$side.'_qb_name']) || isset($updates[$side.'_qb_id'])) {
-                        $evidence[$side] = ['status' => 'confirmed_final_game_starter', 'provider' => 'nflverse_schedules',
+                        $evidence[$side] = ['status' => 'schedule_listed_final_starter', 'provider' => 'nflverse_schedules',
                             'source_url' => self::SOURCE_URL, 'source_sha256' => $hash, 'observed_at' => $report['observed_at'],
                             'pregame_observed' => false, 'source_game_id' => $row['game_id'], 'espn_event_id' => $row['espn'],
                             'qb_id' => $id, 'qb_name' => $name];
@@ -169,7 +169,7 @@ class NflGameQuarterbackIdentitySync
         }
         $plays = DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->limit(1001)->get([
             'id', 'play_id', 'nflverse_game_id', 'season', 'week', 'season_type', 'home_team', 'away_team',
-            'possession_team_id', 'possession_team', 'quarter', 'down', 'game_seconds_remaining', 'play_type',
+            'possession_team_id', 'possession_team', 'fixed_drive', 'quarter', 'down', 'game_seconds_remaining', 'play_type',
             'passer_player_id', 'rusher_player_id',
         ]);
         $terminal = DB::table('nfl_plays')->where('game_id', $game->id)->orderByDesc('sequence_number')->first(['period', 'home_score', 'away_score']);
@@ -228,13 +228,23 @@ class NflGameQuarterbackIdentitySync
             $conflict = $first !== null && $listed !== '' && $first['qb_id'] !== $listed;
             $starting = $opening ?? ($first !== null && $first['qb_id'] === $listed ? $first : null);
             $review = $reviewedStarters[$side] ?? data_get($game->quarterback_identity_evidence, 'play_observations.'.$side.'.reviewed_starter');
-            if ($review !== null && (! is_array($review) || ! $this->matchesReviewedStarter($game, $side, $review, $first, $opening))) {
+            $level = is_array($review) ? ($review['conclusion_level'] ?? 'explicit_lineup') : null;
+            $openingDrive = $offense->first()->fixed_drive;
+            $openingDriveQbs = $observations->filter(fn ($qb, $index) => $qb !== null
+                && $offense[$index]->fixed_drive === $openingDrive)->pluck('qb_id')->unique();
+            if ($review !== null && ($level === 'corroborated_opening_drive'
+                && ($openingDrive === null || $openingDriveQbs->count() !== 1 || $first === null
+                    || ! $openingDriveQbs->contains($first['qb_id'])))) {
+                return ['status' => 'held', 'reason' => 'ambiguous_opening_drive_starter'];
+            }
+            if ($review !== null && (! is_array($review) || ! in_array($level, ['explicit_lineup', 'corroborated_opening_drive'], true)
+                || ! $this->matchesReviewedStarter($game, $side, $review, $first, $opening))) {
                 return ['status' => 'held', 'reason' => 'invalid_reviewed_starter_evidence'];
             }
             if ($review !== null) {
                 $starting = $first;
             }
-            $roles[$side] = ['starting' => $starting, 'starting_status' => $review !== null ? 'reviewed_official_starter' : ($opening !== null ? 'observed_opening_qb_action' : ($starting !== null ? 'listed_corroborated_by_participation' : 'unresolved')),
+            $roles[$side] = ['starting' => $starting, 'starting_status' => $review !== null ? ($level === 'corroborated_opening_drive' ? 'reviewed_corroborated_starter' : 'reviewed_official_starter') : ($opening !== null ? 'observed_opening_qb_action' : ($starting !== null ? 'listed_corroborated_by_participation' : 'unresolved')),
                 'finishing' => $closing, 'finishing_status' => $closing !== null ? 'observed_terminal_qb_action' : 'unresolved',
                 'first_observed' => $first, 'last_observed' => $last, 'starter_conflict' => $conflict,
                 'participants' => $observations->filter()->unique('qb_id')->values()->all(),

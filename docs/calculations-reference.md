@@ -153,6 +153,8 @@ Source:
 
 WCBB additionally requires complete paired scoring and possession evidence before replacing a team metric. An empty box-score row does not establish zero points or zero possessions. Each side must have observed scoring consistent with an available final score, and either positive observed possessions or all fields needed by the existing possession estimate. Invalid replacements preserve the prior stored rows and metrics. Current-season inputs with incomplete source coverage remain held; an approved release may use its explicitly permitted valid prior-season fallback. New WCBB forecasts require usable team metrics even before their first eligible completed game; no-data teams remain held rather than receiving an average-default strength. These checks change input eligibility, not the metric formulas or previously published forecasts.
 
+The existing WCBB missing-details sweep also selects final games when either participant's stored box-score points are missing or disagree with that game's final score, even when both team rows and player rows already exist. For example, a final of 80–36 with retained partial stats of 67–24 must be re-fetched through the existing guarded details job. Two matching rows are not sufficient evidence of a complete box score. This selection retains the command's date window, dispatch limit and active/final status filter; it does not rewrite scores, invent metrics or backfill unobserved history.
+
 Raw formulas are the same as pro basketball:
 - offensive efficiency
 - defensive efficiency

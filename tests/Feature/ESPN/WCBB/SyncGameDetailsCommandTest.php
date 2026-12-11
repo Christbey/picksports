@@ -24,7 +24,7 @@ it('selects WCBB detail gaps without repeatedly requiring disabled play ingestio
         }
         PlayerStat::create(['game_id' => $game->id, 'team_id' => $home->id, 'player_id' => $player->id, 'points' => 10]);
         foreach ([$home, $away] as $team) {
-            TeamStat::factory()->create(['game_id' => $game->id, 'team_id' => $team->id]);
+            TeamStat::factory()->create(['game_id' => $game->id, 'team_id' => $team->id, 'points' => $team->is($home) ? 70 : 60]);
         }
     }
     $missingScores->update(['home_score' => null, 'away_score' => null]);
@@ -86,3 +86,22 @@ it('keeps explicit WCBB event recovery independent of sweep eligibility', functi
     Queue::assertPushed(FetchGameDetails::class, 1);
     Queue::assertPushed(FetchGameDetails::class, fn ($job) => $job->uniqueId() === $game->espn_event_id);
 });
+
+it('recovers final WCBB box scores whose stored points disagree with the final', function (?int $homePoints, ?int $awayPoints) {
+    Queue::fake();
+    Http::preventStrayRequests();
+    $home = Team::factory()->create();
+    $away = Team::factory()->create();
+    $game = Game::factory()->create(['home_team_id' => $home->id, 'away_team_id' => $away->id,
+        'status' => 'STATUS_FINAL', 'game_date' => now()->subDay(), 'home_score' => 80, 'away_score' => 36]);
+    $player = Player::factory()->create(['team_id' => $home->id, 'espn_id' => '987654', 'first_name' => 'Test', 'last_name' => 'Guard', 'full_name' => 'Test Guard']);
+    PlayerStat::create(['game_id' => $game->id, 'team_id' => $home->id, 'player_id' => $player->id, 'points' => 10]);
+    TeamStat::factory()->create(['game_id' => $game->id, 'team_id' => $home->id, 'points' => $homePoints]);
+    TeamStat::factory()->create(['game_id' => $game->id, 'team_id' => $away->id, 'points' => $awayPoints]);
+
+    $this->artisan('espn:sync-wcbb-game-details', ['--lookback-days' => 7])->assertSuccessful();
+
+    Queue::assertPushed(FetchGameDetails::class, 1);
+    Queue::assertPushed(FetchGameDetails::class, fn ($job) => $job->uniqueId() === $game->espn_event_id);
+    expect($game->fresh()->home_score)->toBe(80)->and($game->fresh()->away_score)->toBe(36);
+})->with(['partial pair' => [67, 24], 'home only' => [67, 36], 'away only' => [80, 24], 'missing home points' => [null, 36], 'missing away points' => [80, null]]);

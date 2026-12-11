@@ -31,6 +31,14 @@ class SyncGameDetailsCommand extends AbstractSyncMissingPlayerStatsGameDetailsCo
         // WCBB deliberately has no play ingestion; box scores and final scores are the recovery inputs.
         $query->whereDoesntHave('playerStats')->orHas('teamStats', '<', 2)
             ->orWhere(fn ($final) => $final->where('status', 'STATUS_FINAL')
-                ->where(fn ($scores) => $scores->whereNull('home_score')->orWhereNull('away_score')));
+                ->where(function ($scores) use ($gameModel): void {
+                    $scores->whereNull('home_score')->orWhereNull('away_score');
+                    foreach (['home', 'away'] as $side) {
+                        $scores->orWhereHas('teamStats', fn ($stats) => $stats
+                            ->whereColumn('team_id', (new $gameModel)->getTable().'.'.$side.'_team_id')
+                            ->where(fn ($points) => $points->whereNull('points')
+                                ->orWhereColumn('points', '!=', (new $gameModel)->getTable().'.'.$side.'_score')));
+                    }
+                }));
     }
 }

@@ -32,7 +32,7 @@ Make the existing Laravel flow understandable and dependable: provider identity 
 
 [Source-to-storage-to-model inventory](nfl-feed-feature-inventory.md) now documents team/provider keys, local player versus GSIS QB identities, game mapping, actual QB selection, conditional features and frozen research inputs. Two local verifier fixes preserve existing behavior while accepting established ARZ/JAC aliases and rejecting an event ID changed before the locking read. Both regressions failed before correction; 70 focused checks/228 assertions passed in4.06seconds, formatting passed. No production access, push or deployment in this inventory step.
 
-Schedule import collision/atomicity review is now complete locally (details below). Next: review mixed QB namespace/source visibility and roster time scoping. Production coverage/freshness requires a separate read-only audit; code paths alone cannot certify it. No new tables, model settings or cleanup.
+Schedule import collision/atomicity review is now complete locally (details below). Mixed QB namespace/source propagation and roster fallback review are now complete locally; see the examples below. Production coverage/freshness requires a separate read-only audit; code paths alone cannot certify it. No new tables, model settings or cleanup.
 
 ## Wider application review after the immediate NFL fixes
 
@@ -104,4 +104,13 @@ Remaining proof gaps are explicit:
 
 The [inventory command contract](nfl-feed-feature-inventory.md#schedule-importer-collision-and-transaction-contract) records the local repairs. Five concrete collision cases previously selected arbitrary/conflicting records or masked duplicate team codes. The importer now refuses them before mutation, requires a unique fallback, and checks participants/season/populated provider identities. A row-level transaction covers locked discovery, game writes, canonical synchronization, odds and weather; previously completed rows remain committed if a later row fails.
 
-Create/update canonical failures reproduced partial writes before correction. The focused checks also inject a late weather failure and verify complete rollback, while preserving valid enrichment, archived-line protection and unknown-clock behavior. Result:45tests/245assertions in3.48seconds; Pint/diff pass. No new tables, production reads/writes, push or deployment. SQLite does not establish native concurrent-writer performance or production identity coverage. Next: mixed QB identifier/source propagation and roster time scoping; keep database cleanup deferred.
+Create/update canonical failures reproduced partial writes before correction. The focused checks also inject a late weather failure and verify complete rollback, while preserving valid enrichment, archived-line protection and unknown-clock behavior. Result:45tests/245assertions in3.48seconds; Pint/diff pass. No new tables, production reads/writes, push or deployment. SQLite does not establish native concurrent-writer performance or production identity coverage. Next: review the documented QB examples and remaining observation-time limits; keep database cleanup deferred.
+
+
+## Mixed QB IDs and roster time scope — local result
+
+[Concrete before/after examples and code lineage](nfl-feed-feature-inventory.md#qb-identifier-and-roster-scope-review-examples-for-user-review) are ready for user review. Reproduced a2026forecast borrowing8years of experience from a2027roster, and stale/other-team fallbacks. Removed that fallback using the existing season/team query. Matching roster data remains usable; missing experience uses the existing unknown bucket. Calculator contexts now label local versus GSIS IDs, and frozen capture retains supplied namespace/source metadata without changing ID types or numeric outputs. Existing injury-by-name and different-identity behavior stays guarded.
+
+Checks:167tests/609assertions in6.82seconds; formatting/whitespace passed. The offending roster fallback predates the local stack (`b9957fa7`); source loss also exists at the production base. Our earlier name-only capture fix was incomplete as a provenance review, which this step now documents explicitly. No push, deployment, production access, schema addition or cleanup.
+
+Next decision for user review: whether to prioritize historical experience observation-time limitations or the read-only production coverage/impact audit. This step does not certify timestamped roster history: nflverse roster rows are mutable/season-scoped, and ESPN contexts still read current player experience. Do not claim a production pick improvement or affected count without measured evidence.

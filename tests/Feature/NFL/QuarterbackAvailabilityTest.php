@@ -278,3 +278,32 @@ it('does not hold a questionable projected starter and rejects a doubtful starte
     $metadata['game_depth_charts']['home'] = projectedQb($game);
     expect($service->forecastHolds($service->forecastDesignations($game, $metadata)))->toBeEmpty();
 });
+
+it('does not borrow QB experience from another roster season or team', function (int $rosterSeason, string $rosterTeam, ?int $expectedExperience) {
+    [$game] = qbAvailabilityFixture();
+    DB::table('nflverse_rosters')->insert(['nflverse_roster_key' => 'scope-test',
+        'season' => $rosterSeason, 'team' => $rosterTeam, 'gsis_id' => '00-0000701',
+        'full_name' => 'Roster Quarterback', 'years_exp' => 8]);
+    $context = (new ReflectionMethod(GeneratePredictionFromHistoricalElo::class, 'nflverseQbContextFromPlayer'))
+        ->invoke(app(GeneratePredictionFromHistoricalElo::class), '00-0000701', $game, 'SEA', ['qb_name' => 'Observed Quarterback']);
+    expect($context['experience'])->toBe($expectedExperience)
+        ->and($context['experience_bucket'])->toBe($expectedExperience === null ? 'unknown_limited_starter' : 'elite_veteran')
+        ->and($context['qb_id'])->toBe('00-0000701')
+        ->and($context['qb_name'])->toBe('Observed Quarterback')
+        ->and($context['qb_id_namespace'])->toBe('gsis');
+})->with([[2027, 'SEA', null], [2025, 'SEA', null], [2026, 'ARI', null], [2026, 'SEA', 8]]);
+
+it('labels local player QB identities without converting them to provider athlete IDs', function () {
+    [$game, $starter] = qbAvailabilityFixture();
+    $context = projectedQb($game);
+    expect($context['qb_id'])->toBe($starter->id)
+        ->and($context['qb_id_namespace'])->toBe('nfl_players.id');
+});
+
+it('keeps GSIS and local player IDs distinct while retaining name-backed injury guards', function () {
+    $availability = app(QuarterbackAvailability::class);
+    $evidence = [['player_id' => 123, 'player_name' => 'Injured Quarterback']];
+    expect($availability->excludes($evidence, '00-0000123', 'Other Quarterback'))->toBeFalse()
+        ->and($availability->excludes($evidence, '00-0000123', 'Injured Quarterback'))->toBeTrue()
+        ->and($availability->excludes($evidence, 123, 'Injured Quarterback'))->toBeTrue();
+});

@@ -151,8 +151,8 @@ test('capture freezes prior QB form so later mutable statistics cannot rewrite t
 
 test('recommendation capture preserves only the forecast supplied quarterback names for direct research', function (bool $named) {
     config(['nfl_ml.training_capture.enabled' => false]);
-    $quarterbacks = ['home' => ['qb_id' => 701, 'identity_status' => 'projected_not_confirmed_starter'],
-        'away' => ['qb_id' => 702, 'identity_status' => 'projected_not_confirmed_starter']];
+    $quarterbacks = ['home' => ['qb_id' => 701, 'qb_id_namespace' => 'nfl_players.id', 'identity_status' => 'projected_not_confirmed_starter'],
+        'away' => ['qb_id' => '00-0000702', 'qb_id_namespace' => 'gsis', 'source' => 'nflverse_weekly_player_stats', 'prior_source' => 'nflverse_weekly_player_stats', 'identity_status' => 'projected_not_confirmed_starter']];
     if ($named) {
         $quarterbacks['home']['qb_name'] = 'Frozen Home Quarterback';
         $quarterbacks['away']['qb_name'] = 'Frozen Away Quarterback';

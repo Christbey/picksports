@@ -3628,15 +3628,8 @@ class GeneratePredictionFromHistoricalElo
             $query->where('team', $team);
         }
 
-        $row = $query->first();
-        if ($row) {
-            return $row;
-        }
-
-        return DB::table('nflverse_rosters')
-            ->where('gsis_id', $gsisId)
-            ->orderByDesc('season')
-            ->first();
+        // Experience is season-specific; another season/team is not a substitute.
+        return $query->first();
     }
 
     protected function isIndoorVenue(Game $game): bool
@@ -3716,6 +3709,7 @@ class GeneratePredictionFromHistoricalElo
 
         return [
             'qb_id' => (int) $qbStat->player_id,
+            'qb_id_namespace' => 'nfl_players.id',
             'qb_name' => $qbStat->player?->full_name,
             'experience' => $experience,
             'experience_bucket' => $this->qbExperienceBucket($experience, (int) $prior['games']),
@@ -3800,6 +3794,7 @@ class GeneratePredictionFromHistoricalElo
 
         return [
             'qb_id' => (int) $entry->player_id,
+            'qb_id_namespace' => 'nfl_players.id',
             'qb_name' => $entry->player?->full_name,
             'experience' => $experience,
             'experience_bucket' => $this->qbExperienceBucket($experience, (int) $prior['games']),
@@ -3870,6 +3865,7 @@ class GeneratePredictionFromHistoricalElo
 
         return [
             'qb_id' => (int) $qbStat->player_id,
+            'qb_id_namespace' => 'nfl_players.id',
             'qb_name' => $qbStat->player?->full_name,
             'experience' => $experience,
             'experience_bucket' => $this->qbExperienceBucket($experience, (int) $prior['games']),
@@ -4067,6 +4063,7 @@ class GeneratePredictionFromHistoricalElo
 
         return [
             'qb_id' => $playerId,
+            'qb_id_namespace' => 'gsis',
             'qb_name' => $extra['qb_name'] ?? $roster?->full_name,
             'experience' => $experience,
             'experience_bucket' => $this->qbExperienceBucket($experience, (int) $prior['games']),

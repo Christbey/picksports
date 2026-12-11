@@ -77,7 +77,7 @@ class NflRecommendationInputBuilder
                 ...array_intersect_key($metadata, array_flip(['true_epa', 'analysis_layer'])),
                 'qb_form' => collect(['home', 'away'])->mapWithKeys(fn (string $side): array => [
                     $side => array_intersect_key((array) data_get($preview['model_metadata'], 'qb_form.'.$side, []),
-                        array_flip(['qb_id', 'qb_name', 'identity_status'])),
+                        array_flip(['qb_id', 'qb_id_namespace', 'qb_name', 'identity_status', 'source', 'prior_source'])),
                 ])->all(),
             ],
             ...(($training = app(NflTabularInputCapture::class)->capture($game)) === null ? [] : ['training_capture' => $training]),

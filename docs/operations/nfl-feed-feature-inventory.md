@@ -10,7 +10,7 @@ Reviewed locally December 10, 2026. This traces existing code, not current produ
 | Player | `nfl_players.id` is a local integer; `espn_id` is the athlete key; `team_id` is current roster affiliation | Current roster membership does not prove historical affiliation or a pregame starter. |
 | nflverse QB | GSIS string such as `00-0000001` | Game QB labels and nflverse forecast contexts can carry this string. It is not a local player ID. Never cast it to an integer to join players. |
 | Game | `nfl_games.id` is local; `espn_event_id` and `nflverse_game_id` are provider identities | `sport_event_id` links the canonical event and its provider mappings. A synthetic `nflverse:` ESPN-field value is not a real ESPN mapping. |
-| Forecast QB context | `qb_id` depends on the selected source | ESPN contexts use local player IDs; nflverse contexts use GSIS strings. Preserve source/type when interpreting this field. |
+| Forecast QB context | `qb_id` depends on the selected source | ESPN contexts use local player IDs; nflverse contexts use GSIS strings. New contexts explicitly label `qb_id_namespace` as `nfl_players.id` or `gsis`; preserve source/type when interpreting this field. |
 
 For example, local player `123` and GSIS `00-0000123` are unrelated identifiers unless an explicit source mapping establishes otherwise. A matching name alone does not create that mapping.
 
@@ -51,7 +51,7 @@ Stored `home_qb_id/name` and `away_qb_id/name` are useful game/research context;
 | Venue, rest/travel, coaches and weather | Existing configuration-dependent context/adjustments | Missing observations must remain missing. |
 | Sportsbook quotes | Market blending and comparisons | A market-blended direction is not independent market corroboration. |
 | [ResearchAnalysisContext](../../app/Services/NFL/Research/ResearchAnalysisContext.php) | Completed current-season regular games before kickoff/as-of; season, last-five and venue-role summaries | Descriptive scoring averages are not automatically efficiency or opponent-adjusted evidence. |
-| [Frozen input capture](../../app/Services/NFL/Predictions/NflRecommendationInputBuilder.php) | Canonical recommendation inputs → stored research reader | Future captures retain supplied QB names. Older missing names remain unknown. |
+| [Frozen input capture](../../app/Services/NFL/Predictions/NflRecommendationInputBuilder.php) | Canonical recommendation inputs → stored research reader | Future captures retain supplied QB names, ID namespace and source/prior-source fields. Older missing provenance remains unknown. |
 
 Research uses the existing pregame preview source selection locally, including the verified availability overlay. The AI explains/cites supplied evidence; it does not own numerical adjustments. Reference linkage does not establish that every conclusion follows from a cited scalar. Official-document evidence has existing bounded selection/text and freshness guards; this inventory does not broaden them.
 
@@ -65,11 +65,11 @@ Remaining review points are explicit, not claims of production corruption:
 
 1. Schedule import collision/atomicity review is complete locally; see the command contract below. Native concurrent-writer behavior has not been qualified by the SQLite checks.
 2. The importer now refuses duplicate normalized team abbreviations instead of silently overwriting its lookup. A read-only production identity/coverage audit is still needed to determine whether duplicates actually exist.
-3. Forecast `qb_id` has mixed namespaces. Frozen capture retains ID/name/status but not all source metadata. Review downstream interpretation before introducing any merge or identifier conversion.
-4. nflverse roster lookup can fall back to a latest other-season record for name/experience. Review time scoping separately; that fallback is not current-team proof.
+3. Mixed QB namespaces are now explicit in new calculator contexts and retained by frozen capture. No identifiers are merged or converted; older snapshots remain unchanged.
+4. nflverse roster lookup now requires the requested season/team; unsupported cross-season/team experience is unknown. Season-roster storage is not a timestamped pregame observation ledger; see the remaining limits below.
 5. Production freshness, unmatched feed rows and per-game feature activation still need measured receipts. This code inventory does not certify the full slate or resolve all partial research reports.
 
-Next: review mixed QB namespace/source visibility and roster time scoping locally. Review the evidence and intended changes with the user before any release. Database cleanup remains deferred.
+Next: review these concrete examples and qualify the remaining observation-time limits before a release. Review the evidence and intended changes with the user before any release. Database cleanup remains deferred.
 
 
 ## Schedule importer collision and transaction contract
@@ -86,3 +86,34 @@ Next: review mixed QB namespace/source visibility and roster time scoping locall
 Local regressions reproduced five collision classes and both create/update partial writes before repair. A late weather-write failure also verifies rollback of the already-written game, canonical links and closing line. Focused importer/archive/unknown-clock/canonical checks: **45 passed, 245 assertions, 3.48 seconds**; formatting and whitespace passed. An older completed-game fixture now specifies season2026 explicitly to match its source row. QB-preservation checks also assert that legitimate game enrichment still completes.
 
 These are deterministic SQLite checks, not a native MySQL concurrency test or a production data audit. Existing database constraints and canonical conflict handling remain responsible for concurrent creation races; lock ordering/performance across live writers is not certified here. No production access, push, deployment, cleanup or model-setting change occurred.
+
+
+## QB identifier and roster-scope review: examples for user review
+
+These are deterministic synthetic cases, not claims about particular production players or affected pick counts.
+
+| Case | Before this local fix | After | Practical effect |
+| --- | --- | --- | --- |
+| Forecast:2026 SEA; same GSIS exists only in2027 SEA with `years_exp=8` | Latest roster fallback supplies8 and `elite_veteran` | Experience is null; with no prior games, bucket is `unknown_limited_starter` | Removes future-season evidence from the experience adjustment. Does not remove the selected QB or fabricate a replacement. |
+| Forecast:2026 SEA; only2025 SEA or2026 ARI roster exists | Same fallback supplies another season/team's experience | Unknown; source-supplied QB name survives | Stale experience or another team's roster is not treated as the requested roster. |
+| Forecast:2026 SEA; matching2026 SEA roster has8years | Uses8 / `elite_veteran` | Same | Valid same-season/team coverage remains usable. |
+| Local player123 versus GSIS `00-0000123` | Existing availability matcher already keeps string identities distinct | Still distinct; new contexts explicitly name their namespace | No evidence of a numeric-ID collision was reproduced in this path. Matching-name injury evidence still applies. |
+| New frozen forecast: away GSIS `00-0000702` with nflverse source | ID/name/status retained, source discarded | ID/name/status plus supplied namespace/source/prior_source retained | Stored research can retain what kind of ID the calculator supplied; no current-roster lookup or historical rewrite is needed. |
+
+The actual numerical path is `qbContextForGame` → selected source-specific context → `applyQbFormBlend`. The blend checks identities and prior attempts, then combines QB production with experience-score difference. Existing experience scores include `elite_veteran=0.75` and unknown=0; their difference is multiplied by configured experience weight and effective blend weight, subject to existing caps. This explains why the roster bug can affect a forecast; it does not establish a universal points change or a production pick reversal. No weight, threshold, model setting or calibration corpus changed.
+
+New ESPN stat/depth/prior-game contexts label IDs `nfl_players.id`; nflverse contexts label them `gsis`. Frozen capture preserves those labels and existing source fields when supplied. It does not invent provenance for older snapshots. The stored-reader checks verify that captured contexts survive intact and numeric outputs/settings remain unchanged by metadata preservation.
+
+### Origin and remaining limits
+
+`git blame` traces the cross-season/team roster fallback to `b9957fa7` (July20,2026); it exists in the production-base source and predates this local repair stack. Production-base frozen capture already excluded source metadata. Our earlier local name-preservation repair addressed the name loss but did not complete source provenance; this step closes that narrower gap. Git attribution identifies code lineage, not who is personally responsible or how many production forecasts were affected.
+
+The repair removes the fallback rather than adding an inferred experience calculation or provider merge. Focused regressions failed before repair: cross-season/team rows supplied8years and capture dropped namespace/source. Final focused availability, capture, canonical-reader, research-analysis and forecast-integrity checks: **167 passed,609 assertions,6.82seconds**; Pint/diff passed.
+
+Known limits remain visible:
+
+- The roster table is season-scoped and mutable, without a source observation timestamp suitable for reconstructing exact pregame roster knowledge. Matching season/team avoids the reproduced fallback, but is not a full point-in-time guarantee.
+- ESPN QB contexts read the current player `experience` attribute. Historical experience remains a distinct temporal limitation; no unsupported age/season subtraction or name-based cross-provider mapping was introduced here.
+- No production audit or full-slate counterfactual was run, so affected-player counts, freshness and numerical changes remain unmeasured. Existing reports and immutable snapshots were not rewritten.
+
+This step completes the identified mixed-ID hand-off and cross-season/team fallback repairs locally. User review should focus on the conservative missing-experience behavior and the remaining historical-time limits before expanding the scope or releasing.

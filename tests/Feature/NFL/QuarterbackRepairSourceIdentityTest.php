@@ -40,3 +40,16 @@ it('preserves observed whole decimal and zero scores for exact final identity', 
     $row = ['gameday' => '2026-10-04', 'season' => '2026', 'week' => '4', 'game_type' => 'REG', 'home_team' => 'KC', 'away_team' => 'BUF', 'home_score' => $sourceScore, 'away_score' => '7'];
     expect((new NflGameQuarterbackIdentitySync)->matchesFinalGame($game, $row))->toBeTrue();
 })->with([[14, '14.0'], [0, '0']]);
+
+it('uses the same Arizona and Jacksonville aliases as schedule ingestion and model inputs', function () {
+    $game = new Game(['status' => 'STATUS_FINAL', 'game_date' => '2026-10-04', 'season' => 2026,
+        'season_type' => 2, 'week' => 4, 'home_score' => 14, 'away_score' => 7]);
+    $game->setRelation('homeTeam', new Team(['abbreviation' => 'ARI']));
+    $game->setRelation('awayTeam', new Team(['abbreviation' => 'JAX']));
+    $row = ['gameday' => '2026-10-04', 'season' => '2026', 'week' => '4', 'game_type' => 'REG',
+        'home_team' => 'ARZ', 'away_team' => 'JAC', 'home_score' => '14', 'away_score' => '7'];
+    $sync = new NflGameQuarterbackIdentitySync;
+    expect($sync->matchesFinalGame($game, $row))->toBeTrue()
+        ->and($sync->matchesFinalGame($game, [...$row, 'home_team' => 'JAC', 'away_team' => 'ARZ']))->toBeFalse()
+        ->and($sync->matchesFinalGame($game, [...$row, 'home_team' => 'UNKNOWN']))->toBeFalse();
+});

@@ -52,7 +52,7 @@ class NflGameQuarterbackIdentitySync
             $row = $rows[0];
             $result = DB::transaction(function () use ($game, $row, $hash, $report, $apply) {
                 $locked = Game::query()->when($apply, fn ($query) => $query->lockForUpdate())->findOrFail($game->id);
-                if (! $this->matchesFinalGame($locked, $row)) {
+                if ((string) $locked->espn_event_id !== (string) $row['espn'] || ! $this->matchesFinalGame($locked, $row)) {
                     return ['game_id' => $game->id, 'status' => 'game_changed_during_repair'];
                 }
                 $updates = [];
@@ -127,7 +127,7 @@ class NflGameQuarterbackIdentitySync
     private function team(string $team): string
     {
         return match (strtoupper(trim($team))) {
-            'LA', 'STL' => 'LAR', 'SD' => 'LAC', 'OAK' => 'LV', 'WSH' => 'WAS', default => strtoupper(trim($team))
+            'ARZ' => 'ARI', 'JAC' => 'JAX', 'LA', 'STL' => 'LAR', 'SD' => 'LAC', 'OAK' => 'LV', 'WSH' => 'WAS', default => strtoupper(trim($team))
         };
     }
 

@@ -4,6 +4,7 @@ use App\Models\NFL\Game;
 use App\Models\NFL\Prediction;
 use App\Models\NFL\Team;
 use App\Services\NFL\NflGameQuarterbackIdentitySync;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 
 function qbIdentityFixture(): array
@@ -63,4 +64,31 @@ it('matches postseason event identity without equating ESPN and nflverse week nu
     $csv = str_replace(',REG,1,', ',WC,19,', $csv);
     expect(app(NflGameQuarterbackIdentitySync::class)->sync($csv, 2026, true)['unresolved_games'])->toBe(0)
         ->and($game->fresh()->home_qb_name)->toBe('Sam Darnold');
+});
+
+it('rechecks the source event identity before applying a final-game quarterback repair', function () {
+    [$game, $csv] = qbIdentityFixture();
+    $sync = new class extends NflGameQuarterbackIdentitySync
+    {
+        private bool $changed = false;
+
+        public function matchesFinalGame(Game $game, array $row): bool
+        {
+            $matches = parent::matchesFinalGame($game, $row);
+            if ($matches && ! $this->changed) {
+                // Simulate a provider-identity change after discovery but before the locking read.
+                DB::table('nfl_games')->where('id', $game->id)
+                    ->update(['espn_event_id' => 'changed-after-discovery']);
+                $this->changed = true;
+            }
+
+            return $matches;
+        }
+    };
+    $result = $sync->sync($csv, 2026, true);
+
+    expect($result['changed_games'])->toBe(0)->and($result['unresolved_games'])->toBe(1)
+        ->and($result['games'][0]['status'])->toBe('game_changed_during_repair')
+        ->and($game->fresh()->home_qb_id)->toBeNull()->and($game->fresh()->away_qb_id)->toBeNull()
+        ->and($game->fresh()->quarterback_identity_evidence)->toBeNull();
 });

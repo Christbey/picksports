@@ -28,6 +28,12 @@ Make the existing Laravel flow understandable and dependable: provider identity 
 | Combined local review | Completed locally; release/model-output qualification still pending | Combined changed files and focused modules | 241 checks/1035 assertions in9.96seconds. Found and fixed dropped QB names in future canonical captures; checked source/overlay/reuse/catalog/cost interactions. No push/deploy or readiness claim. |
 | Frozen QB identity in stored research | Local review fix; capture/reader checks passed | `NflRecommendationInputBuilder::capture`, `ResearchPipeline::storedForecast` | Retain the forecast-provided qb_name beside qb_id/status in future captures. Existing missing names remain unknown; do not infer them from current game/roster data or rewrite snapshots. |
 
+## NFL feed and feature inventory
+
+[Source-to-storage-to-model inventory](nfl-feed-feature-inventory.md) now documents team/provider keys, local player versus GSIS QB identities, game mapping, actual QB selection, conditional features and frozen research inputs. Two local verifier fixes preserve existing behavior while accepting established ARZ/JAC aliases and rejecting an event ID changed before the locking read. Both regressions failed before correction; 70 focused checks/228 assertions passed in4.06seconds, formatting passed. No production access, push or deployment in this inventory step.
+
+Next focused item: schedule import ambiguity/collision and failure atomicity. Then review mixed QB namespace/source visibility and roster time scoping. Production coverage/freshness requires a separate read-only audit; code paths alone cannot certify it. No new tables, model settings or cleanup.
+
 ## Wider application review after the immediate NFL fixes
 
 | Item | Concrete output | Review boundary |

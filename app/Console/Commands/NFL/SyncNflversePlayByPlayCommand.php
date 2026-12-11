@@ -3,6 +3,7 @@
 namespace App\Console\Commands\NFL;
 
 use App\Models\NFL\Game;
+use App\Services\NFL\NflGameQuarterbackIdentitySync;
 use App\Services\ProviderData\ProviderSourceStorage;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -74,6 +75,10 @@ class SyncNflversePlayByPlayCommand extends Command
 
                 return self::FAILURE;
             }
+
+            $roles = app(NflGameQuarterbackIdentitySync::class)->syncStoredPlays($season, true);
+            $this->info(sprintf('Postgame QB roles: %d updated, %d source-held games.', $roles['changed_games'], $roles['unresolved_games']));
+            $this->info(sprintf('Unresolved QB roles: %d starting, %d finishing; %d conflicting starter sources.', $roles['unresolved_starting_roles'], $roles['unresolved_finishing_roles'], $roles['conflicting_starter_sources']));
 
             return self::SUCCESS;
         } catch (\Throwable $exception) {

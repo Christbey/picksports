@@ -96,6 +96,7 @@ final class GameSummaryMapper
             prediction: $prediction === null ? null : $this->prediction($prediction),
             completedAt: GameDateTimePresenter::serializeDateValue($game->getAttribute('completed_at')),
             updatedAt: GameDateTimePresenter::serializeDateValue($game->getAttribute('updated_at')),
+            quarterbackRoles: $game instanceof \App\Models\NFL\Game ? $game->quarterbackRoles() : null,
             startTimeProvenance: $game instanceof MlbGame ? MlbGameStart::status($game) : ($game instanceof Game ? CfbGameStart::status($game) : null),
             startsAt: $game instanceof MlbGame ? MlbGameStart::for($game)?->toIso8601String() : GameDateTimePresenter::startsAtForGame($context->slug, $game),
         );

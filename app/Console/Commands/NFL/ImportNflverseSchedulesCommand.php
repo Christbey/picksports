@@ -128,7 +128,8 @@ class ImportNflverseSchedulesCommand extends Command
                     // A blank schedule refresh must not erase a verified starter;
                     // existing identities require an explicit reviewed correction.
                     foreach (['home', 'away'] as $side) {
-                        if (filled($existing->{$side.'_qb_id'}) || filled($existing->{$side.'_qb_name'})) {
+                        if (data_get($existing->quarterback_identity_evidence, 'play_observations.version') === 1
+                            || filled($existing->{$side.'_qb_id'}) || filled($existing->{$side.'_qb_name'})) {
                             unset($attributes[$side.'_qb_id'], $attributes[$side.'_qb_name']);
 
                             continue;

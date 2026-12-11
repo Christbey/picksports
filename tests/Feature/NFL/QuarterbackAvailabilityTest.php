@@ -362,3 +362,41 @@ it('uses scoped experience through the historical prior-game QB selector too', f
     expect($context['qb_id'])->toBe($starter->id)->and($context['experience'])->toBe(2)
         ->and($context['projected_from_prior_game'])->toBeTrue()->and($context['prior_attempts'])->toBe(35);
 });
+
+it('does not let a target-game passing line bypass an IR exclusion', function () {
+    [$game, $starter, $backup] = qbAvailabilityFixture();
+    qbInjurySnapshot($game, [$starter->id => 'Injured Reserve']);
+    PlayerStat::create(['game_id' => $game->id, 'player_id' => $starter->id,
+        'team_id' => $game->home_team_id, 'passing_attempts' => 30, 'passing_yards' => 250]);
+    $context = (new ReflectionMethod(GeneratePredictionFromHistoricalElo::class, 'qbContextForGame'))
+        ->invoke(app(GeneratePredictionFromHistoricalElo::class), $game, $game->home_team_id);
+    expect($context['qb_id'])->toBe($backup->id)
+        ->and($context['availability_exclusions'][0]['status'])->toBe('Injured Reserve');
+});
+
+it('does not let a target-game nflverse passing line bypass an IR exclusion', function () {
+    [$game, $starter, $backup] = qbAvailabilityFixture();
+    qbInjurySnapshot($game, [$starter->id => 'Injured Reserve']);
+    DB::table('nflverse_weekly_player_stats')->insert(['nflverse_weekly_stat_key' => 'ir-bypass-test',
+        'nfl_game_id' => $game->id, 'season' => 2026, 'week' => 2, 'team' => 'SEA',
+        'player_id' => '00-0000701', 'player_display_name' => $starter->full_name, 'passing_attempts' => 30]);
+    $context = (new ReflectionMethod(GeneratePredictionFromHistoricalElo::class, 'qbContextForGame'))
+        ->invoke(app(GeneratePredictionFromHistoricalElo::class), $game, $game->home_team_id);
+    expect($context['qb_id'])->toBe($backup->id);
+});
+
+it('respects IR for a stored GSIS forecast without guessing a missing quarterback name', function () {
+    [$game, $starter] = qbAvailabilityFixture();
+    qbInjurySnapshot($game, [$starter->id => 'Injured Reserve']);
+    DB::table('nflverse_rosters')->insert(['nflverse_roster_key' => 'gsis-availability-link', 'season' => 2026,
+        'team_id' => $game->home_team_id, 'team' => 'SEA', 'gsis_id' => '00-0000701', 'espn_id' => $starter->espn_id]);
+    $metadata = ['qb_form' => ['home' => ['qb_id' => '00-0000701', 'qb_id_namespace' => 'gsis']]];
+    $service = app(QuarterbackAvailability::class);
+    $result = $service->forecastDesignations($game, $metadata);
+    expect($result['home']['unavailable'])->toBeTrue()
+        ->and($result['home']['player_id'])->toBe('00-0000701')
+        ->and($result['home']['projected_player'])->toBeNull()
+        ->and($service->forecastHolds($result))->toContain('home_starting_qb_unavailable_in_forecast');
+    DB::table('nflverse_rosters')->update(['season' => 2027]);
+    expect($service->forecastDesignations($game, $metadata)['home']['unavailable'])->toBeFalse();
+});

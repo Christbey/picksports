@@ -742,3 +742,8 @@ NFL prop date options and single-date filters use the same strict current clock 
 
 
 Embedded active injury observations on player detail and NFL game-page team payloads expose `source_updated_at: null`, `source_updated_at_raw` (exact stored legacy text or null), and `source_clock_status: unverified_storage_clock`. These rows lack a qualified observation clock; local `updated_at` is a record mutation time, not a successful provider refresh. Clinical injury/return DATE values remain calendar dates. Empty or unloaded injury coverage does not establish a fresh report. No legacy timestamp conversion or backfill is performed.
+
+
+### NFL observed quarterback roles
+
+NFL game payloads can include `quarterback_roles.home` and `.away`, populated from the existing postgame evidence JSON. Each side separates `starting`, `finishing`, `first_observed`, `last_observed`, status fields, source conflicts and retained prior listed identity. Missing or unproved roles are null. This is postgame source evidence, not a projected lineup or a confirmation of what was known pregame. Both model-backed and summary-backed responses use the same contract; other sports omit the optional field. See [QB identity and availability flow](operations/nfl-quarterback-identity-flow.md). This describes the local candidate, not a completed production rollout.

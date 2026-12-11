@@ -15053,6 +15053,27 @@
                             "null"
                         ]
                     },
+                    "quarterback_roles": {
+                        "type": "object",
+                        "description": "NFL only: postgame observed QB roles; unresolved roles remain null and never establish pregame knowledge.",
+                        "properties": {
+                            "home": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "additionalProperties": true
+                            },
+                            "away": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "additionalProperties": true
+                            }
+                        },
+                        "additionalProperties": false
+                    },
                     "matchup_context": {
                         "type": [
                             "object",

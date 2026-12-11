@@ -79,6 +79,13 @@ class Game extends Model
         ];
     }
 
+    /** Source observations, not pregame projections or a passing-volume heuristic. */
+    public function quarterbackRoles(): array
+    {
+        return ['home' => data_get($this->quarterback_identity_evidence, 'play_observations.home'),
+            'away' => data_get($this->quarterback_identity_evidence, 'play_observations.away')];
+    }
+
     public function homeTeam(): BelongsTo
     {
         return $this->belongsTo(Team::class, 'home_team_id');

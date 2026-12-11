@@ -15,6 +15,8 @@ NFL follow-up: [Eighth-day schedule coverage and pregame recovery](operations/nf
 
 Local work: [Data-confidence repair plan](operations/local-data-confidence-plan.md) — current local fixes, remaining investigations and user review points.
 
+NFL QB contract: [Starter, finisher and injury flow](operations/nfl-quarterback-identity-flow.md).
+
 NFL identity review: [Feed and feature inventory](operations/nfl-feed-feature-inventory.md) — source keys, storage, actual model use and remaining review gaps.
 
 ## Operating contracts

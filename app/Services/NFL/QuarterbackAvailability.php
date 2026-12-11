@@ -109,9 +109,17 @@ class QuarterbackAvailability
             $qb = data_get($metadata, 'qb_form.'.$side) ?? data_get($metadata, 'game_depth_charts.'.$side, []);
             $playerId = $qb['qb_id'] ?? null;
             $player = $qb['qb_name'] ?? null;
+            $availabilityPlayerId = $playerId;
+            if (is_string($playerId) && preg_match('/\A00-[0-9]{7}\z/', $playerId)) {
+                $matches = DB::table('nflverse_rosters as roster')
+                    ->join('nfl_players as player', 'player.espn_id', '=', 'roster.espn_id')
+                    ->where('roster.gsis_id', $playerId)->where('roster.season', $game->season)
+                    ->where('roster.team_id', $teamId)->distinct()->limit(2)->pluck('player.id');
+                $availabilityPlayerId = $matches->count() === 1 ? $matches->first() : null;
+            }
             $designation = $playerId || $player
                 ? collect($this->designationsForGame($game, (int) $teamId, $availability))
-                    ->first(fn ($row) => $this->excludes([$row], $playerId, $player))
+                    ->first(fn ($row) => $this->excludes([$row], $availabilityPlayerId, $player))
                 : null;
 
             return [

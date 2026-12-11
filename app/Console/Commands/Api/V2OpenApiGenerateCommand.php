@@ -1986,7 +1986,7 @@ class V2OpenApiGenerateCommand extends Command
             ],
             'SportGame' => [
                 'type' => 'object',
-                'required' => array_keys($sportGameProperties),
+                'required' => array_values(array_diff(array_keys($sportGameProperties), ['quarterback_roles'])),
                 'properties' => $sportGameProperties,
                 'additionalProperties' => false,
             ],
@@ -2091,6 +2091,7 @@ class V2OpenApiGenerateCommand extends Command
             'home_seed' => $nullableInteger,
             'away_seed' => $nullableInteger,
             'play_in_target_seed' => $nullableInteger,
+            'quarterback_roles' => ['type' => 'object', 'description' => 'NFL only: postgame observed QB roles; unresolved roles remain null and never establish pregame knowledge.', 'properties' => ['home' => $nullableObject, 'away' => $nullableObject], 'additionalProperties' => false],
             'matchup_context' => $nullableObject,
             'home_team' => $nullableObject,
             'away_team' => $nullableObject,

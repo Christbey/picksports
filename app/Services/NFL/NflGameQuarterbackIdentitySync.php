@@ -55,6 +55,9 @@ class NflGameQuarterbackIdentitySync
                 if ((string) $locked->espn_event_id !== (string) $row['espn'] || ! $this->matchesFinalGame($locked, $row)) {
                     return ['game_id' => $game->id, 'status' => 'game_changed_during_repair'];
                 }
+                if (data_get($locked->quarterback_identity_evidence, 'play_observations.version') === 1) {
+                    return ['game_id' => $game->id, 'status' => 'unchanged', 'reason' => 'stored_play_roles_preserved'];
+                }
                 $updates = [];
                 $evidence = $locked->quarterback_identity_evidence ?? [];
                 foreach (['home', 'away'] as $side) {
@@ -93,6 +96,141 @@ class NflGameQuarterbackIdentitySync
         }
 
         return $report;
+    }
+
+    /** Persist postgame roles only; this evidence must never select a pregame QB. */
+    public function syncStoredPlays(int $season, bool $apply = false, ?int $gameId = null): array
+    {
+        $report = ['season' => $season, 'apply' => $apply, 'games' => [], 'changed_games' => 0, 'unresolved_games' => 0,
+            'unresolved_starting_roles' => 0, 'unresolved_finishing_roles' => 0, 'conflicting_starter_sources' => 0];
+        $ids = Game::query()->where('season', $season)->where('status', 'STATUS_FINAL')->whereIn('season_type', ['2', 'regular', 'REG', '3', 'postseason', 'POST'])
+            ->when($gameId !== null, fn ($q) => $q->whereKey($gameId))->orderBy('id')->pluck('id');
+        if ($gameId !== null && $ids->isEmpty()) {
+            return [...$report, 'unresolved_games' => 1, 'games' => [['game_id' => $gameId, 'status' => 'held', 'reason' => 'not_an_eligible_final_game']]];
+        }
+        foreach ($ids as $id) {
+            $result = DB::transaction(function () use ($id, $apply) {
+                $game = Game::with(['homeTeam', 'awayTeam'])->when($apply, fn ($q) => $q->lockForUpdate())->findOrFail($id);
+                $roles = $this->storedPlayRoles($game);
+                if (($roles['status'] ?? null) === 'held') {
+                    return ['game_id' => $id, ...$roles];
+                }
+                $evidence = $game->quarterback_identity_evidence ?? [];
+                $previous = $evidence['play_observations'] ?? [];
+                $updates = [];
+                foreach (['home', 'away'] as $side) {
+                    // Preserve the original listed identity and its source before any correction.
+                    $roles[$side]['prior_listed_starter'] = $previous[$side]['prior_listed_starter'] ?? [
+                        'qb_id' => $game->{$side.'_qb_id'}, 'qb_name' => $game->{$side.'_qb_name'},
+                        'evidence' => $evidence[$side] ?? null,
+                    ];
+                    if ($roles[$side]['starting'] !== null || $roles[$side]['starter_conflict']) {
+                        $updates[$side.'_qb_id'] = $roles[$side]['starting']['qb_id'] ?? null;
+                        $updates[$side.'_qb_name'] = $roles[$side]['starting']['qb_name'] ?? null;
+                        $evidence[$side] = [
+                            'status' => $roles[$side]['starting'] !== null ? $roles[$side]['starting_status'] : 'unresolved_conflicting_sources',
+                            'provider' => 'nflverse_pbp', 'pregame_observed' => false,
+                            'qb_id' => $updates[$side.'_qb_id'], 'qb_name' => $updates[$side.'_qb_name'],
+                            'source_game_id' => $roles['source_game_id'], 'source_fingerprint' => $roles['source_fingerprint'],
+                            'play_row_id' => $roles[$side]['starting']['play_row_id'] ?? null,
+                        ];
+                    }
+                }
+                $evidence['play_observations'] = $roles;
+                $game->fill([...$updates, 'quarterback_identity_evidence' => $evidence]);
+                $changed = $game->isDirty();
+                if ($apply && $changed) {
+                    $game->save();
+                }
+
+                return ['game_id' => $id, 'status' => $changed ? ($apply ? 'updated' : 'would_update') : 'unchanged', 'roles' => $roles];
+            });
+            $report['games'][] = $result;
+            $report['changed_games'] += (int) in_array($result['status'], ['updated', 'would_update'], true);
+            $report['unresolved_games'] += (int) ($result['status'] === 'held');
+            foreach (['home', 'away'] as $side) {
+                $report['unresolved_starting_roles'] += (int) (data_get($result, 'roles.'.$side.'.starting') === null);
+                $report['unresolved_finishing_roles'] += (int) (data_get($result, 'roles.'.$side.'.finishing') === null);
+                $report['conflicting_starter_sources'] += (int) data_get($result, 'roles.'.$side.'.starter_conflict', false);
+            }
+        }
+
+        return $report;
+    }
+
+    private function storedPlayRoles(Game $game): array
+    {
+        $held = ['status' => 'held', 'reason' => 'incomplete_or_mismatched_play_evidence'];
+        if ($game->status !== 'STATUS_FINAL' || $game->home_score === null || $game->away_score === null) {
+            return $held;
+        }
+        $plays = DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->limit(1001)->get([
+            'id', 'play_id', 'nflverse_game_id', 'season', 'week', 'season_type', 'home_team', 'away_team',
+            'possession_team_id', 'possession_team', 'quarter', 'down', 'game_seconds_remaining', 'play_type',
+            'passer_player_id', 'rusher_player_id',
+        ]);
+        $terminal = DB::table('nfl_plays')->where('game_id', $game->id)->orderByDesc('sequence_number')->first(['period', 'home_score', 'away_score']);
+        $regular = in_array((string) $game->season_type, ['2', 'regular', 'REG'], true);
+        if ($plays->isEmpty() || $plays->count() > 1000 || $plays->pluck('nflverse_game_id')->unique()->count() !== 1
+            || $plays->whereNotNull('game_seconds_remaining')->isEmpty()
+            || (float) $plays->min('game_seconds_remaining') !== 0.0
+            || (int) $plays->min('quarter') !== 1 || (int) $plays->max('quarter') < 4
+            || ! $terminal || (int) $terminal->period < 4
+            || $terminal->home_score === null || $terminal->away_score === null
+            || (int) $terminal->home_score !== (int) $game->home_score || (int) $terminal->away_score !== (int) $game->away_score
+            || $plays->contains(fn ($p) => ! preg_match('/\A[0-9]{1,9}\z/', (string) $p->play_id)
+                || (int) $p->season !== (int) $game->season
+                || ($p->possession_team_id !== null && ! in_array((int) $p->possession_team_id, [(int) $game->home_team_id, (int) $game->away_team_id], true))
+                || ($p->possession_team_id !== null && $this->team((string) $p->possession_team) !== $this->team((string) ((int) $p->possession_team_id === (int) $game->home_team_id ? $game->homeTeam?->abbreviation : $game->awayTeam?->abbreviation))) || ($regular && (int) $p->week !== (int) $game->week)
+                || ($regular ? ! in_array($p->season_type, ['REG', 'regular', '2'], true) : ! in_array($p->season_type, ['POST', 'postseason', '3'], true))
+                || $this->team((string) $p->home_team) !== $this->team((string) $game->homeTeam?->abbreviation)
+                || $this->team((string) $p->away_team) !== $this->team((string) $game->awayTeam?->abbreviation)
+                || (filled($game->nflverse_game_id) && $p->nflverse_game_id !== $game->nflverse_game_id))) {
+            return $held;
+        }
+        if ($plays->pluck('play_id')->unique()->count() !== $plays->count()
+            || $plays->sortBy(fn ($p) => (int) $p->play_id)->pluck('quarter')->filter()->values()->all() !== $plays->sortBy('quarter')->pluck('quarter')->filter()->values()->all()) {
+            return $held;
+        }
+        $roles = ['version' => 1, 'provider' => 'nflverse_pbp', 'pregame_observed' => false,
+            'source_game_id' => $plays->first()->nflverse_game_id,
+            'source_fingerprint' => hash('sha256', json_encode($plays->sortBy('id')->values()->all(), JSON_THROW_ON_ERROR))];
+        foreach (['home', 'away'] as $side) {
+            $team = $this->team((string) $game->{$side.'Team'}?->abbreviation);
+            $rosters = DB::table('nflverse_rosters')->where('season', $game->season)->where('position', 'QB')->get()
+                ->filter(fn ($r) => $this->team((string) $r->team) === $team)->groupBy('gsis_id');
+            $offense = $plays->where('possession_team_id', $game->{$side.'_team_id'})
+                ->filter(fn ($p) => $p->down !== null && in_array($p->play_type, ['pass', 'run', 'qb_kneel', 'qb_spike'], true))
+                ->sortBy(fn ($p) => (int) $p->play_id)->values();
+            if ($offense->count() < 30 || (int) $offense->first()->quarter !== 1 || (int) $offense->last()->quarter < 4) {
+                return $held;
+            }
+            $observations = $offense->map(function ($play) use ($rosters) {
+                $id = $play->passer_player_id ?: $play->rusher_player_id;
+                $matches = $rosters->get($id);
+                if (! $matches || $matches->count() !== 1 || blank($matches->first()->full_name)) {
+                    return null;
+                }
+
+                return ['qb_id' => $id, 'qb_id_namespace' => 'gsis', 'qb_name' => $matches->first()->full_name,
+                    'play_row_id' => $play->id, 'play_id' => $play->play_id, 'quarter' => $play->quarter];
+            });
+            $first = $observations->filter()->first();
+            $last = $observations->filter()->last();
+            $opening = $observations->first();
+            $closing = $observations->last();
+            $listed = (string) $game->{$side.'_qb_id'};
+            $prior = data_get($game->quarterback_identity_evidence, 'play_observations.'.$side.'.prior_listed_starter.qb_id');
+            $listed = $prior !== null ? (string) $prior : $listed;
+            $conflict = $first !== null && $listed !== '' && $first['qb_id'] !== $listed;
+            $starting = $opening ?? ($first !== null && $first['qb_id'] === $listed ? $first : null);
+            $roles[$side] = ['starting' => $starting, 'starting_status' => $opening !== null ? 'observed_opening_qb_action' : ($starting !== null ? 'listed_corroborated_by_participation' : 'unresolved'),
+                'finishing' => $closing, 'finishing_status' => $closing !== null ? 'observed_terminal_qb_action' : 'unresolved',
+                'first_observed' => $first, 'last_observed' => $last, 'starter_conflict' => $conflict,
+                'participants' => $observations->filter()->unique('qb_id')->values()->all()];
+        }
+
+        return $roles;
     }
 
     public function matchesFinalGame(Game $game, array $row): bool

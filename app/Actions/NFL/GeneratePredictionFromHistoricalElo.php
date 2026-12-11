@@ -3707,9 +3707,15 @@ class GeneratePredictionFromHistoricalElo
             ->orderByDesc('passing_yards')
             ->first();
 
+        $availability = app(QuarterbackAvailability::class);
+        $unavailable = $availability->forGame($game, $teamId, $this->researchAvailability);
+        if ($qbStat && $availability->excludes($unavailable, $qbStat->player_id, $qbStat->player?->full_name)) {
+            $qbStat = null;
+        }
+
         if (! $qbStat) {
             $nflverseGameQb = $this->nflverseQbContextFromGameStat($game, $teamId);
-            if ($nflverseGameQb !== null) {
+            if ($nflverseGameQb !== null && ! $availability->excludes($unavailable, null, $nflverseGameQb['qb_name'] ?? null)) {
                 return $nflverseGameQb;
             }
 

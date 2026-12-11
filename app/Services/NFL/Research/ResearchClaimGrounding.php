@@ -233,13 +233,33 @@ class ResearchClaimGrounding
         }
         $projected = $row['projected_player'] ?? null;
         $reported = $row['reported_player'] ?? null;
-        $qb = collect(data_get($input, 'analysis_context.quarterbacks', []))
-            ->first(fn ($qb) => $projected && $this->text($qb['projected_player'] ?? '') === $this->text($projected));
+        $quarterbacks = collect(data_get($input, 'analysis_context.quarterbacks', []));
+        $side = $quarterbacks->search(fn ($qb) => $projected && $this->text($qb['projected_player'] ?? '') === $this->text($projected));
+        $qb = $side === false ? null : $quarterbacks->get($side);
         $injured = collect($input['synced_injuries'] ?? [])->contains(fn ($injury) => ! empty($qb['player_id'])
             && (string) ($injury['player_id'] ?? '') === (string) $qb['player_id']);
         $unavailable = collect($input['verified_availability'] ?? [])->contains(fn ($fact) => ! empty($qb['player_id'])
             && (string) ($fact['player_id'] ?? '') === (string) $qb['player_id'] && ($fact['status'] ?? null) === 'Out');
-        if (! $injured && ! $unavailable && $qb !== null && ($row['concern_type'] ?? null) === 'routine_confirmation'
+        // A projected name or unconfirmed-identity flag alone cannot establish a personnel change.
+        // Require explicit availability inputs; historical or incomplete packets retain their holds.
+        $identityOnly = ($row['reason_code'] ?? null) === 'model_input_conflict'
+            && ($row['evidence_kind'] ?? null) === 'application'
+            && in_array($row['concern_type'] ?? null, ['starter_change', 'other'], true)
+            && in_array($side, ['home', 'away'], true)
+            && in_array($row['evidence_reference'] ?? null, [
+                "analysis_context.quarterbacks.{$side}.identity_status",
+                "analysis_context.quarterbacks.{$side}.projected_player",
+            ], true)
+            && ! empty($qb['player_id'])
+            && ($qb['identity_status'] ?? null) === 'projected_not_confirmed_starter'
+            && ($qb['unavailable'] ?? null) === false
+            && array_key_exists('designation', $qb) && $qb['designation'] === null
+            && is_array($input['synced_injuries'] ?? null) && is_array($input['verified_availability'] ?? null)
+            && ! collect($input['synced_injuries'])->contains(fn ($injury) => $this->text((string) ($injury['player_name'] ?? '')) === $this->text($projected))
+            && ! collect($input['verified_availability'])->contains(fn ($fact) => ((string) ($fact['player_id'] ?? '') === (string) $qb['player_id']
+                || $this->text((string) ($fact['player_name'] ?? '')) === $this->text($projected))
+                && $this->text((string) ($fact['status'] ?? '')) !== 'available');
+        if (! $injured && ! $unavailable && $qb !== null && (($row['concern_type'] ?? null) === 'routine_confirmation' || $identityOnly)
             && (! $reported || $this->text($projected) === $this->text($reported))) {
             $row['reason_code'] = 'routine_starter_confirmation';
         }

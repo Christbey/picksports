@@ -50,3 +50,10 @@ unchanged; deployment is not evidence of a successful new research generation.
 ### Readiness versus successful execution
 
 A successful queue heartbeat establishes that a command ran; it does not certify research or betting readiness. Readiness coverage counts fresh, cited **ready** reports with linked revisions and reports partial/insufficient coverage separately. For example, all15 games can have fresh cited reports while only1 has ready coverage and14 remain partial. Inspect `partial_game_ids` and stored `analysis_quality.grounding_diagnostics` before proposing a retry. Unmatched excerpts are rejected; documented material uncertainty can also keep an otherwise grounded report partial. Neither should be represented as missing/stale research, nor should fresh partial research be promoted to ready. The readiness command remains read-only.
+
+
+### Routine quarterback confirmation: narrow normalization
+
+The existing regular-season/postseason normalizer can classify an application-only `model_input_conflict` as routine confirmation when its sole reference is the matched quarterback's `projected_player` or `identity_status`, the identity is `projected_not_confirmed_starter`, and no different reported starter exists. This additionally requires a known player ID, explicit `unavailable=false`, a present null designation, and supplied injury/verified-availability collections without a matching concern. A name-only injury match also prevents the new normalization. For example, citing the current projected name with no alternative is not evidence that the forecast uses the wrong starter.
+
+This path does not clear preseason participation, injury concerns, different players, other-side/other-field references, unknown players, incomplete availability inputs or ungrounded questions. It leaves document-backed classifications on their existing path. Existing reports are not rewritten or promoted, and quoted evidence must still pass the unchanged exact-document checks. This change alone cannot establish research readiness.

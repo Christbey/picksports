@@ -99,6 +99,48 @@ it('distinguishes confirming the same starter from injury or a different starter
     'conflicting report despite routine label' => ['routine_confirmation', 'Other Quarterback', true],
 ]);
 
+it('does not turn a bare unconfirmed starter reference into a personnel conflict', function (string $reference, string $case) {
+    $input = groundedResearchInput();
+    $input['analysis_context']['quarterbacks']['away'] = ['player_id' => 42, 'projected_player' => 'Jordan Love',
+        'identity_status' => 'projected_not_confirmed_starter', 'designation' => null, 'unavailable' => false];
+    $input['synced_injuries'] = $input['verified_availability'] = [];
+    $row = ['claim' => 'The projected starter has not been officially confirmed.', 'evidence_kind' => 'application',
+        'evidence_reference' => $reference, 'document_id' => null, 'evidence_excerpt' => null, 'source_url' => '',
+        'reason_code' => 'model_input_conflict', 'scope' => 'game', 'blocking' => false,
+        'concern_type' => 'starter_change', 'projected_player' => 'Jordan Love', 'reported_player' => null];
+
+    match ($case) {
+        'different starter' => $row['reported_player'] = 'Other Quarterback',
+        'injury concern' => $row['concern_type'] = 'injury',
+        'preseason' => $input['season_type'] = 1,
+        'active injury' => $input['synced_injuries'] = [['player_id' => 42, 'status' => 'Questionable']],
+        'verified injury' => $input['verified_availability'] = [['player_id' => 42, 'status' => 'Questionable']],
+        'named injury' => $input['synced_injuries'] = [['player_id' => null, 'player_name' => 'Jordan Love', 'status' => 'Questionable']],
+        'named verified injury' => $input['verified_availability'] = [['player_id' => null, 'player_name' => 'Jordan Love', 'status' => 'Questionable']],
+        'unavailable' => $input['analysis_context']['quarterbacks']['away']['unavailable'] = true,
+        'designation' => $input['analysis_context']['quarterbacks']['away']['designation'] = 'questionable',
+        'unknown player' => $input['analysis_context']['quarterbacks']['away']['player_id'] = null,
+        'wrong player' => $row['projected_player'] = 'Other Quarterback',
+        'wrong side' => $input['analysis_context']['quarterbacks']['home'] = ['projected_player' => 'Other Quarterback'],
+        default => null,
+    };
+    if ($case === 'missing availability') {
+        unset($input['verified_availability']);
+    }
+    $result = app(ResearchClaimGrounding::class)->apply(['decision_research' => ['unresolved' => [$row]]], $input);
+    $item = app(ResearchUncertaintyPolicy::class)->normalize($result['decision_research']['unresolved'][0]);
+
+    expect($item['reason_code'])->toBe($case === 'clear' ? 'routine_starter_confirmation' : 'model_input_conflict')
+        ->and($item['blocking'])->toBe($case !== 'clear');
+})->with([
+    'unconfirmed identity' => ['analysis_context.quarterbacks.away.identity_status', 'clear'],
+    'projected player' => ['analysis_context.quarterbacks.away.projected_player', 'clear'],
+    ...collect(['different starter', 'injury concern', 'preseason', 'active injury', 'verified injury', 'named injury', 'named verified injury', 'unavailable', 'designation', 'unknown player', 'wrong player', 'missing availability'])
+        ->mapWithKeys(fn ($case) => [$case => ['analysis_context.quarterbacks.away.identity_status', $case]])->all(),
+    'other reference' => ['analysis_context.final_forecast.predicted_spread', 'other reference'],
+    'wrong side' => ['analysis_context.quarterbacks.home.projected_player', 'wrong side'],
+]);
+
 it('does not reinterpret an ungrounded quarterback conflict or preseason participation', function () {
     foreach ([[2, 'fabricated passage'], [1, 'Jordan Love will start Sunday.']] as [$seasonType, $excerpt]) {
         $row = [...groundedResearchClaim(), 'evidence_excerpt' => $excerpt, 'reason_code' => 'model_input_conflict', 'scope' => 'game', 'blocking' => true,

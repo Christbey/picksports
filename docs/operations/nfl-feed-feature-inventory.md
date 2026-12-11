@@ -96,11 +96,11 @@ These are deterministic synthetic cases, not claims about particular production 
 | --- | --- | --- | --- |
 | Forecast:2026 SEA; same GSIS exists only in2027 SEA with `years_exp=8` | Latest roster fallback supplies8 and `elite_veteran` | Experience is null; with no prior games, bucket is `unknown_limited_starter` | Removes future-season evidence from the experience adjustment. Does not remove the selected QB or fabricate a replacement. |
 | Forecast:2026 SEA; only2025 SEA or2026 ARI roster exists | Same fallback supplies another season/team's experience | Unknown; source-supplied QB name survives | Stale experience or another team's roster is not treated as the requested roster. |
-| Forecast:2026 SEA; matching2026 SEA roster has8years | Uses8 / `elite_veteran` | Same | Valid same-season/team coverage remains usable. |
+| Forecast:2026 SEA; matching2026 SEA roster has8years | Uses8 / `elite_veteran` | Uses8; now labeled `long_tenured` | Valid same-season/team coverage remains usable. |
 | Local player123 versus GSIS `00-0000123` | Existing availability matcher already keeps string identities distinct | Still distinct; new contexts explicitly name their namespace | No evidence of a numeric-ID collision was reproduced in this path. Matching-name injury evidence still applies. |
 | New frozen forecast: away GSIS `00-0000702` with nflverse source | ID/name/status retained, source discarded | ID/name/status plus supplied namespace/source/prior_source retained | Stored research can retain what kind of ID the calculator supplied; no current-roster lookup or historical rewrite is needed. |
 
-The actual numerical path is `qbContextForGame` → selected source-specific context → `applyQbFormBlend`. The blend checks identities and prior attempts, then combines QB production with experience-score difference. Existing experience scores include `elite_veteran=0.75` and unknown=0; their difference is multiplied by configured experience weight and effective blend weight, subject to existing caps. This explains why the roster bug can affect a forecast; it does not establish a universal points change or a production pick reversal. No weight, threshold, model setting or calibration corpus changed.
+The actual numerical path is `qbContextForGame` → selected source-specific context → `applyQbFormBlend`. The blend checks identities and prior attempts, then combines QB production with experience-score difference. The tenure score remains0.75 (`long_tenured`, formerly `elite_veteran`) and unknown=0; their difference is multiplied by configured experience weight and effective blend weight, subject to existing caps. This explains why the roster bug can affect a forecast; it does not establish a universal points change or a production pick reversal. No weight, threshold, model setting or calibration corpus changed.
 
 New ESPN stat/depth/prior-game contexts label IDs `nfl_players.id`; nflverse contexts label them `gsis`. Frozen capture preserves those labels and existing source fields when supplied. It does not invent provenance for older snapshots. The stored-reader checks verify that captured contexts survive intact and numeric outputs/settings remain unchanged by metadata preservation.
 
@@ -113,7 +113,30 @@ The repair removes the fallback rather than adding an inferred experience calcul
 Known limits remain visible:
 
 - The roster table is season-scoped and mutable, without a source observation timestamp suitable for reconstructing exact pregame roster knowledge. Matching season/team avoids the reproduced fallback, but is not a full point-in-time guarantee.
-- ESPN QB contexts read the current player `experience` attribute. Historical experience remains a distinct temporal limitation; no unsupported age/season subtraction or name-based cross-provider mapping was introduced here.
+- Historical ESPN contexts now use an exact athlete-ID/season/team roster match or unknown, as detailed below. Future-game contexts retain the existing current-player experience path; neither source proves elite ability or starter certainty.
 - No production audit or full-slate counterfactual was run, so affected-player counts, freshness and numerical changes remain unmeasured. Existing reports and immutable snapshots were not rewritten.
 
 This step completes the identified mixed-ID hand-off and cross-season/team fallback repairs locally. User review should focus on the conservative missing-experience behavior and the remaining historical-time limits before expanding the scope or releasing.
+
+
+## Historical ESPN experience repair and tenure wording
+
+The historical selector already respects pregame QB identity snapshots/prior games, but its experience value came from the mutable current `nfl_players.experience` field. The production-base read is traceable to `809a60f9` (May21,2026). It predates this local repair stack; earlier identity/snapshot fixes did not fix this attribute.
+
+All three ESPN context builders now call `espnQbExperience`: target stat, depth snapshot and prior-game fallback. A non-final target with a known future kickoff retains the current-player behavior. Final, elapsed-kickoff or unknown-clock targets use the existing `nflverse_rosters` data, requiring exactly one row matching the selected player's ESPN athlete ID, target season and normalized target team. No name matching, inferred GSIS mapping, season subtraction or new history table is used. Missing/ambiguous matches or missing experience return unknown. QB identity, prior production and injury guards are retained.
+
+| Synthetic review case | Before | After |
+| --- | --- | --- |
+| Historical2026SEA; current player experience8; exact athlete/2026/SEA roster experience2 | Uses8 and `elite_veteran` | Uses2 and `developing` |
+| Same historical case; today's player row changes8→15 | Historical context depends on the current value | Entire checked QB context stays identical and uses2 |
+| No matching roster; future-season roster, wrong-team roster, same-name/different-athlete roster or multiple exact-ID rows | Uses current player experience8 | Unknown; no unsupported replacement or elite label |
+| Historical prior-game fallback with35prior attempts and exact roster experience2 | Uses current experience8 | Uses2; selected local player and35attempts retained |
+| Valid8years of experience | Bucket calls the QB `elite_veteran` regardless of ability | New bucket is `long_tenured`; numerical score remains0.75 |
+
+The last row addresses the user's Seattle example without claiming a verified Darnold/Lock starter timeline. League tenure, current production, starter certainty and switching between starters are different facts. Eight years alone does not establish elite play. This change does not rate either named player or confirm who starts; actual stored game/availability evidence must support those conclusions.
+
+`qbExperienceBucket` emits `long_tenured` from8years onward. `qbExperienceScore` and reason selection retain legacy `elite_veteran` compatibility; existing snapshots are unchanged. The existing reason-code key `elite_qb_vs_weak_secondary` remains for signal/config compatibility, with its existing honest catalog label “Veteran QB Passing Profile; Opponent Secondary Not Measured.” It is not evidence that a QB is elite or that this path measured the secondary. No signal rule, coefficient or threshold is retuned. In particular, the existing tenure premium is preserved, not validated by the wording repair; whether it is justified is a separate model question for review.
+
+Seven initial cases failed before repair (six historical scope cases and tenure wording). Focused availability, research-pipeline, full owning calculation module, canonical capture and stored-reader checks: **153passed/626assertions in8.19seconds**; Pint and whitespace passed. A historical rookie-trend fixture now supplies explicit2025athlete/team roster evidence instead of relying on a current mutable player attribute. The linked worktree test supplied its actual base revision through `SOURCE_VERSION` for the existing model-run provenance assertion; that environment value is not a clean-candidate release claim. One new prior-game fixture was corrected to include its required away team before final validation.
+
+Remaining limits: season rosters remain mutable and are not full timestamped pregame observation history; production roster coverage/affected counts and forecast deltas have not been measured. Historical missing experience can change existing numerical adjustments or eligibility reasons to the unknown path; no claim of unchanged historical predictions is made. Current/future player experience semantics and the tenure premium still require evaluation if the user chooses a model change. No production access, push, deployment, schema addition or database cleanup occurred.

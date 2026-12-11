@@ -3618,6 +3618,32 @@ class GeneratePredictionFromHistoricalElo
         ][$team] ?? $team;
     }
 
+    protected function espnQbExperience(?Player $player, Game $game, int $teamId): ?int
+    {
+        if ($player === null) {
+            return null;
+        }
+        $kickoff = $this->gameKickoffAt($game);
+        if ((string) $game->status !== 'STATUS_FINAL' && $kickoff?->gt(now()) === true) {
+            return is_numeric($player->experience) ? (int) $player->experience : null;
+        }
+
+        // The mutable player row has no season-specific experience observation.
+        // Cross-provider linkage must be an exact athlete ID, never a name/GSIS cast.
+        $team = $this->teamAbbreviationForId($game, $teamId);
+        if (blank($player->espn_id) || $team === null) {
+            return null;
+        }
+        $rows = DB::table('nflverse_rosters')
+            ->where('espn_id', (string) $player->espn_id)
+            ->where('season', (int) $game->season)
+            ->where('team', $team)
+            ->limit(2)->get();
+
+        return $rows->count() === 1 && is_numeric($rows->first()->years_exp)
+            ? (int) $rows->first()->years_exp : null;
+    }
+
     protected function nflverseRosterRow(string $gsisId, int $season, ?string $team = null): ?object
     {
         $query = DB::table('nflverse_rosters')
@@ -3705,7 +3731,7 @@ class GeneratePredictionFromHistoricalElo
 
         $prior = $this->priorQbStats((int) $qbStat->player_id, $teamId, $game);
         $score = $this->qbScore($prior);
-        $experience = is_numeric($qbStat->player?->experience ?? null) ? (int) $qbStat->player->experience : null;
+        $experience = $this->espnQbExperience($qbStat->player, $game, $teamId);
 
         return [
             'qb_id' => (int) $qbStat->player_id,
@@ -3790,7 +3816,7 @@ class GeneratePredictionFromHistoricalElo
 
         $prior = $this->priorQbStats((int) $entry->player_id, $teamId, $game);
         $score = $this->qbScore($prior);
-        $experience = is_numeric($entry->player?->experience ?? null) ? (int) $entry->player->experience : null;
+        $experience = $this->espnQbExperience($entry->player, $game, $teamId);
 
         return [
             'qb_id' => (int) $entry->player_id,
@@ -3861,7 +3887,7 @@ class GeneratePredictionFromHistoricalElo
 
         $prior = $this->priorQbStats((int) $qbStat->player_id, $teamId, $game);
         $score = $this->qbScore($prior);
-        $experience = is_numeric($qbStat->player?->experience ?? null) ? (int) $qbStat->player->experience : null;
+        $experience = $this->espnQbExperience($qbStat->player, $game, $teamId);
 
         return [
             'qb_id' => (int) $qbStat->player_id,
@@ -4194,7 +4220,7 @@ class GeneratePredictionFromHistoricalElo
         return match (true) {
             $experience <= 0 => 'rookie',
             $experience === 1 => 'first_year_starter',
-            $experience >= 8 => 'elite_veteran',
+            $experience >= 8 => 'long_tenured',
             $experience >= 3 => 'veteran',
             default => 'developing',
         };
@@ -4207,7 +4233,7 @@ class GeneratePredictionFromHistoricalElo
             'first_year_starter' => -0.45,
             'developing' => -0.15,
             'veteran' => 0.35,
-            'elite_veteran' => 0.75,
+            'long_tenured', 'elite_veteran' => 0.75,
             default => 0.0,
         };
     }
@@ -4785,7 +4811,7 @@ class GeneratePredictionFromHistoricalElo
             if (in_array($bucket, ['rookie', 'first_year_starter'], true) && $pressureEdge >= 0.13) {
                 $codes[] = 'rookie_qb_vs_pressure_defense';
             }
-            if ($bucket === 'elite_veteran' && $ypa >= 7.4) {
+            if (in_array($bucket, ['long_tenured', 'elite_veteran'], true) && $ypa >= 7.4) {
                 $codes[] = 'elite_qb_vs_weak_secondary';
             }
             if ($intRate >= 0.032) {
@@ -4808,7 +4834,7 @@ class GeneratePredictionFromHistoricalElo
         if (abs($favoriteScore - $dogScore) >= 1.0) {
             $codes[] = 'passing_game_mismatch';
         }
-        if ($favoriteBucket === 'elite_veteran' && ! in_array($dogBucket, ['elite_veteran', 'veteran'], true)) {
+        if (in_array($favoriteBucket, ['long_tenured', 'elite_veteran'], true) && ! in_array($dogBucket, ['long_tenured', 'elite_veteran', 'veteran'], true)) {
             $codes[] = 'qb_experience_edge';
         }
     }

@@ -113,4 +113,15 @@ Create/update canonical failures reproduced partial writes before correction. Th
 
 Checks:167tests/609assertions in6.82seconds; formatting/whitespace passed. The offending roster fallback predates the local stack (`b9957fa7`); source loss also exists at the production base. Our earlier name-only capture fix was incomplete as a provenance review, which this step now documents explicitly. No push, deployment, production access, schema addition or cleanup.
 
-Next decision for user review: whether to prioritize historical experience observation-time limitations or the read-only production coverage/impact audit. This step does not certify timestamped roster history: nflverse roster rows are mutable/season-scoped, and ESPN contexts still read current player experience. Do not claim a production pick improvement or affected count without measured evidence.
+Historical ESPN mutable-experience usage is now repaired locally; see the next result and its concrete examples. Timestamped roster history and production coverage/impact remain unverified. Do not claim a production pick improvement or affected count without measured evidence.
+
+
+## ESPN historical QB experience — local result
+
+[Before/after cases and tenure wording](nfl-feed-feature-inventory.md#historical-espn-experience-repair-and-tenure-wording) are documented for user review. Historical ESPN contexts no longer read current player experience: the existing season roster must uniquely match athlete ID, target season and normalized team, otherwise experience stays unknown. Depth and prior-game selectors are covered, including invariance when the current player row changes8→15. Valid future-game current-player behavior remains supported.
+
+The8year bucket now says `long_tenured`, not `elite_veteran`; existing0.75score and compatibility reads remain unchanged. Tenure does not establish elite ability or a confirmed starter. The user's Seattle concern is treated as a distinction between tenure, performance and starter stability, not as authorization to invent a Darnold/Lock history or retune coefficients.
+
+Seven initial regressions failed before repair. Final153tests/626assertions in8.19seconds, Pint/diff passed. The owning calculation suite includes explicit2025roster evidence for its historical rookie scenario. Base source lineage confirms the mutable experience read predates this local stack (`809a60f9`). No new tables, settings, production access, push, deployment or cleanup.
+
+Next review: read-only production coverage and bounded impact of these local changes, followed by a decision about the existing tenure premium based on evidence. Season-roster rows are not full point-in-time snapshots; do not claim that broader limitation is solved. The premium remains in the model and its predictive value has not been established by these checks.

@@ -2058,6 +2058,14 @@ it('adds rookie qb coach transition division rematch and kickoff travel trend co
         'full_name' => 'Rookie Away QB',
     ]);
 
+    foreach ([[$homeQb, 'HRQ', 8], [$awayQb, 'ARQ', 0]] as [$player, $team, $experience]) {
+        DB::table('nflverse_rosters')->insert([
+            'nflverse_roster_key' => 'rookie-trend-'.$player->id,
+            'season' => 2025, 'team' => $team, 'espn_id' => $player->espn_id,
+            'years_exp' => $experience,
+        ]);
+    }
+
     $priorGame = Game::query()->create([
         'espn_event_id' => 'rookie-trend-prior-'.$game->id,
         'espn_uid' => 'rookie-trend-prior-uid-'.$game->id,

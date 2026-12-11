@@ -287,7 +287,7 @@ it('does not borrow QB experience from another roster season or team', function 
     $context = (new ReflectionMethod(GeneratePredictionFromHistoricalElo::class, 'nflverseQbContextFromPlayer'))
         ->invoke(app(GeneratePredictionFromHistoricalElo::class), '00-0000701', $game, 'SEA', ['qb_name' => 'Observed Quarterback']);
     expect($context['experience'])->toBe($expectedExperience)
-        ->and($context['experience_bucket'])->toBe($expectedExperience === null ? 'unknown_limited_starter' : 'elite_veteran')
+        ->and($context['experience_bucket'])->toBe($expectedExperience === null ? 'unknown_limited_starter' : 'long_tenured')
         ->and($context['qb_id'])->toBe('00-0000701')
         ->and($context['qb_name'])->toBe('Observed Quarterback')
         ->and($context['qb_id_namespace'])->toBe('gsis');
@@ -306,4 +306,59 @@ it('keeps GSIS and local player IDs distinct while retaining name-backed injury 
     expect($availability->excludes($evidence, '00-0000123', 'Other Quarterback'))->toBeFalse()
         ->and($availability->excludes($evidence, '00-0000123', 'Injured Quarterback'))->toBeTrue()
         ->and($availability->excludes($evidence, 123, 'Injured Quarterback'))->toBeTrue();
+});
+
+it('uses season and team scoped athlete evidence for historical ESPN QB experience', function (string $case, ?int $expected) {
+    [$game, $starter] = qbAvailabilityFixture();
+    $starter->update(['experience' => 8]);
+    $game->update(['game_date' => '2026-09-10', 'status' => 'STATUS_FINAL']);
+    $snapshot = DepthChartSnapshot::create(['snapshot_uuid' => (string) Str::uuid(), 'team_id' => $game->home_team_id,
+        'espn_team_id' => $game->homeTeam->espn_id, 'season' => 2026, 'provider' => 'espn',
+        'observed_at' => '2026-09-09 12:00:00', 'payload_hash' => hash('sha256', $case), 'entry_count' => 1]);
+    $snapshot->entries()->create(['player_id' => $starter->id, 'espn_athlete_id' => $starter->espn_id,
+        'position_slot_key' => 'QB', 'position_code' => 'QB', 'depth_rank' => 1, 'is_starter' => true,
+        'observed_at' => '2026-09-09 12:00:00']);
+    if ($case !== 'missing') {
+        DB::table('nflverse_rosters')->insert(['nflverse_roster_key' => 'espn-experience-test',
+            'season' => $case === 'future-season' ? 2027 : 2026,
+            'team' => $case === 'wrong-team' ? 'ARI' : 'SEA',
+            'espn_id' => $case === 'wrong-athlete' ? 'other-athlete' : $starter->espn_id,
+            'gsis_id' => '00-0000701', 'full_name' => $starter->full_name, 'years_exp' => 2]);
+        if ($case === 'ambiguous') {
+            DB::table('nflverse_rosters')->insert(['nflverse_roster_key' => 'espn-experience-duplicate',
+                'season' => 2026, 'team' => 'SEA', 'espn_id' => $starter->espn_id,
+                'gsis_id' => '00-0000702', 'years_exp' => 4]);
+        }
+    }
+    $before = projectedQb($game);
+    expect($before['experience'])->toBe($expected)
+        ->and($before['experience_bucket'])->toBe($expected === null ? 'unknown_limited_starter' : 'developing')
+        ->and($before['qb_id'])->toBe($starter->id)
+        ->and($before['identity_status'])->toBe('projected_not_confirmed_starter');
+    $starter->update(['experience' => 15]);
+    expect(projectedQb($game))->toBe($before);
+})->with([['matching', 2], ['missing', null], ['future-season', null], ['wrong-team', null], ['wrong-athlete', null], ['ambiguous', null]]);
+
+it('describes eight years as tenure rather than elite ability without changing its score', function () {
+    $action = app(GeneratePredictionFromHistoricalElo::class);
+    $bucket = (new ReflectionMethod($action, 'qbExperienceBucket'))->invoke($action, 8, 0);
+    expect($bucket)->toBe('long_tenured')
+        ->and((new ReflectionMethod($action, 'qbExperienceScore'))->invoke($action, $bucket))->toBe(0.75)
+        ->and((new ReflectionMethod($action, 'qbExperienceScore'))->invoke($action, 'elite_veteran'))->toBe(0.75);
+});
+
+it('uses scoped experience through the historical prior-game QB selector too', function () {
+    [$game, $starter] = qbAvailabilityFixture();
+    $starter->update(['experience' => 8]);
+    $game->update(['game_date' => '2026-09-10', 'status' => 'STATUS_FINAL']);
+    $prior = Game::factory()->create(['home_team_id' => $game->home_team_id, 'away_team_id' => $game->away_team_id, 'season' => 2026,
+        'season_type' => '2', 'game_date' => '2026-09-01', 'status' => 'STATUS_FINAL']);
+    PlayerStat::create(['game_id' => $prior->id, 'team_id' => $game->home_team_id,
+        'player_id' => $starter->id, 'passing_attempts' => 35, 'passing_yards' => 245]);
+    DB::table('nflverse_rosters')->insert(['nflverse_roster_key' => 'prior-selector-experience',
+        'season' => 2026, 'team' => 'SEA', 'espn_id' => $starter->espn_id, 'years_exp' => 2]);
+    $context = (new ReflectionMethod(GeneratePredictionFromHistoricalElo::class, 'qbContextForGame'))
+        ->invoke(app(GeneratePredictionFromHistoricalElo::class), $game, $game->home_team_id);
+    expect($context['qb_id'])->toBe($starter->id)->and($context['experience'])->toBe(2)
+        ->and($context['projected_from_prior_game'])->toBeTrue()->and($context['prior_attempts'])->toBe(35);
 });

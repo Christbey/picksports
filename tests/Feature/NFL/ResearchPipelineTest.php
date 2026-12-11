@@ -40,7 +40,7 @@ it('excludes preseason and carries quarterback history across teams without futu
     $action = app(GeneratePredictionFromHistoricalElo::class);
     $stats = (new ReflectionMethod($action, 'priorQbStats'))->invoke($action, $player->id, $game->home_team_id, $game);
     expect($stats['attempts'])->toBe(30)->and($stats['games'])->toBe(1);
-    expect((new ReflectionMethod($action, 'qbExperienceBucket'))->invoke($action, 8, 0))->toBe('elite_veteran');
+    expect((new ReflectionMethod($action, 'qbExperienceBucket'))->invoke($action, 8, 0))->toBe('long_tenured');
 });
 
 it('holds a general bet when a specialist disagrees or QB history is missing', function () {

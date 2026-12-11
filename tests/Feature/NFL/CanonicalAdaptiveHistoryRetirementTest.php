@@ -15,6 +15,8 @@ use App\Models\SportEvent;
 use App\Services\NFL\NflCalibrationHistory;
 use App\Services\NFL\NflEvidenceForecastSource;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
+use App\Services\NFL\QuarterbackAvailability;
+use App\Services\NFL\Research\ResearchPipeline;
 use App\Services\Predictions\ModelRunRecorder;
 use App\Support\NflModelVersion;
 use App\Support\Sports\LegacyTimestampCarrier;
@@ -30,7 +32,7 @@ beforeEach(function () {
 });
 afterEach(fn () => $this->travelBack());
 
-function adaptiveHistoryRetirementFixture(string $variant = 'valid'): array
+function adaptiveHistoryRetirementFixture(string $variant = 'valid', ?array $qbForm = null): array
 {
     $start = now()->subDay()->utc();
     $generated = now()->subHours(26);
@@ -59,6 +61,9 @@ function adaptiveHistoryRetirementFixture(string $variant = 'valid'): array
         'outputs' => ['win_probability' => 0.6, 'predicted_spread' => $variant === 'missing_value' ? null : 3, 'predicted_total' => $variant === 'missing_value' ? null : 44,
             'calibration_inputs' => $variant === 'missing_stage' ? [] : ['point' => ['predicted_spread' => 8, 'predicted_total' => 51],
                 'win_probability' => ['win_probability' => $variant === 'invalid_probability' ? 2 : 0.85]]]];
+    if ($qbForm !== null) {
+        $context['model_metadata']['qb_form'] = $qbForm;
+    }
     $market = ['available' => $variant !== 'missing_market', 'consensus' => [
         'moneyline' => ['freshness_observed_at' => $captured->copy()->subMinutes(5)->toIso8601String()],
         'spread' => ['line' => -2.5, 'captured_at' => $captured->toIso8601String(),
@@ -279,3 +284,25 @@ it('passes and clears the research availability overlay at the pregame entry poi
     expect($calculator->seen)->toBe(['pregame', $availability, false])
         ->and($calculator->overlayState())->toBe([[], []]);
 })->with([false, true]);
+
+it('keeps frozen QB names in the direct stored research path without inventing missing names', function (bool $named) {
+    $quarterbacks = ['home' => ['qb_id' => 701, 'identity_status' => 'projected_not_confirmed_starter'],
+        'away' => ['qb_id' => 702, 'identity_status' => 'projected_not_confirmed_starter']];
+    if ($named) {
+        $quarterbacks['home']['qb_name'] = 'Frozen Home Quarterback';
+        $quarterbacks['away']['qb_name'] = 'Frozen Away Quarterback';
+    }
+    [$game, $native] = adaptiveHistoryRetirementFixture(qbForm: $quarterbacks);
+    $input = $native->calculationRun->inputSnapshot;
+    $game->home_qb_name = 'Unrelated Current Name';
+    $before = $input->fresh()->getRawOriginal();
+
+    $stored = app(ResearchPipeline::class)->storedForecast($game);
+    $designations = app(QuarterbackAvailability::class)->forecastDesignations($game, $stored['model_metadata'], []);
+
+    expect($stored['model_metadata']['qb_form'])->toBe($quarterbacks)
+        ->and($designations['home']['projected_player'])->toBe($named ? 'Frozen Home Quarterback' : null)
+        ->and($designations['away']['projected_player'])->toBe($named ? 'Frozen Away Quarterback' : null)
+        ->and($designations['home']['identity_status'])->toBe('projected_not_confirmed_starter')
+        ->and($input->fresh()->getRawOriginal())->toBe($before);
+})->with([true, false]);

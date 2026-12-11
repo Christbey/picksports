@@ -25,7 +25,8 @@ Make the existing Laravel flow understandable and dependable: provider identity 
 | Claim meaning versus citation linkage | Representative claims audited; catalog repair checked locally | `ResearchClaimGrounding::referenceCatalog`, producer prompt/shared schema | Found split claims citing season fields because exact split references were excluded. Catalog v2 exposes the exact metrics/windows within existing global caps; producer guidance requires one cited scalar fact. This does not establish general semantic entailment or repair old reports. |
 | Calibration evidence source | Reviewed; local research routing fix checked | `ResearchPipeline::review`, `GeneratePredictionFromHistoricalElo::previewPregame` | Research was calling the historical compatibility preview. It now uses the existing pregame source selection with the same availability overlay. One read-only comparison found29canonical samples versus0legacy; outputs matched below existing thresholds. Historical/training behavior remains legacy-compatible; no release yet. |
 | Rejected-quote quality | Pending qualification | Current research producer and existing diagnostics | Old rejected text was discarded. Check retained cases; use mocked source fixtures locally. Any later real generation must obey ordinary evidence/spend/attempt guards and requires user-directed scope. |
-| NFL local release review | Deferred until local fixes are reviewed | Changed files, existing focused checks | Review the combined diff, evidence and remaining limitations. A release is not proof that partial reports became ready. |
+| Combined local review | Completed locally; release/model-output qualification still pending | Combined changed files and focused modules | 241 checks/1035 assertions in9.96seconds. Found and fixed dropped QB names in future canonical captures; checked source/overlay/reuse/catalog/cost interactions. No push/deploy or readiness claim. |
+| Frozen QB identity in stored research | Local review fix; capture/reader checks passed | `NflRecommendationInputBuilder::capture`, `ResearchPipeline::storedForecast` | Retain the forecast-provided qb_name beside qb_id/status in future captures. Existing missing names remain unknown; do not infer them from current game/roster data or rewrite snapshots. |
 
 ## Wider application review after the immediate NFL fixes
 
@@ -42,7 +43,7 @@ Make the existing Laravel flow understandable and dependable: provider identity 
 
 Record the symptom, example, owning producer/consumer, exact local change, focused check result, preview result and limitation, and commit. Mark work as **local**, **preview-checked**, **model-output-qualified**, or **deployed** explicitly; these are not interchangeable.
 
-Next local item: review the combined local candidate for cross-change interactions and remaining proof gaps, then start the existing feed/feature-consumer inventory. Keep actual model-output qualification separate from synthetic checks and do not deploy during this phase. Next user review: the document-backed same-player confirmation example beside an injury example and a different-starter example. Numerical/evidence-source changes and UI direction should be reviewed with the user before implementation.
+Next local item: start the existing feed/feature-consumer inventory, beginning with NFL team/QB/event identity and the paths used by current research and stored forecasts. Keep actual model-output qualification separate from synthetic checks and do not deploy during this phase. Next user review: the document-backed same-player confirmation example beside an injury example and a different-starter example. Numerical/evidence-source changes and UI direction should be reviewed with the user before implementation.
 
 
 ## Current local check record
@@ -74,3 +75,20 @@ The public historical `preview()` deliberately selects legacy history. Canonical
 For one current-input, read-only counterfactual, the selected corpus had0legacy versus29canonical samples at published/point/win stages. Outputs matched: point calibration required48samples and win calibration30, so neither applied yet. As the eligible corpus grows, alignment can legitimately change output; this one comparison is not an all-games equivalence claim. No reconstructed, wrong-model, withdrawn, late or otherwise ineligible samples are admitted.
 
 Focused source-retirement, research-pipeline, research-cost-control and quarterback-availability checks:133tests/462assertions,6.41seconds; formatting/whitespace pass. Cost-control mocks were moved to the corrected pregame entry point while keeping their original admission assertions. The counterfactual used an in-memory entrypoint adapter with the production calculator/guards, identical availability inputs and a10second diagnostic statement limit; it did not deploy local source or rewrite reports.
+
+
+## Combined review and remaining gaps
+
+The review found a real interaction between frozen input capture and the new QB normalization. The direct research command can use `storedForecast()`. Its canonical capture kept qb_id/status but discarded the calculator's qb_name, so the downstream identity matcher received no name. The local repair adds only the supplied name to the existing metadata allowlist. It does not select another player, look up a current replacement, confirm a starter, change an output, or add a schema column. Historical snapshots are immutable; absent names remain absent.
+
+Checks cover capture with/without supplied names, the canonical stored-reader path, unchanged snapshots, independence from a conflicting current game name, and unchanged numeric outputs/settings. The catalog fixture also includes both QBs, market quotes and weather so the season expansion is checked against those roots together. Combined focused modules: calibration observations/forecast integrity, canonical adaptive history/training capture/research-slate retirement, research pipeline/cost controls/analysis/provenance, and QB availability. Result:241passed/1035assertions in9.96seconds, formatting/whitespace pass. The known name-loss regression failed before its one-field allowlist correction.
+
+Remaining proof gaps are explicit:
+
+1. Prompt/schema improvements and catalog availability do not establish better actual model-generated quotations or conclusions. Existing historical wrong citations and partial statuses have not been rewritten.
+2. `reference_verified` checks linkage, not general semantic entailment. Claims combining facts or inferences still require review/qualification; no generic natural-language truth parser was added.
+3. Existing report freshness/reuse and attempt accounting remain intact. These local changes do not automatically invalidate all fresh reports or authorize extra attempts; activation/versioning behavior must be reviewed before a future generation/deployment step.
+4. The source comparison checked one current-input game. Canonical history had29eligible observations, below win30/point48 thresholds. Future numbers can change when existing thresholds are met; do not generalize the equal-output example to the full slate or future data.
+5. The production legacy-query benchmark used an empty eligible corpus. Nonempty history semantics were checked locally; no populated production corpus was manufactured for a benchmark.
+6. Older canonical captures without QB names remain incomplete. Future captures preserve supplied names; no historical reconstruction or roster-based guess was applied.
+7. Local checks are not a deployment, authenticated API/browser/UI validation, full-slate production replay or evidence of flawless coverage. Source/feature inventory, broader identity review, UI explanation and later model tweaks remain queued above. Database cleanup stays deferred.

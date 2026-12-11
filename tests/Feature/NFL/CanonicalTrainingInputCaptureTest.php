@@ -8,6 +8,7 @@ use App\Models\NFL\Prediction;
 use App\Models\NFL\Team;
 use App\Models\PredictionFeatureSnapshot;
 use App\Services\NFL\NflTabularInputCapture;
+use App\Services\NFL\NflTrueEpaReadinessService;
 use App\Services\NFL\Predictions\NflRecommendationInputBuilder;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Predictions\PredictionDeliverySource;
@@ -147,3 +148,25 @@ test('capture freezes prior QB form so later mutable statistics cannot rewrite t
         ->and($later['content_hash'])->not->toBe($capture['content_hash'])
         ->and($later['qb_form_context']['home']['prior_yards_per_attempt'])->not->toBe($capture['qb_form_context']['home']['prior_yards_per_attempt']);
 });
+
+test('recommendation capture preserves only the forecast supplied quarterback names for direct research', function (bool $named) {
+    config(['nfl_ml.training_capture.enabled' => false]);
+    $quarterbacks = ['home' => ['qb_id' => 701, 'identity_status' => 'projected_not_confirmed_starter'],
+        'away' => ['qb_id' => 702, 'identity_status' => 'projected_not_confirmed_starter']];
+    if ($named) {
+        $quarterbacks['home']['qb_name'] = 'Frozen Home Quarterback';
+        $quarterbacks['away']['qb_name'] = 'Frozen Away Quarterback';
+    }
+    $preview = ['outputs' => ['predicted_spread' => 3.0, 'predicted_total' => 42.0, 'win_probability' => 0.6],
+        'model_metadata' => ['qb_form' => $quarterbacks], 'model_version' => 'test-model', 'feature_version' => 'test-feature', 'blend_version' => 'test-blend'];
+    $calculator = Mockery::mock(GeneratePredictionFromHistoricalElo::class);
+    $calculator->shouldReceive('previewPregame')->once()->with($this->captureGame)->andReturn($preview);
+    $epa = Mockery::mock(NflTrueEpaReadinessService::class);
+    $epa->shouldReceive('prepare')->once();
+    $beforeSettings = config('nfl');
+    $capture = (new NflRecommendationInputBuilder($calculator, $epa, app(CanonicalPayloadHasher::class)))->capture($this->captureGame);
+
+    expect($capture['model_metadata']['qb_form'])->toBe($quarterbacks)
+        ->and($capture['outputs'])->toBe([...$preview['outputs'], 'calibration_inputs' => []])
+        ->and(config('nfl'))->toBe($beforeSettings);
+})->with([true, false]);

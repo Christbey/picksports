@@ -432,7 +432,14 @@ it('keeps both teams season and split metrics citable without spending the catal
     $input['analysis_context']['season_evidence'] = ['season' => 2026, 'season_type' => 2, 'cutoff_utc' => '2026-12-10T12:00:00Z',
         'teams' => ['home' => $team, 'away' => [...$team, 'team' => 'AWAY', 'team_id' => 2]],
         'limitations' => ['Descriptive results.', 'Missing observations remain unknown.', 'Personnel may differ.']];
-    $input['synced_weather'] = ['wind_speed_mph' => 5];
+    $input['analysis_context']['quarterbacks'] = ['home' => ['player_id' => 1, 'projected_player' => 'Home QB',
+        'identity_status' => 'projected_not_confirmed_starter', 'unavailable' => false],
+        'away' => ['player_id' => 2, 'projected_player' => 'Away QB', 'identity_status' => 'projected_not_confirmed_starter', 'unavailable' => false]];
+    $input['synced_market'] = ['fresh' => true, 'spread_quotes' => [
+        ['bookmaker' => 'A', 'line' => -3.5, 'price' => -110, 'opponent_price' => -110, 'observed_at' => '2026-12-10T11:00:00Z'],
+        ['bookmaker' => 'B', 'line' => -3.5, 'price' => -105, 'opponent_price' => -115, 'observed_at' => '2026-12-10T11:05:00Z']]];
+    $input['synced_weather'] = ['wind_speed_mph' => 5, 'wind_gust_mph' => 10, 'temperature_f' => 45,
+        'fresh' => true, 'is_indoor' => false, 'roof_status' => 'outdoor'];
     $before = $input;
     $catalog = app(ResearchClaimGrounding::class)->referenceCatalog($input);
 
@@ -443,7 +450,8 @@ it('keeps both teams season and split metrics citable without spending the catal
             expect($catalog['references'])->toContain('analysis_context.season_evidence.teams.'.$side.'.'.$field);
         }
     }
-    expect($catalog['references'])->toContain('synced_weather.wind_speed_mph')
+    expect($catalog['references'])->toContain('synced_weather.wind_speed_mph', 'synced_market.spread_quotes.0.price',
+        'analysis_context.quarterbacks.home.projected_player', 'analysis_context.quarterbacks.away.identity_status')
         ->and(array_filter($catalog['references'], fn ($ref) => str_contains($ref, '.game_ids.')))->toBe([])
         ->and(count($catalog['references']))->toBeLessThanOrEqual(ResearchClaimGrounding::MAX_REFERENCE_PATHS)
         ->and(strlen(json_encode($catalog)))->toBeLessThanOrEqual(ResearchClaimGrounding::MAX_CATALOG_BYTES)

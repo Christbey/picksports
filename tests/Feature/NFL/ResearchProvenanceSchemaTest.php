@@ -25,6 +25,7 @@ it('isolates supplied grounding enums per request without mutating the shared ag
             ->and($properties($second)['evidence_reference']['enum'])->toBe([null])
             ->and($properties($base)['document_id'])->not->toHaveKey('enum')
             ->and($properties($base)['evidence_reference'])->not->toHaveKey('enum')
+            ->and($properties($first)['evidence_reference']['description'])->toContain('exact non-null scalar path', 'sample window', 'one scalar fact per claim')
             ->and($properties($first)['evidence_excerpt']['description'])->toContain('official_documents[].text', 'structured rows', 'one contiguous passage');
     }
     expect(provenanceSchema($first)['properties']['decision_research']['properties']['unresolved']['items']['properties']['concern_type']['description'])

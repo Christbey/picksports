@@ -372,7 +372,8 @@ it('persists bounded rejection diagnostics and supplies the matching catalog wit
         ->withArgs(function (string $prompt, string $model, ?array $choices) use ($web, $documents): bool {
             $input = json_decode(explode("Game packet:\n", $prompt, 2)[1], true, flags: JSON_THROW_ON_ERROR);
             expect($prompt)->toContain('grounding_reference_catalog.references', 'web-search citation alone is not an admitted document',
-                'source naming the same projected player confirms that identity', 'preserve a different reported starter')
+                'source naming the same projected player confirms that identity', 'preserve a different reported starter',
+                'State one scalar application fact per claim', 'full-season field cannot cite a last_five or same_venue_role value')
                 ->and($input['grounding_reference_catalog'])->toBe(app(ResearchClaimGrounding::class)->referenceCatalog($input))
                 ->and($input['grounding_reference_catalog']['references'])->toContain('analysis_context.season_evidence.season_type');
 
@@ -416,4 +417,35 @@ it('keeps structured evidence available while identifying the only quotable docu
         ->and($result['analysis_quality']['rejected_claims'])->toBe(1)
         ->and($result['analysis_quality']['grounding_diagnostics']['entries'][0]['reason'])->toBe('document_excerpt_not_found');
     Http::assertNothingSent();
+});
+
+it('keeps both teams season and split metrics citable without spending the catalog on game IDs', function () {
+    $sample = ['games' => 5, 'wins' => 3, 'losses' => 2, 'ties' => 0,
+        'points_per_game' => 24.2, 'points_allowed_per_game' => 20.4, 'scoring_margin' => 3.8,
+        'first_game_date' => '2026-11-01', 'last_game_date' => '2026-12-01', 'game_ids' => range(1, 5)];
+    $team = [...$sample, 'team' => 'HOME', 'team_id' => 1, 'games' => 12, 'game_ids' => range(1, 12),
+        'stat_coverage_games' => 11, 'last_five' => $sample, 'same_venue_role' => $sample];
+    foreach (['total_yards', 'passing_yards', 'rushing_yards', 'sacks_allowed', 'interceptions', 'fumbles_lost'] as $metric) {
+        $team[$metric] = ['per_game' => 2.4, 'sample_size' => 11];
+    }
+    $input = groundedResearchInput();
+    $input['analysis_context']['season_evidence'] = ['season' => 2026, 'season_type' => 2, 'cutoff_utc' => '2026-12-10T12:00:00Z',
+        'teams' => ['home' => $team, 'away' => [...$team, 'team' => 'AWAY', 'team_id' => 2]],
+        'limitations' => ['Descriptive results.', 'Missing observations remain unknown.', 'Personnel may differ.']];
+    $input['synced_weather'] = ['wind_speed_mph' => 5];
+    $before = $input;
+    $catalog = app(ResearchClaimGrounding::class)->referenceCatalog($input);
+
+    foreach (['home', 'away'] as $side) {
+        foreach (['first_game_date', 'last_game_date', 'scoring_margin', 'last_five.first_game_date', 'last_five.last_game_date',
+            'last_five.scoring_margin', 'same_venue_role.games', 'same_venue_role.first_game_date', 'same_venue_role.last_game_date',
+            'same_venue_role.scoring_margin', 'same_venue_role.points_per_game', 'rushing_yards.per_game', 'rushing_yards.sample_size'] as $field) {
+            expect($catalog['references'])->toContain('analysis_context.season_evidence.teams.'.$side.'.'.$field);
+        }
+    }
+    expect($catalog['references'])->toContain('synced_weather.wind_speed_mph')
+        ->and(array_filter($catalog['references'], fn ($ref) => str_contains($ref, '.game_ids.')))->toBe([])
+        ->and(count($catalog['references']))->toBeLessThanOrEqual(ResearchClaimGrounding::MAX_REFERENCE_PATHS)
+        ->and(strlen(json_encode($catalog)))->toBeLessThanOrEqual(ResearchClaimGrounding::MAX_CATALOG_BYTES)
+        ->and($input)->toBe($before);
 });

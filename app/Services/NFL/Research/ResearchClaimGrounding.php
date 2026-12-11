@@ -28,7 +28,7 @@ class ResearchClaimGrounding
             $root = substr($prefix, 0, -1);
             $value = data_get($input, $root);
             $queue = [[$root, $value, 0]];
-            $budget = $root === 'analysis_context.season_evidence' ? 64 : 24;
+            $budget = $root === 'analysis_context.season_evidence' ? 96 : 24;
             $selected = 0;
             $visited = 0;
             while ($queue !== [] && $visited++ < 512) {
@@ -45,6 +45,10 @@ class ResearchClaimGrounding
                     }
                     ksort($value);
                     foreach ($value as $key => $child) {
+                        // Trace IDs stay in the packet; reserve citations for actual result/split values.
+                        if ($root === 'analysis_context.season_evidence' && $key === 'game_ids') {
+                            continue;
+                        }
                         if ((is_string($key) || is_int($key)) && preg_match('/\A[A-Za-z0-9_]+\z/D', (string) $key)) {
                             if (count($queue) >= 512) {
                                 $truncated = true;
@@ -71,7 +75,7 @@ class ResearchClaimGrounding
             $truncated = $truncated || $queue !== [];
         }
 
-        return ['version' => 1, 'allowed_prefixes' => self::APPLICATION_PREFIXES, 'references' => $references, 'truncated' => $truncated];
+        return ['version' => 2, 'allowed_prefixes' => self::APPLICATION_PREFIXES, 'references' => $references, 'truncated' => $truncated];
     }
 
     public function apply(array $decoded, array $input): array

@@ -95,7 +95,7 @@ INSTRUCTIONS;
             'evidence_kind' => $schema->string()->enum(['document', 'application'])->required(),
             'document_id' => $documentId(),
             'evidence_excerpt' => $schema->string()->description('For document evidence, copy one contiguous passage of at least 12 characters from the selected official_documents[].text. Do not quote structured rows, titles or metadata, join separate passages, or paraphrase. For application evidence, use null.')->nullable()->required(),
-            'evidence_reference' => $reference(),
+            'evidence_reference' => $reference()->description('For application evidence, cite the exact non-null scalar path for the stated team, sample window and metric. State one scalar fact per claim; put comparisons and inference in interpretation. A season scoring_margin does not cite a same_venue_role or last_five margin. Use null for document evidence.'),
         ];
 
         return [

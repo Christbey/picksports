@@ -1,5 +1,17 @@
 # Release readiness
 
+## Current local NFL follow-up — December 11, 2026
+
+The [local data-confidence candidate](operations/local-data-confidence-plan.md#combined-candidate-release-result--december-11) is reviewed locally on the last verified production base. It is separate from the older PR scope below. No migration, dependency, frontend, workflow or configuration file changed in this NFL stack. No push or deployment is authorized by this review.
+
+- The scheduled PBP import's new QB-role step is preview-only. Explicit reviewed single-game application is the sole postgame role writer, preventing deployment from clearing labels before the eight assertions are supplied.
+- Combined focused checks cover389distinct cases; the one missing-test-key setup failure passed on targeted rerun. Changed PHP formatting and generated OpenAPI comparison pass.
+- All thirteen starter conclusions, eight unchanged source assertions and twelve command/service previews pass on the retained production field projection. Exact case/source/file hashes remain in the private dated evidence. Three finishing roles remain unknown; no personnel guess was added.
+- Local review is complete; production data application and post-release verification remain pending. Before any future push, reconcile the then-current upstream/serving revision. After a separately directed release, verify serving code and ordinary feed/queue/API behavior. Only separately authorized single-game application may persist the prepared starter conclusions, revalidating native source hashes and excerpts.
+- Research prompts/catalog changes are locally checked, but no new paid generation was run and old partial reports were not upgraded. Native concurrency and actual production/API/browser outcomes are not certified by these local checks.
+
+## Earlier release reference
+
 This page describes the reviewed release candidate in [PR 198](https://github.com/Christbey/picksports/pull/198). Use its [current checks](https://github.com/Christbey/picksports/pull/198/checks) for the actual tested revision and outcome. Source review and passing checks do not establish the current production deployment or waive the gates below.
 
 ## Concrete changes

@@ -144,7 +144,7 @@ Remaining limits: season rosters remain mutable and are not full timestamped pre
 
 ## Starter/finisher and injury consistency follow-up
 
-See the [owning QB flow contract](nfl-quarterback-identity-flow.md) for the local repair: both target passing-line branches respect injury exclusions, stored GSIS forecasts can enforce exact mapped local injuries without guessed names, and qualified postgame roles use the existing evidence JSON. Schedule labels, first/last participation and pregame projection are no longer treated as the same fact. Existing daily PBP processing refreshes roles after successful source/import/coverage checks; API model and summary delivery agree. Production has only been read or previewed without persistence; dated evidence remains private.
+See the [owning QB flow contract](nfl-quarterback-identity-flow.md) for the local repair: both target passing-line branches respect injury exclusions, stored GSIS forecasts can enforce exact mapped local injuries without guessed names, and qualified postgame roles use the existing evidence JSON. Schedule labels, first/last participation and pregame projection are no longer treated as the same fact. Existing daily PBP processing previews roles after successful source/import/coverage checks; persistence requires explicit reviewed single-game application. API model and summary delivery agree. Production has only been read or previewed without persistence; dated evidence remains private.
 
 
 ## Reviewed starter-source follow-up
@@ -173,3 +173,8 @@ The bounded retained-source replay now qualifies all thirteen starter conclusion
 ## Finishing-personnel evidence limits
 
 The three finishing-role follow-ups are reviewed, with identities still unavailable: Giants Week7, Dallas Week7 and Chargers Week10. Both play feeds identify terminal non-QB carries; retained official accounts do not identify the QB on those snaps. Last-observed QB remains separately supported. Current participation package/count/coverage imports are not per-snap QB athlete personnel, and the scoped retained participation archive is from the prior season. Related-story links and generic win/clock summaries were excluded as terminal identity proof. See the [completed source review](nfl-quarterback-identity-flow.md#finishing-role-source-review--december-11); no new identity logic, source refresh or production change was introduced.
+
+
+## Combined release interaction
+
+The final local review changed the new daily postgame role hand-off to preview-only. Whole-season automatic application could precede the eight reviewed assertions and clear supported labels. Provider import/coverage remains ordinary; explicit single-game reviewed application remains the writer. Eight pinned assertion files and the thirteen-case retained-source replay still pass. Future automatic role persistence requires a separately reviewed workflow; no new flag or schema was introduced. See the [combined release review](nfl-quarterback-identity-flow.md#combined-release-review--december-11).

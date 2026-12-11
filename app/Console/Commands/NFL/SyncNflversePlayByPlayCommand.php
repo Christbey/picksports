@@ -76,8 +76,10 @@ class SyncNflversePlayByPlayCommand extends Command
                 return self::FAILURE;
             }
 
-            $roles = app(NflGameQuarterbackIdentitySync::class)->syncStoredPlays($season, true);
-            $this->info(sprintf('Postgame QB roles: %d updated, %d source-held games.', $roles['changed_games'], $roles['unresolved_games']));
+            // Reviewed document assertions are admitted separately through the single-game command.
+            // An ordinary feed refresh must not clear starter labels before that review is applied.
+            $roles = app(NflGameQuarterbackIdentitySync::class)->syncStoredPlays($season);
+            $this->info(sprintf('Postgame QB role preview: %d would update, %d source-held games.', $roles['changed_games'], $roles['unresolved_games']));
             $this->info(sprintf('Unresolved QB roles: %d starting, %d finishing; %d conflicting starter sources.', $roles['unresolved_starting_roles'], $roles['unresolved_finishing_roles'], $roles['conflicting_starter_sources']));
 
             return self::SUCCESS;

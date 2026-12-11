@@ -164,9 +164,16 @@ it('prevents schedule and starter CSV refreshes from repopulating a quarantined 
     }
 });
 
-it('refreshes observed QB roles after the existing daily play import passes coverage', function () {
+it('previews QB roles after daily play coverage without applying unreviewed label changes', function (bool $conflicting) {
     $this->travelTo('2026-11-20 12:00:00');
     $game = qbPlayRoleFixture();
+    if ($conflicting) {
+        $game->update(['home_qb_id' => '00-0000002', 'home_qb_name' => 'Closing QB']);
+        DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->where('play_id', '1')
+            ->update(['play_type' => 'run', 'passer_player_id' => null, 'rusher_player_id' => 'non-qb']);
+    }
+    $qbFields = ['home_qb_id', 'home_qb_name', 'away_qb_id', 'away_qb_name', 'quarterback_identity_evidence'];
+    $before = $game->fresh()->only($qbFields);
     Storage::fake('provider-local');
     config(['provider-data.storage.disk' => 'provider-local']);
     $plays = DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->get();
@@ -188,10 +195,9 @@ it('refreshes observed QB roles after the existing daily play import passes cove
     DB::table('nflverse_pbp_plays')->where('nfl_game_id', $game->id)->delete();
     Http::fake(['*' => Http::response(gzencode($csv))]);
     $this->artisan('nfl:sync-nflverse-pbp', ['--season' => 2026])
-        ->expectsOutputToContain('Postgame QB roles: 1 updated, 0 source-held games.')->assertSuccessful();
-    expect($game->fresh()->quarterbackRoles()['home']['starting']['qb_name'])->toBe('Opening QB')
-        ->and($game->fresh()->quarterbackRoles()['home']['finishing']['qb_name'])->toBe('Closing QB');
-});
+        ->expectsOutputToContain('Postgame QB role preview: 1 would update, 0 source-held games.')->assertSuccessful();
+    expect($game->fresh()->only($qbFields))->toBe($before);
+})->with(['matching listed starter' => false, 'unproved conflicting starter' => true]);
 
 function reviewedStarterFixture(): array
 {

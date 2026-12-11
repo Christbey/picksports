@@ -13,6 +13,8 @@ Current repair: [CBB conference classifications and verified 365-team coverage](
 
 NFL follow-up: [Eighth-day schedule coverage and pregame recovery](operations/nfl-pregame-eighth-day-repair-2026-12-09.md).
 
+Local work: [Data-confidence repair plan](operations/local-data-confidence-plan.md) — current local fixes, remaining investigations and user review points.
+
 ## Operating contracts
 
 See [release readiness](release-readiness.md) for the tracked candidate, current PR checks and explicit operational/feature gates.

@@ -99,6 +99,30 @@ it('distinguishes confirming the same starter from injury or a different starter
     'conflicting report despite routine label' => ['routine_confirmation', 'Other Quarterback', true],
 ]);
 
+it('preserves document-backed injury and different-starter guards without clearing a mislabeled question by name alone', function (string $concern, ?string $reported, string $text, string $excerpt, bool $blocking) {
+    $input = groundedResearchInput();
+    $input['official_documents'][0]['text'] = $text;
+    $input['analysis_context']['quarterbacks']['away'] = ['player_id' => 42, 'projected_player' => 'Jordan Love',
+        'identity_status' => 'projected_not_confirmed_starter', 'designation' => null, 'unavailable' => false];
+    $input['synced_injuries'] = $input['verified_availability'] = [];
+    $row = [...groundedResearchClaim(), 'evidence_excerpt' => $excerpt, 'reason_code' => 'model_input_conflict',
+        'scope' => 'game', 'blocking' => true, 'concern_type' => $concern,
+        'projected_player' => 'Jordan Love', 'reported_player' => $reported];
+
+    $result = app(ResearchClaimGrounding::class)->apply(['decision_research' => ['unresolved' => [$row]]], $input);
+    $item = app(ResearchUncertaintyPolicy::class)->normalize($result['decision_research']['unresolved'][0]);
+
+    expect($item['blocking'])->toBe($blocking)
+        ->and($item['reason_code'])->toBe($blocking ? 'model_input_conflict' : 'routine_starter_confirmation');
+})->with([
+    'sourced same starter correctly classified' => ['routine_confirmation', 'Jordan Love', 'Jordan Love will start Sunday.', 'Jordan Love will start Sunday.', false],
+    'same names alone do not clear a claimed change' => ['starter_change', 'Jordan Love', 'Jordan Love will start Sunday.', 'Jordan Love will start Sunday.', true],
+    'same player with a sourced injury' => ['injury', 'Jordan Love', 'Jordan Love is questionable with a knee injury.', 'Jordan Love is questionable with a knee injury.', true],
+    'injury passage despite same-player change label' => ['starter_change', 'Jordan Love', 'Jordan Love is questionable with a knee injury.', 'Jordan Love is questionable with a knee injury.', true],
+    'different sourced starter' => ['starter_change', 'Other Quarterback', 'Other Quarterback will start Sunday.', 'Other Quarterback will start Sunday.', true],
+    'unmatched confirmation passage' => ['routine_confirmation', 'Jordan Love', 'The official game designation has not been published.', 'Jordan Love will start Sunday.', true],
+]);
+
 it('does not turn a bare unconfirmed starter reference into a personnel conflict', function (string $reference, string $case) {
     $input = groundedResearchInput();
     $input['analysis_context']['quarterbacks']['away'] = ['player_id' => 42, 'projected_player' => 'Jordan Love',
@@ -347,7 +371,8 @@ it('persists bounded rejection diagnostics and supplies the matching catalog wit
     $this->mock(OpenAiNflGameContextResearchClient::class)->shouldReceive('research')->once()
         ->withArgs(function (string $prompt, string $model, ?array $choices) use ($web, $documents): bool {
             $input = json_decode(explode("Game packet:\n", $prompt, 2)[1], true, flags: JSON_THROW_ON_ERROR);
-            expect($prompt)->toContain('grounding_reference_catalog.references', 'web-search citation alone is not an admitted document')
+            expect($prompt)->toContain('grounding_reference_catalog.references', 'web-search citation alone is not an admitted document',
+                'source naming the same projected player confirms that identity', 'preserve a different reported starter')
                 ->and($input['grounding_reference_catalog'])->toBe(app(ResearchClaimGrounding::class)->referenceCatalog($input))
                 ->and($input['grounding_reference_catalog']['references'])->toContain('analysis_context.season_evidence.season_type');
 

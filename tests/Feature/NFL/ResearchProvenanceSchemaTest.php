@@ -27,6 +27,8 @@ it('isolates supplied grounding enums per request without mutating the shared ag
             ->and($properties($base)['evidence_reference'])->not->toHaveKey('enum')
             ->and($properties($first)['evidence_excerpt']['description'])->toContain('official_documents[].text', 'structured rows', 'one contiguous passage');
     }
+    expect(provenanceSchema($first)['properties']['decision_research']['properties']['unresolved']['items']['properties']['concern_type']['description'])
+        ->toContain('same projected and reported starter', 'separately sourced injury', 'preseason participation remains separate');
     expect($first->withGroundingChoices(null))->not->toBe($first)
         ->and(provenanceSchema($base))->toBe(provenanceSchema($first->withGroundingChoices(null)));
 });

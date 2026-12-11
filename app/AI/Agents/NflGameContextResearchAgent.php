@@ -111,7 +111,7 @@ INSTRUCTIONS;
                 'source_url' => $schema->string()->required(),
                 'interpretation' => $schema->string()->required(),
                 ...($key === 'unresolved' ? [
-                    'concern_type' => $schema->string()->enum(['routine_confirmation', 'injury', 'starter_change', 'competition', 'rotation', 'other'])->required(),
+                    'concern_type' => $schema->string()->enum(['routine_confirmation', 'injury', 'starter_change', 'competition', 'rotation', 'other'])->description('For regular-season/postseason, a source naming the same projected and reported starter is routine_confirmation, not starter_change merely because identity_status is unconfirmed. Keep separately sourced injury, workload, participation and different-starter concerns; preseason participation remains separate.')->required(),
                     'projected_player' => $schema->string()->nullable()->required(),
                     'reported_player' => $schema->string()->nullable()->required(),
                     'scope' => $schema->string()->enum(['game', 'spread', 'total', 'moneyline', 'props', 'informational'])->required(),

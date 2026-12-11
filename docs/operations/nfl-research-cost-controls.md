@@ -69,3 +69,10 @@ The legacy calibration reader joins the existing grouped latest-eligible snapsho
 The research prompt and shared response schema explicitly identify `official_documents[].text` as the source for `evidence_excerpt`. Copy one contiguous passage of at least12characters. Structured rows, titles and metadata remain supplied for analysis; they must not be serialized or combined into invented quotation text. Application evidence continues to use an admitted application reference with a null document excerpt.
 
 The strict document-ID, URL and exact-text verifier is unchanged. Local prompt/schema checks establish that all supplied data is retained and structured-only pseudo-quotes remain rejected. They do not establish improved model output quality, semantic entailment, report readiness, or permission for additional research attempts. Existing reports, retry accounting and model settings retain their current behavior.
+
+
+### Document-backed quarterback confirmation
+
+For regular-season/postseason research, a source confirming the same projected player is confirmation of that identity; the application's unconfirmed-identity flag alone is not evidence of a starter change. Producer instructions and the unresolved concern-type description explicitly distinguish this case from separately sourced injury, availability, workload, benching, competition, rotation or a different reported starter. Preseason participation retains its existing treatment.
+
+The verifier still requires the selected document, exact URL and copied passage. Its routine normalization does not automatically clear a document-backed `starter_change` simply because projected and reported names match: an injury passage can name that same player. Existing reports remain unchanged. Local synthetic cases check both valid routine classification and preserved ambiguous/injury/different-player/invalid-passage holds; actual improved model classification remains a separate qualification. See the [local work plan](local-data-confidence-plan.md) for scope and pending review.

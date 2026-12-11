@@ -289,7 +289,7 @@ it('records a research deferral without holding a pick or player prop', function
     config(['nfl_research.cost_control.daily_budget_usd' => 0]);
     $game = costControlGame();
     Prediction::factory()->create(['game_id' => $game->id]);
-    $this->mock(GeneratePredictionFromHistoricalElo::class, fn ($m) => $m->shouldReceive('preview')->andReturn([
+    $this->mock(GeneratePredictionFromHistoricalElo::class, fn ($m) => $m->shouldReceive('previewPregame')->andReturn([
         'outputs' => ['predicted_spread' => 5, 'predicted_total' => 42, 'win_probability' => .6],
         'model_metadata' => [], 'model_version' => 'cost-test',
     ]));
@@ -308,7 +308,7 @@ it('marks the research write-up as outdated without holding a changed forecast',
     $game = costControlGame();
     Prediction::factory()->create(['game_id' => $game->id, 'predicted_spread' => 2]);
     app(NflWebContextResearchService::class)->research($game);
-    $this->mock(GeneratePredictionFromHistoricalElo::class, fn ($m) => $m->shouldReceive('preview')->andReturn([
+    $this->mock(GeneratePredictionFromHistoricalElo::class, fn ($m) => $m->shouldReceive('previewPregame')->andReturn([
         'outputs' => ['predicted_spread' => 8, 'predicted_total' => 42, 'win_probability' => .7],
         'model_metadata' => [], 'model_version' => 'changed-test',
     ]));
@@ -357,7 +357,7 @@ it('revalidates a material forecast change after the minimum interval without by
 it('records a provider failure separately from pick eligibility', function (string $message, string $reason) {
     $game = costControlGame();
     Prediction::factory()->create(['game_id' => $game->id]);
-    $this->mock(GeneratePredictionFromHistoricalElo::class, fn ($m) => $m->shouldReceive('preview')->andReturn([
+    $this->mock(GeneratePredictionFromHistoricalElo::class, fn ($m) => $m->shouldReceive('previewPregame')->andReturn([
         'outputs' => ['predicted_spread' => 5, 'predicted_total' => 42, 'win_probability' => .6],
         'model_metadata' => [], 'model_version' => 'failure-test',
     ]));
@@ -406,7 +406,6 @@ it('bases pick holds on a game designation and paired quote rather than research
     $preview['model_metadata']['analysis_layer']['eligibility'] = app(RecommendationEligibility::class)
         ->evaluate($preview['model_metadata']['analysis_layer'], $preview['model_metadata']);
     $this->mock(GeneratePredictionFromHistoricalElo::class, function ($mock) use ($preview) {
-        $mock->shouldReceive('preview')->andReturn($preview);
         $mock->shouldReceive('previewPregame')->andReturn($preview);
     });
     $this->mock(NflTrueEpaReadinessService::class, fn ($mock) => $mock->shouldReceive('prepare'));

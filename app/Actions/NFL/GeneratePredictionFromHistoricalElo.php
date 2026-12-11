@@ -123,12 +123,17 @@ class GeneratePredictionFromHistoricalElo
      */
     public function preview(Game $game, array $researchAvailability = []): ?array
     {
+        return $this->previewWithAvailability($game, $researchAvailability, null);
+    }
+
+    private function previewWithAvailability(Game $game, array $researchAvailability, ?string $profile): ?array
+    {
         $this->researchAvailability = $researchAvailability;
         try {
             $this->researchPlayers = $researchAvailability === [] ? [] : Player::query()
                 ->whereIn('id', collect($researchAvailability)->pluck('player_id')->filter()->unique())
                 ->get()->keyBy('id')->all();
-            $result = $this->generate($game, false);
+            $result = $this->generate($game, false, $profile);
 
             return is_array($result) ? $result : null;
         } finally {
@@ -174,11 +179,9 @@ class GeneratePredictionFromHistoricalElo
     }
 
     /** Calculate current pregame recommendation evidence without publishing a legacy row. */
-    public function previewPregame(Game $game): ?array
+    public function previewPregame(Game $game, array $researchAvailability = []): ?array
     {
-        $result = $this->generate($game, false, 'pregame');
-
-        return is_array($result) ? $result : null;
+        return $this->previewWithAvailability($game, $researchAvailability, 'pregame');
     }
 
     /**
@@ -424,6 +427,7 @@ class GeneratePredictionFromHistoricalElo
         [$predictedSpread, $winProbability, $predictedTotal] = $this->applyTrueEpaBlend($game, $predictedSpread, $winProbability, $predictedTotal);
         $this->lastModelMetadata['calibration_corpus'] = [
             'source' => 'immutable_observed_pregame_snapshots',
+            'forecast_source' => $this->calibrationForecastSource,
             'model_version' => NflModelVersion::current(),
             'season_type' => 'regular',
             'reconstructions_eligible' => false,

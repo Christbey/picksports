@@ -197,7 +197,8 @@ it('selects the correct history at the real calculator entry point', function (b
     $history = Mockery::mock(NflCalibrationHistory::class);
     $history->shouldReceive('prior')->atLeast()->once()->withArgs(fn (...$args): bool => end($args) === $source)->andReturn(collect());
     $calculator = new GeneratePredictionFromHistoricalElo(calibrationHistory: $history);
-    expect($calculator->{$entry}($game))->toBeArray();
+    expect($calculator->{$entry}($game))->toBeArray()
+        ->and($calculator->{$entry}($game)['model_metadata']['calibration_corpus']['forecast_source'])->toBe($source);
 })->with([
     'pipeline' => [true, false, 'previewPregame', 'canonical'],
     'reads' => [false, true, 'previewPregame', 'canonical'],
@@ -244,3 +245,37 @@ it('keeps cached calibration samples and their stage inputs immutable', function
         ->and($published->predicted_spread)->toBe('3.0')
         ->and($point->predicted_spread)->toBe('8.0');
 });
+
+it('passes and clears the research availability overlay at the pregame entry point', function (bool $throws) {
+    $calculator = new class extends GeneratePredictionFromHistoricalElo
+    {
+        public array $seen = [];
+
+        public bool $throws = false;
+
+        public function overlayState(): array
+        {
+            return [(new ReflectionProperty(GeneratePredictionFromHistoricalElo::class, 'researchAvailability'))->getValue($this),
+                (new ReflectionProperty(GeneratePredictionFromHistoricalElo::class, 'researchPlayers'))->getValue($this)];
+        }
+
+        protected function generate(Game $game, bool $persist, ?string $profile = null): array|string|null
+        {
+            $this->seen = [$profile, (new ReflectionProperty(GeneratePredictionFromHistoricalElo::class, 'researchAvailability'))->getValue($this), $persist];
+            if ($this->throws) {
+                throw new RuntimeException('Synthetic preview failure.');
+            }
+
+            return ['outputs' => []];
+        }
+    };
+    $calculator->throws = $throws;
+    $availability = [['player_id' => null, 'player_name' => 'Synthetic Quarterback', 'status' => 'Out']];
+    if ($throws) {
+        expect(fn () => $calculator->previewPregame(new Game, $availability))->toThrow(RuntimeException::class, 'Synthetic preview failure.');
+    } else {
+        expect($calculator->previewPregame(new Game, $availability))->toBe(['outputs' => []]);
+    }
+    expect($calculator->seen)->toBe(['pregame', $availability, false])
+        ->and($calculator->overlayState())->toBe([[], []]);
+})->with([false, true]);

@@ -320,7 +320,7 @@ it('saves revised forecasts idempotently without overwriting the original', func
     $game = researchGame();
     $original = Prediction::factory()->create(['game_id' => $game->id, 'predicted_spread' => 3, 'predicted_total' => 40]);
     $this->mock(GeneratePredictionFromHistoricalElo::class, function ($mock) {
-        $mock->shouldReceive('preview')->times(3)->andReturn(['outputs' => ['predicted_spread' => 5, 'predicted_total' => 42, 'win_probability' => .6], 'model_metadata' => [], 'model_version' => 'revised-test']);
+        $mock->shouldReceive('previewPregame')->times(3)->andReturn(['outputs' => ['predicted_spread' => 5, 'predicted_total' => 42, 'win_probability' => .6], 'model_metadata' => [], 'model_version' => 'revised-test']);
     });
     $pipeline = app(ResearchPipeline::class);
     $a = $pipeline->review($game, false);

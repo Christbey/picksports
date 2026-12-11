@@ -37,7 +37,7 @@ class ResearchPipeline
             }
             $packet = app(EvidencePacket::class)->forGame($game);
             // Snapshot-only overlay: existing configured injury weights remain the sole numerical adjustment.
-            $preview = app(GeneratePredictionFromHistoricalElo::class)->preview($game, $packet['availability']);
+            $preview = app(GeneratePredictionFromHistoricalElo::class)->previewPregame($game, $packet['availability']);
             if (! $preview) {
                 return null;
             }

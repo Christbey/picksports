@@ -3715,7 +3715,7 @@ class GeneratePredictionFromHistoricalElo
 
         if (! $qbStat) {
             $nflverseGameQb = $this->nflverseQbContextFromGameStat($game, $teamId);
-            if ($nflverseGameQb !== null && ! $availability->excludes($unavailable, null, $nflverseGameQb['qb_name'] ?? null)) {
+            if ($nflverseGameQb !== null && ! $availability->excludes($unavailable, $nflverseGameQb['qb_id'] ?? null, $nflverseGameQb['qb_name'] ?? null, $game, $teamId)) {
                 return $nflverseGameQb;
             }
 
@@ -3991,14 +3991,14 @@ class GeneratePredictionFromHistoricalElo
 
         $availability = app(QuarterbackAvailability::class);
         $unavailable = $availability->forGame($game, $teamId, $this->researchAvailability);
-        $excluded = $entries->filter(fn ($row) => $availability->excludes($unavailable, null, $row->full_name));
-        $entry = $entries->first(fn ($row) => ! $availability->excludes($unavailable, null, $row->full_name));
+        $excluded = $entries->filter(fn ($row) => $availability->excludes($unavailable, $row->gsis_id, $row->full_name, $game, $teamId));
+        $entry = $entries->first(fn ($row) => ! $availability->excludes($unavailable, $row->gsis_id, $row->full_name, $game, $teamId));
         if (! $entry && $entries->isNotEmpty()) {
             return ['qb_id' => null, 'reason' => 'no_available_depth_chart_qb', 'availability_exclusions' => $unavailable];
         }
         if ($entry && $excluded->isNotEmpty() && (! is_numeric($entry->depth_rank)
             || $entries->filter(fn ($row) => $row->depth_rank === $entry->depth_rank
-                && ! $availability->excludes($unavailable, null, $row->full_name))->count() > 1)) {
+                && ! $availability->excludes($unavailable, $row->gsis_id, $row->full_name, $game, $teamId))->count() > 1)) {
             return ['qb_id' => null, 'reason' => 'ambiguous_available_depth_chart_qb', 'availability_exclusions' => $unavailable];
         }
 
@@ -4056,7 +4056,7 @@ class GeneratePredictionFromHistoricalElo
 
         $availability = app(QuarterbackAvailability::class);
         $unavailable = $availability->forGame($game, $teamId, $this->researchAvailability);
-        if ($availability->excludes($unavailable, null, $row->player_display_name ?? $row->player_name ?? null)) {
+        if ($availability->excludes($unavailable, $row->player_id, $row->player_display_name ?? $row->player_name ?? null, $game, $teamId)) {
             return ['qb_id' => null, 'reason' => 'prior_game_qb_unavailable', 'availability_exclusions' => $unavailable];
         }
 

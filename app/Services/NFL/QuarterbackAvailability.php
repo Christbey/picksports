@@ -26,7 +26,8 @@ class QuarterbackAvailability
     {
         $dates = app(SportsDateWindowService::class);
         $kickoff = $dates->gameDateTimeUtc($game->game_date, $game->game_time);
-        $cutoff = $kickoff && $kickoff->lt(now()) ? $kickoff : now();
+        // Observation timestamps are stored in app time; bind the same cutoff instant in that timezone.
+        $cutoff = ($kickoff && $kickoff->lt(now()) ? $kickoff : now())->copy()->setTimezone(config('app.timezone'));
         $gameDate = $dates->gameDateForDisplay($game->game_date, $game->game_time) ?? Carbon::parse($game->game_date)->toDateString();
         $snapshot = PlayerInjurySnapshot::with('entries.player')->where('team_id', $teamId)
             ->where('observed_at', '<=', $cutoff)
@@ -84,7 +85,8 @@ class QuarterbackAvailability
                 && Carbon::parse($row->source_updated_at)->lt($cutoff->copy()->subDays(7))) {
                 continue;
             }
-            $records[] = ['player_id' => null, 'player_name' => $row->full_name, 'status' => $row->report_status,
+            $records[] = ['player_id' => $this->localPlayerIdForGsis($game, $teamId, $row->gsis_id),
+                'gsis_id' => $row->gsis_id, 'player_name' => $row->full_name, 'status' => $row->report_status,
                 'source' => 'nflverse_injuries', 'snapshot_uuid' => null,
                 'published_at' => Carbon::parse($row->source_updated_at)->toIso8601String()];
         }
@@ -97,10 +99,21 @@ class QuarterbackAvailability
             $records[] = [...$fact, 'source' => 'verified_research'];
         }
 
-        // Latest effective status wins (including an explicit Available update).
+        // Match exact known identities before applying latest-status precedence.
+        // Name-only verified facts can join a unique identity already present in this evidence set.
+        $idsByName = collect($records)->filter(fn ($r) => ($r['player_id'] ?? null) !== null && filled($r['player_name'] ?? null))
+            ->groupBy(fn ($r) => $this->name($r['player_name']))
+            ->map(fn ($rows) => $rows->pluck('player_id')->unique()->values());
+
         return collect($records)->sortByDesc(fn ($row) => Carbon::parse($row['published_at'])->getTimestamp())
-            ->unique(fn ($row) => filled($row['player_name'] ?? null) ? $this->name($row['player_name']) : 'id:'.$row['player_id'])
-            ->values()->all();
+            ->unique(function ($row) use ($idsByName) {
+                $id = $row['player_id'] ?? null;
+                $name = $this->name($row['player_name'] ?? '');
+                $matchingIds = $idsByName->get($name);
+                $id ??= $matchingIds?->count() === 1 ? $matchingIds->first() : null;
+
+                return $id !== null ? 'id:'.$id : ($name !== '' ? 'name:'.$name : 'gsis:'.($row['gsis_id'] ?? ''));
+            })->values()->all();
     }
 
     public function forecastDesignations(Game $game, array $metadata, ?array $availability = null): array
@@ -109,17 +122,9 @@ class QuarterbackAvailability
             $qb = data_get($metadata, 'qb_form.'.$side) ?? data_get($metadata, 'game_depth_charts.'.$side, []);
             $playerId = $qb['qb_id'] ?? null;
             $player = $qb['qb_name'] ?? null;
-            $availabilityPlayerId = $playerId;
-            if (is_string($playerId) && preg_match('/\A00-[0-9]{7}\z/', $playerId)) {
-                $matches = DB::table('nflverse_rosters as roster')
-                    ->join('nfl_players as player', 'player.espn_id', '=', 'roster.espn_id')
-                    ->where('roster.gsis_id', $playerId)->where('roster.season', $game->season)
-                    ->where('roster.team_id', $teamId)->distinct()->limit(2)->pluck('player.id');
-                $availabilityPlayerId = $matches->count() === 1 ? $matches->first() : null;
-            }
             $designation = $playerId || $player
                 ? collect($this->designationsForGame($game, (int) $teamId, $availability))
-                    ->first(fn ($row) => $this->excludes([$row], $availabilityPlayerId, $player))
+                    ->first(fn ($row) => $this->excludes([$row], $playerId, $player, $game, (int) $teamId))
                 : null;
 
             return [
@@ -142,10 +147,29 @@ class QuarterbackAvailability
         })->filter()->values()->all();
     }
 
-    public function excludes(array $evidence, mixed $playerId, ?string $name): bool
+    public function excludes(array $evidence, mixed $playerId, ?string $name, ?Game $game = null, ?int $teamId = null): bool
     {
+        $gsis = is_string($playerId) && preg_match('/\A00-[0-9]{7}\z/', $playerId) ? $playerId : null;
+        if ($gsis !== null && $game !== null && $teamId !== null) {
+            $playerId = $this->localPlayerIdForGsis($game, $teamId, $gsis);
+        }
+
         return collect($evidence)->contains(fn ($row) => ($playerId !== null && ($row['player_id'] ?? null) !== null && (string) $row['player_id'] === (string) $playerId)
+            || ($gsis !== null && ($row['gsis_id'] ?? null) === $gsis)
             || ($name && ! empty($row['player_name']) && $this->name($name) === $this->name($row['player_name'])));
+    }
+
+    private function localPlayerIdForGsis(Game $game, int $teamId, mixed $gsis): ?int
+    {
+        if (! is_string($gsis) || ! preg_match('/\A00-[0-9]{7}\z/', $gsis)) {
+            return null;
+        }
+        $matches = DB::table('nflverse_rosters as roster')
+            ->join('nfl_players as player', 'player.espn_id', '=', 'roster.espn_id')
+            ->where('roster.gsis_id', $gsis)->where('roster.season', $game->season)
+            ->where('roster.team_id', $teamId)->distinct()->limit(2)->pluck('player.id');
+
+        return $matches->count() === 1 ? (int) $matches->first() : null;
     }
 
     private function name(string $name): string

@@ -400,3 +400,95 @@ it('respects IR for a stored GSIS forecast without guessing a missing quarterbac
     DB::table('nflverse_rosters')->update(['season' => 2027]);
     expect($service->forecastDesignations($game, $metadata)['home']['unavailable'])->toBeFalse();
 });
+
+it('selects historical injury snapshots at the kickoff instant in the observation storage timezone', function (string $date, string $time, string $before, string $after) {
+    config(['app.timezone' => 'America/Chicago']);
+    $this->travelTo('2026-12-11 12:00:00');
+    [$game, $starter] = qbAvailabilityFixture();
+    $game->update(['game_date' => $date, 'game_time' => $time, 'status' => 'STATUS_FINAL']);
+    qbInjurySnapshot($game, [$starter->id => 'Out'], $before);
+    qbInjurySnapshot($game, [$starter->id => 'Available'], $after);
+    $facts = app(QuarterbackAvailability::class)->forGame($game, $game->home_team_id);
+    expect($facts)->toHaveCount(1)->and($facts[0]['player_id'])->toBe($starter->id)
+        ->and($facts[0]['status'])->toBe('Out')
+        ->and($facts[0]['published_at'])->toContain(substr($before, 0, 10));
+})->with([
+    ['2026-09-20', '20:00:00', '2026-09-20 14:00:00', '2026-09-20 16:00:00'],
+    ['2026-09-21', '01:15:00', '2026-09-20 20:00:00', '2026-09-20 21:00:00'],
+    ['2026-11-08', '21:00:00', '2026-11-08 14:00:00', '2026-11-08 16:00:00'],
+]);
+
+it('enforces ID-backed injuries despite suffix differences throughout nflverse QB selection', function (string $path) {
+    [$game, $starter, $backup] = qbAvailabilityFixture();
+    $starter->update(['full_name' => 'Mapped Quarterback II']);
+    DepthChartEntry::where('team_id', $game->home_team_id)->delete();
+    foreach ([[$starter, '00-0000701', 'Mapped Quarterback', 1], [$backup, '00-0000702', $backup->full_name, 2]] as [$player, $gsis, $name, $rank]) {
+        DB::table('nflverse_rosters')->insert(['nflverse_roster_key' => $gsis, 'season' => 2026,
+            'team_id' => $game->home_team_id, 'team' => 'SEA', 'gsis_id' => $gsis, 'espn_id' => $player->espn_id,
+            'full_name' => $name, 'position' => 'QB']);
+        DB::table('nflverse_depth_charts')->insert(['nflverse_depth_chart_key' => $gsis, 'season' => 2026,
+            'week' => 2, 'team' => 'SEA', 'position' => 'QB', 'gsis_id' => $gsis, 'full_name' => $name,
+            'depth_rank' => $rank, 'source_updated_at' => now()->subHour()]);
+    }
+    qbInjurySnapshot($game, [$starter->id => 'Injured Reserve']);
+    if ($path !== 'depth') {
+        $statGame = $path === 'target-line' ? $game : Game::factory()->create([
+            'home_team_id' => $game->home_team_id, 'away_team_id' => $game->away_team_id,
+            'season' => 2026, 'season_type' => '2', 'game_date' => '2026-09-10', 'status' => 'STATUS_FINAL']);
+        DB::table('nflverse_weekly_player_stats')->insert(['nflverse_weekly_stat_key' => 'suffix-'.$path,
+            'nfl_game_id' => $statGame->id, 'season' => 2026, 'week' => 2, 'team' => 'SEA',
+            'player_id' => '00-0000701', 'player_display_name' => 'Mapped Quarterback', 'passing_attempts' => 30]);
+    }
+    $method = $path === 'prior-game' ? 'projectedQbContextFromNflversePriorGames' : 'qbContextForGame';
+    $context = (new ReflectionMethod(GeneratePredictionFromHistoricalElo::class, $method))
+        ->invoke(app(GeneratePredictionFromHistoricalElo::class), $game, $game->home_team_id);
+    expect($context['qb_id'])->toBe($path === 'prior-game' ? null : '00-0000702');
+    if ($path === 'prior-game') {
+        expect($context['reason'])->toBe('prior_game_qb_unavailable');
+    }
+})->with(['depth', 'target-line', 'prior-game']);
+
+it('lets a newer exact-ID secondary clearance supersede an older suffix-variant injury', function () {
+    [$game, $starter] = qbAvailabilityFixture();
+    $starter->update(['full_name' => 'Mapped Quarterback II']);
+    qbInjurySnapshot($game, [$starter->id => 'Injured Reserve']);
+    DB::table('nflverse_rosters')->insert(['nflverse_roster_key' => 'suffix-clearance', 'season' => 2026,
+        'team_id' => $game->home_team_id, 'team' => 'SEA', 'gsis_id' => '00-0000701', 'espn_id' => $starter->espn_id]);
+    DB::table('nflverse_injuries')->insert(['nflverse_injury_key' => 'suffix-clearance', 'season' => 2026,
+        'season_type' => 'REG', 'week' => 2, 'team' => 'SEA', 'position' => 'QB', 'gsis_id' => '00-0000701',
+        'full_name' => 'Mapped Quarterback', 'report_status' => 'Available',
+        'source_updated_at' => now()->subMinutes(5), 'updated_at' => now()->subMinutes(5)]);
+    expect(app(QuarterbackAvailability::class)->forGame($game, $game->home_team_id))->toBeEmpty();
+});
+
+it('carries a secondary GSIS injury into ESPN local-player selection without name guessing', function () {
+    [$game, $starter, $backup] = qbAvailabilityFixture();
+    $starter->update(['full_name' => 'Mapped Quarterback II']);
+    DB::table('nflverse_rosters')->insert(['nflverse_roster_key' => 'secondary-injury-link', 'season' => 2026,
+        'team_id' => $game->home_team_id, 'team' => 'SEA', 'gsis_id' => '00-0000701', 'espn_id' => $starter->espn_id]);
+    DB::table('nflverse_injuries')->insert(['nflverse_injury_key' => 'secondary-injury-link', 'season' => 2026,
+        'season_type' => 'REG', 'week' => 2, 'team' => 'SEA', 'position' => 'QB', 'gsis_id' => '00-0000701',
+        'full_name' => 'Mapped Quarterback', 'report_status' => 'Out',
+        'source_updated_at' => now()->subMinutes(5), 'updated_at' => now()->subMinutes(5)]);
+    expect(projectedQb($game)['qb_id'])->toBe($backup->id);
+});
+
+it('selects the available backup in a historical pregame reconstruction despite a post-kickoff clearance', function () {
+    $this->travelTo('2026-12-11 12:00:00');
+    [$game, $starter, $backup] = qbAvailabilityFixture();
+    $game->update(['game_date' => '2026-09-20', 'game_time' => '20:00:00', 'status' => 'STATUS_FINAL']);
+    $snapshot = DepthChartSnapshot::create(['snapshot_uuid' => (string) Str::uuid(), 'team_id' => $game->home_team_id,
+        'espn_team_id' => $game->homeTeam->espn_id, 'season' => 2026, 'provider' => 'espn',
+        'observed_at' => '2026-09-20 13:00:00', 'payload_hash' => hash('sha256', 'historical-injury-clock'), 'entry_count' => 2]);
+    foreach ([[$starter, 1], [$backup, 2]] as [$player, $rank]) {
+        $snapshot->entries()->create(['player_id' => $player->id, 'espn_athlete_id' => $player->espn_id,
+            'position_slot_key' => 'QB', 'position_code' => 'QB', 'depth_rank' => $rank,
+            'is_starter' => $rank === 1, 'observed_at' => '2026-09-20 13:00:00']);
+    }
+    qbInjurySnapshot($game, [$starter->id => 'Out'], '2026-09-20 14:00:00');
+    qbInjurySnapshot($game, [$starter->id => 'Available'], '2026-09-20 16:00:00');
+    $context = (new ReflectionMethod(GeneratePredictionFromHistoricalElo::class, 'qbContextForGame'))
+        ->invoke(app(GeneratePredictionFromHistoricalElo::class), $game, $game->home_team_id);
+    expect($context['qb_id'])->toBe($backup->id)
+        ->and($context['availability_exclusions'][0]['status'])->toBe('Out');
+});

@@ -154,3 +154,7 @@ Two of the three opening-handoff conflicts can be resolved by explicit retained 
 ## Week5 evidence qualification
 
 The remaining Week5 case has official opening-possession corroboration plus one observed QB on the stored opening drive. Its local resolution is explicitly `reviewed_corroborated_starter`; it is not relabeled as direct lineup or first-snap confirmation. The existing [reviewed-source contract](nfl-quarterback-identity-flow.md#opening-drive-corroboration-is-a-separate-conclusion-level) preserves that distinction. Old and latest retained schedule sources both list a different QB, so a refresh alone does not reconcile it. CSV-only metadata now describes a schedule listing rather than independent confirmation.
+
+## All-team QB audit follow-up
+
+The December11read-only audit covers32teams and194current-season regular finals. All388team sides have play actions and a mapped QB observation;13listed/first-observed disagreements and57first/last changes remain evidence categories rather than automatic errors. Primary injury snapshots cover32teams; the secondary nflverse injury table is empty. The local [cutoff and identity corrections](nfl-quarterback-identity-flow.md#league-wide-historical-cutoff-and-identity-qualification) fix a historical UTC/app-time binding error and reuse exact identity mapping across all nflverse selection paths. Current published next-game checks found no selected unavailable exact-ID match among28coveredteams; four unpublished contexts are tracked separately. No source refresh, production rewrite or release occurred.

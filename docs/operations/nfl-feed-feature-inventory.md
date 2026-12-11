@@ -163,3 +163,8 @@ The December11read-only audit covers32teams and194current-season regular finals.
 ## Starter labels versus early QB participation
 
 The December11 thirteen-case source review supports twelve proposed corrections and one existing label. In the Giants example, a second QB takes an early short-yardage run before the documented starter's first pass. The existing postgame reconciliation now supports an explicit reviewed lineup with matching same-opening-drive roster identity, without replacing `first_observed` or weakening the single-QB requirement for corroboration-only assertions. See the [QB flow case matrix](nfl-quarterback-identity-flow.md#thirteen-starter-label-disagreements--local-december-11-review). Prepared source assertions and exact record evidence remain private; nothing was applied to production or to original forecast inputs.
+
+
+## Thirteen-case source preview qualification
+
+The bounded retained-source replay now qualifies all thirteen starter conclusions and all eight prepared assertions locally; actual command/service results agree across twelve games. Required source fields were copied read-only and the candidate ran in query-only SQLite memory, with unchanged source-table hashes. Three terminal-action finishing identities remain unavailable: Giants Week7, Dallas Week7 and Chargers Week10. These are explicit role-evidence gaps, not unresolved starter identities or failed source admissions. See the [owning preview contract](nfl-quarterback-identity-flow.md#retained-source-reconciliation-preview--december-11) for projection/driver limits and the still-required explicit assertion admission before a future authorized production application.

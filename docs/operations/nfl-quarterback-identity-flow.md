@@ -144,3 +144,16 @@ Focused local checks:61tests/257assertions in4.20seconds. The new positive regre
 
 
 The daily play reconciliation does not discover or interpret these documents automatically. The eight prepared assertions must be supplied through the existing single-game reviewed-evidence workflow in an explicitly authorized target before relying on the daily run to preserve their conclusions. Without that retained assertion, an opening-handoff conflict remains unresolved under the ordinary play-only path. The local case review therefore does not certify that deployment alone repairs all thirteen production labels.
+
+
+## Retained-source reconciliation preview — December 11
+
+The current local candidate was replayed against a bounded, explicitly approved production source projection for all thirteen target sides in twelve games. All thirteen prepared starter conclusions matched: twelve proposed corrections and the retained McCarthy label. All eight official-document assertions passed native exact-excerpt containment/current-hash checks and the existing local service's source, game/event, roster and opening-play gates. All twelve single-game dry-run command results matched the direct service and exited successfully. No assertion or additional application-code fix was needed.
+
+The projection included every stored play row for those games, both teams' relevant QB roster rows and the terminal primary-feed score rows. Complete document bodies were kept in production; only the verified excerpts and required metadata were copied. Candidate application code ran only locally in SQLite memory. After loading, query-only mode prohibited writes and all seven copied source-table hashes stayed unchanged. Exact record IDs, clocks, manifest hash and reproducible scripts remain in the private dated review.
+
+There are no remaining starting-role or source-admission holds in this preview. Three **finishing** roles remain unknown across the twenty-four evaluated team sides: Giants Week7, Dallas Week7 and Chargers Week10. Their terminal offensive actions identify non-QB runners, so the existing service correctly preserves last-observed QB separately and leaves finishing null. Only the Giants hold belongs to the thirteen target sides; the other two are their opponents. Command success does not mean every personnel role is known.
+
+The play-only comparison leaves eight starting roles unresolved; the prepared reviewed assertions resolve all eight. Twelve preserved listed/source discrepancies are resolved conclusions, not twelve remaining starter holds. Both Seattle–Washington sides share one game. All twelve games report proposed role/evidence changes, but no changes were applied.
+
+This is local retained-source qualification, not native MySQL execution of the candidate or production repair. Driver-level numeric representations and fingerprints can differ; an authorized production application must re-read sources, revalidate assertions and compute native fingerprints. The eight assertions still require explicit admission through the existing reviewed single-game workflow. Publication/first-observed distinctions, the weaker Week5 corroboration label, original forecast immutability and all injury/different-starter guards remain intact. No push, deployment, provider refresh, schema change or cleanup occurred.

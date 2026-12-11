@@ -45,3 +45,8 @@ and ResearchAnalysisQualityTest, explicit SQLite memory configuration, with
 Pint and whitespace checks passing. No production/provider request was used
 for this qualification. Existing partial reports and consumed attempts remain
 unchanged; deployment is not evidence of a successful new research generation.
+
+
+### Readiness versus successful execution
+
+A successful queue heartbeat establishes that a command ran; it does not certify research or betting readiness. Readiness coverage counts fresh, cited **ready** reports with linked revisions and reports partial/insufficient coverage separately. For example, all15 games can have fresh cited reports while only1 has ready coverage and14 remain partial. Inspect `partial_game_ids` and stored `analysis_quality.grounding_diagnostics` before proposing a retry. Unmatched excerpts are rejected; documented material uncertainty can also keep an otherwise grounded report partial. Neither should be represented as missing/stale research, nor should fresh partial research be promoted to ready. The readiness command remains read-only.

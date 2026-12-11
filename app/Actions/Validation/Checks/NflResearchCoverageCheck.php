@@ -123,7 +123,7 @@ class NflResearchCoverageCheck implements ValidationCheck
             'severity' => $status,
             'message' => ! $enabled && $ids !== []
                 ? 'NFL research is disabled while upcoming games require evidence coverage.'
-                : "{$covered}/".count($ids).' upcoming NFL games have fresh cited research and revision evidence; '.count($held).' game(s) have explicit data holds.',
+                : "{$covered}/".count($ids).' upcoming NFL games have fresh, cited, ready reports and linked revisions; '.count($partial).' have partial or insufficient reports; '.count($held).' have explicit data holds.',
             'recommended_action' => 'nfl:research-pipeline --days-forward='.$days.' --limit=4',
             'metadata' => [
                 'enabled' => $enabled, 'window_days' => $days, 'eligible_games' => count($ids), 'eligible_game_ids' => $ids, 'covered_games' => $covered,

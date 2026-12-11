@@ -120,6 +120,22 @@ it('warns for partial research and explicit data holds rather than forcing a rec
         ->and(researchCoverageResult()['metadata']['data_hold_game_ids'])->toBe([$game->id]);
 });
 
+it('distinguishes fresh cited partial reports from ready report coverage', function () {
+    $game = researchCoverageGame();
+    $report = researchCoverageReport($game, ['status' => 'partial']);
+    researchCoverageRevision($game, $report);
+
+    $result = researchCoverageResult();
+
+    expect($result['status'])->toBe('warning')
+        ->and($result['metadata']['missing_game_ids'])->toBe([])
+        ->and($result['metadata']['stale_game_ids'])->toBe([])
+        ->and($result['metadata']['uncited_game_ids'])->toBe([])
+        ->and($result['metadata']['unlinked_revision_game_ids'])->toBe([])
+        ->and($result['metadata']['covered_games'])->toBe(0)
+        ->and($result['message'])->toBe('0/1 upcoming NFL games have fresh, cited, ready reports and linked revisions; 1 have partial or insufficient reports; 0 have explicit data holds.');
+});
+
 it('fails disabled research only when eligible games exist', function () {
     config(['nfl_research.enabled' => false]);
     expect(researchCoverageResult()['status'])->toBe('passing');

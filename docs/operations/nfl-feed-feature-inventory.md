@@ -158,3 +158,8 @@ The remaining Week5 case has official opening-possession corroboration plus one 
 ## All-team QB audit follow-up
 
 The December11read-only audit covers32teams and194current-season regular finals. All388team sides have play actions and a mapped QB observation;13listed/first-observed disagreements and57first/last changes remain evidence categories rather than automatic errors. Primary injury snapshots cover32teams; the secondary nflverse injury table is empty. The local [cutoff and identity corrections](nfl-quarterback-identity-flow.md#league-wide-historical-cutoff-and-identity-qualification) fix a historical UTC/app-time binding error and reuse exact identity mapping across all nflverse selection paths. Current published next-game checks found no selected unavailable exact-ID match among28coveredteams; four unpublished contexts are tracked separately. No source refresh, production rewrite or release occurred.
+
+
+## Starter labels versus early QB participation
+
+The December11 thirteen-case source review supports twelve proposed corrections and one existing label. In the Giants example, a second QB takes an early short-yardage run before the documented starter's first pass. The existing postgame reconciliation now supports an explicit reviewed lineup with matching same-opening-drive roster identity, without replacing `first_observed` or weakening the single-QB requirement for corroboration-only assertions. See the [QB flow case matrix](nfl-quarterback-identity-flow.md#thirteen-starter-label-disagreements--local-december-11-review). Prepared source assertions and exact record evidence remain private; nothing was applied to production or to original forecast inputs.

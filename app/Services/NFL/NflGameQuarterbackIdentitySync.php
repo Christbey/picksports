@@ -225,7 +225,6 @@ class NflGameQuarterbackIdentitySync
             $listed = (string) $game->{$side.'_qb_id'};
             $prior = data_get($game->quarterback_identity_evidence, 'play_observations.'.$side.'.prior_listed_starter.qb_id');
             $listed = $prior !== null ? (string) $prior : $listed;
-            $conflict = $first !== null && $listed !== '' && $first['qb_id'] !== $listed;
             $starting = $opening ?? ($first !== null && $first['qb_id'] === $listed ? $first : null);
             $review = $reviewedStarters[$side] ?? data_get($game->quarterback_identity_evidence, 'play_observations.'.$side.'.reviewed_starter');
             $level = is_array($review) ? ($review['conclusion_level'] ?? 'explicit_lineup') : null;
@@ -237,13 +236,21 @@ class NflGameQuarterbackIdentitySync
                     || ! $openingDriveQbs->contains($first['qb_id'])))) {
                 return ['status' => 'held', 'reason' => 'ambiguous_opening_drive_starter'];
             }
+            // An explicit reviewed lineup can identify the starter even when another QB
+            // takes an earlier action on that same opening drive (for example, a sneak).
+            $reviewedQb = $first;
+            if (is_array($review) && $level === 'explicit_lineup' && ($review['qb_id'] ?? null) !== ($first['qb_id'] ?? null)) {
+                $reviewedQb = $observations->first(fn ($qb, $index) => $qb !== null && $openingDrive !== null
+                    && $offense[$index]->fixed_drive === $openingDrive && $qb['qb_id'] === ($review['qb_id'] ?? null));
+            }
             if ($review !== null && (! is_array($review) || ! in_array($level, ['explicit_lineup', 'corroborated_opening_drive'], true)
-                || ! $this->matchesReviewedStarter($game, $side, $review, $first, $opening))) {
+                || ! $this->matchesReviewedStarter($game, $side, $review, $reviewedQb, $opening))) {
                 return ['status' => 'held', 'reason' => 'invalid_reviewed_starter_evidence'];
             }
             if ($review !== null) {
-                $starting = $first;
+                $starting = $reviewedQb;
             }
+            $conflict = $first !== null && $listed !== '' && ($starting['qb_id'] ?? $first['qb_id']) !== $listed;
             $roles[$side] = ['starting' => $starting, 'starting_status' => $review !== null ? ($level === 'corroborated_opening_drive' ? 'reviewed_corroborated_starter' : 'reviewed_official_starter') : ($opening !== null ? 'observed_opening_qb_action' : ($starting !== null ? 'listed_corroborated_by_participation' : 'unresolved')),
                 'finishing' => $closing, 'finishing_status' => $closing !== null ? 'observed_terminal_qb_action' : 'unresolved',
                 'first_observed' => $first, 'last_observed' => $last, 'starter_conflict' => $conflict,
@@ -255,13 +262,13 @@ class NflGameQuarterbackIdentitySync
     }
 
     /** Validate a maintainer-reviewed assertion's linkage, not arbitrary prose semantics. */
-    private function matchesReviewedStarter(Game $game, string $side, array $review, ?array $first, ?array $opening): bool
+    private function matchesReviewedStarter(Game $game, string $side, array $review, ?array $candidate, ?array $opening): bool
     {
         if ((int) ($review['game_id'] ?? 0) !== (int) $game->id
             || (string) ($review['espn_event_id'] ?? '') !== (string) $game->espn_event_id
             || (int) ($review['season'] ?? 0) !== (int) $game->season
-            || $first === null || ($review['qb_id'] ?? null) !== $first['qb_id']
-            || ($opening !== null && $opening['qb_id'] !== $first['qb_id'])
+            || $candidate === null || ($review['qb_id'] ?? null) !== $candidate['qb_id']
+            || ($opening !== null && $opening['qb_id'] !== $candidate['qb_id'])
             || ! is_string($review['review_reference'] ?? null) || trim($review['review_reference']) === ''
             || ! is_string($review['excerpt'] ?? null) || strlen($review['excerpt']) < 12 || strlen($review['excerpt']) > 700) {
             return false;

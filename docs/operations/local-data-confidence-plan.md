@@ -1,6 +1,6 @@
 # Local data-confidence work plan
 
-Updated December 10, 2026. This is the working plan for the local repair branch. Commit each focused change with its checks; keep production untouched until the user requests deployment. Operational evidence and historical case IDs remain in the dated private review/checkpoint, not in this plan.
+Updated December 11, 2026. This is the working plan for the local repair branch. Commit each focused change with its checks; keep production untouched until the user requests deployment. Operational evidence and historical case IDs remain in the dated private review/checkpoint, not in this plan.
 
 ## Outcome
 
@@ -163,3 +163,12 @@ Concrete fix1: historical injury cutoffs were bound as UTC strings against app-t
 Concrete fix2: the previous exact-GSIS injury mapping covered frozen designation checks but not every selection path. The existing helper is now reused by nflverse target/depth/prior selection, secondary GSIS facts retain identity, and valid status precedence is applied by identity rather than differing suffix names. Native roster variants are documented; current depth/weekly queries showed no matching variant rows, so this is a reproduced local guard defect rather than a claimed current pick failure. The secondary nflverse injury table remains empty; no feed was populated or refreshed.
 
 Validation:191focused tests/751assertions in8.91seconds; formatting/whitespace pass. Three timezone and four suffix/clearance cases failed before their corrections; reverse secondary injury mapping and historical selection were also checked. Original forecasts, source bodies and production data remain untouched. No push/deploy, model coefficients, tables, jobs or cleanup changes. Detailed32team matrix, all13discrepancies, source/clock examples and native receipts remain in the private report. Release planning must keep source-label disagreements separate from code defects and unresolved first-snap evidence.
+
+
+## Thirteen starter-source cases — December 11 local result
+
+All thirteen listed/first-observed disagreements now have supported postgame identity conclusions in the dated private review: twelve proposed label corrections, one valid existing Giants label. Five corrections use opening QB actions; seven use reviewed official documents, including the previously completed Seattle cases. Eight single-game document assertion files are prepared privately. No production apply, provider refresh, push or deployment occurred.
+
+The Giants case explains why this cannot be a blanket first-observed overwrite. Winston takes an early third-and-short run; McCarthy then passes on the same drive, and official lineup/postgame accounts identify McCarthy as starter. The existing reconciliation now accepts an explicit reviewed lineup backed by that same opening-drive participation while preserving first-observed, participants and the listed identity. A conflicting identified opener, missing drive, later-only participation and ambiguous weaker corroboration remain held. No pregame/injury logic or schema changed.
+
+The pre-fix regression failed;61focused checks/257assertions passed in4.20seconds. Detailed before/after examples and source hashes/clocks are retained privately and the owning QB flow guide contains the case matrix. Remaining work is controlled local release review and eventual explicitly directed application/production verification; these prepared conclusions are not production corrections. Database cleanup stays deferred.

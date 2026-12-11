@@ -79,7 +79,7 @@ php artisan nfl:sync-game-quarterbacks --season=2026 --stored-plays \
 
 This remains a dry-run unless `--apply` is explicitly supplied in a reviewed target environment. The JSON is an object keyed by `home` and/or `away`. Each assertion requires `game_id`, `espn_event_id`, `season`, GSIS `qb_id`, `document_id`, `content_hash`, an exact `excerpt`, and a nonempty `review_reference`. The file must not exceed8KiB. This option requires `--stored-plays` and one `--game`; it cannot supply assertions to an entire season.
 
-The source must exist in `nfl_research_documents`, match the retained hash and excerpt, belong to the game's team and its configured official domain, and have a publication date within the bounded game window (seven days before through two days after). The named QB must also match the uniquely roster-resolved first observed QB; an incompatible opening action refuses the assertion. Source identity/linkage checks do **not** establish arbitrary prose semantics: the reviewer must confirm that the excerpt actually identifies the starter for this matchup, rather than mentioning availability, a backup, a photo caption or another game.
+The source must exist in `nfl_research_documents`, match the retained hash and excerpt, belong to the game's team and its configured official domain, and have a publication date within the bounded game window (seven days before through two days after). The named QB must also have uniquely roster-resolved participation: normally the first observed QB, or, for an explicit lineup assertion, a QB observed on the same opening drive. An incompatible identified opening QB action refuses the assertion. Source identity/linkage checks do **not** establish arbitrary prose semantics: the reviewer must confirm that the excerpt actually identifies the starter for this matchup, rather than mentioning availability, a backup, a photo caption or another game.
 
 Accepted evidence yields `starting_status=reviewed_official_starter`, distinct from an observed opening action. Both the reviewed assertion and prior listed identity/source are retained in the existing game evidence JSON; the current label and side-level provenance agree. Subsequent daily reconciliation revalidates the stored source assertion without scanning articles or fetching a provider. Hash, quote, team, domain, date, event or player mismatches hold the game without mutation. Source-backed reconciliation is idempotent and survives ordinary schedule/CSV refreshes.
 
@@ -112,3 +112,35 @@ Stored roster variants exist for Minshew/MinshewII, Richardson/RichardsonSr. and
 At the audit snapshot,14published next-game forecasts covered28teams; none selected a QB identified as unavailable by the inspected exact-ID evidence. Four next-game contexts lacked a published forecast and were not counted as healthy selections. That check does not certify all injuries, future availability, research readiness or betting eligibility.
 
 Final focused checks:191tests/751assertions in8.91seconds; Pint/diff passed. No new table, job, provider refresh, numerical setting, approval change or production write. Native source facts were read without transferring the modified implementation to production; the changed logic ran locally. Source disagreements and postgame role repairs remain subject to their documented evidence gates and a separately directed release/application.
+
+
+## Thirteen starter-label disagreements — local December 11 review
+
+Stored game-specific evidence supports twelve proposed label corrections and one valid existing label. These conclusions are prepared locally; no production labels or forecasts were changed. The private dated report retains record IDs, hashes, source clocks, exact reviewed excerpts and eight single-game assertion files. Five cases have an identified opening QB action; seven proposed corrections have reviewed official-document support. The remaining case retains the listed starter after separating early participation from the starting role.
+
+| Team / week | Listed → supported starter | Evidence level |
+| --- | --- | --- |
+| Atlanta / 2 | Tagovailoa → Rush | Observed opening QB action |
+| Seattle / 3 | Lock → Darnold | Explicit official lineup |
+| Washington / 3 | Daniels → Mariota | Observed opening QB action |
+| Chicago / 4 | Keenum → Bagent | Official recap explicitly identifies his start against the Jets |
+| Seattle / 4 | Lock → Darnold | Observed opening QB action |
+| Seattle / 5 | Lock → Darnold | Reviewed official opening-possession corroboration |
+| Seattle / 6 | Lock → Darnold | Observed opening QB action |
+| New York Giants / 7 | Keep McCarthy | Explicit official lineup and postgame account; Winston takes an earlier run |
+| Philadelphia / 7 | Hurts → McKee | Observed opening QB action |
+| Seattle / 10 | Darnold → Lock | Explicit official starting announcement |
+| Arizona / 10 | Minshew → Beck | Official preview names his first start against the Rams; recap agrees |
+| Baltimore / 10 | Huntley → Brissett | Official account identifies first Baltimore start against the Chargers |
+| New England / 12 | Maye → DeVito | Official game notes identify first Patriots start |
+
+The Giants case reproduced a concrete reconciliation gap. Its opening drive begins with two running-back carries, then a Winston third-and-short run, then a McCarthy pass. Both retained play feeds identify the early Winston action. Official inactives identify McCarthy as starter, and the postgame account confirms his first start in that Houston win. The old local implementation held an explicit reviewed McCarthy lineup because it required the selected starter to equal the first observed QB.
+
+The existing service now allows an **explicit reviewed lineup** to select a roster-resolved QB observed on that opening drive. This is not automatic first-passer selection or a general multi-QB guess. Missing drive identity, later-drive-only participation and an identified incompatible opening QB action still hold. The weaker opening-drive corroboration level still requires exactly one observed QB on that drive. All document hash, quote, team/domain/date and game/event checks remain. Injury/pregame selection logic is untouched.
+
+First-observed remains Winston, both QBs remain participants, and starting is McCarthy with `reviewed_official_starter`. The conflict flag compares the supported starter against the preserved listed starter; an earlier participation difference alone does not force a label correction. The first matching McCarthy action identifies the supporting observation, not proof of personnel on the opening handoff. Repeating the reviewed reconciliation preserves the result and original evidence.
+
+Focused local checks:61tests/257assertions in4.20seconds. The new positive regression failed before the fix; four controls cover missing drive, later-drive-only participation, a conflicting opening QB action and multiple-QB corroboration. This qualifies the changed behavior locally. It does not claim a native production replay of every reconciliation gate or an applied repair. Stored documents observed after kickoff do not establish original pregame knowledge. Existing forecasts remain unchanged; a future application/release needs separate direction.
+
+
+The daily play reconciliation does not discover or interpret these documents automatically. The eight prepared assertions must be supplied through the existing single-game reviewed-evidence workflow in an explicitly authorized target before relying on the daily run to preserve their conclusions. Without that retained assertion, an opening-handoff conflict remains unresolved under the ordinary play-only path. The local case review therefore does not certify that deployment alone repairs all thirteen production labels.

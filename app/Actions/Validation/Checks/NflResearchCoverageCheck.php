@@ -58,6 +58,7 @@ class NflResearchCoverageCheck implements ValidationCheck
             && (bool) config('ai.features.nfl_game_context_research.enabled', true);
         $missing = $stale = $partial = $unlinked = $uncited = $held = $blocking = [];
         $covered = 0;
+        $refreshDeferred = [];
         foreach ($games as $game) {
             $id = (int) $game->id;
             $freshAfter = $now->subMinutes(app(ResearchRefreshPolicy::class)->freshnessMinutes(new Game((array) $game)));
@@ -103,7 +104,12 @@ class NflResearchCoverageCheck implements ValidationCheck
                 }
             }
 
-            $eligibility = data_get(json_decode($revision->brief ?? '{}', true), 'eligibility', []);
+            $brief = json_decode($revision->brief ?? '{}', true);
+            $refreshReason = data_get($brief, 'research_refresh.deferred_reason');
+            if (is_string($refreshReason) && preg_match('/\A[a-z0-9_]{1,96}\z/', $refreshReason)) {
+                $refreshDeferred[$id] = $refreshReason;
+            }
+            $eligibility = data_get($brief, 'eligibility', []);
             if (($eligibility['status'] ?? null) === 'hold'
                 || ($eligibility['data_complete'] ?? true) === false
                 || ! empty($eligibility['data_reasons'])) {
@@ -130,6 +136,7 @@ class NflResearchCoverageCheck implements ValidationCheck
                 'missing_game_ids' => $missing, 'stale_game_ids' => $stale, 'partial_game_ids' => $partial,
                 'unlinked_revision_game_ids' => $unlinked, 'uncited_game_ids' => $uncited,
                 'data_hold_game_ids' => $held, 'blocking_game_ids' => $blocking,
+                'research_refresh_deferred_reasons' => $refreshDeferred,
                 'near_kickoff_hours' => 24,
             ],
         ];

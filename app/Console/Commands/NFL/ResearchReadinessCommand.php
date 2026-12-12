@@ -32,6 +32,7 @@ class ResearchReadinessCommand extends Command
             $this->line($result['message']);
             $this->line('Stale/missing paired markets: '.json_encode($staleMarkets));
             $this->line('Data-held games: '.json_encode($result['metadata']['data_hold_game_ids']));
+            $this->line('Research refresh deferrals: '.json_encode($result['metadata']['research_refresh_deferred_reasons']));
             $this->line($ready ? 'NFL research readiness: PASS (no-edge passes are valid).' : 'NFL research readiness: FAIL.');
         }
 

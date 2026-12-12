@@ -175,7 +175,7 @@ it('registers NFL research coverage in both validator scopes and uses batched qu
 it('links newer research immediately while deduplicating repeated reviews of the same report', function (string $status) {
     $game = researchCoverageGame();
     $preview = ['outputs' => ['predicted_spread' => 3, 'predicted_total' => 45, 'win_probability' => 60], 'model_metadata' => [], 'model_version' => 'test'];
-    $this->mock(GeneratePredictionFromHistoricalElo::class, fn ($mock) => $mock->shouldReceive('preview')->andReturn($preview));
+    $this->mock(GeneratePredictionFromHistoricalElo::class, fn ($mock) => $mock->shouldReceive('previewPregame')->andReturn($preview));
     $this->mock(PlayerPropAnalyzer::class, fn ($mock) => $mock->shouldReceive('previewNflGame')->andReturn([]));
     $this->mock(EvidencePacket::class, function ($mock) {
         $mock->shouldReceive('forGame')->andReturn(['availability' => [], 'holds' => [], 'source_coverage' => []]);
@@ -264,5 +264,24 @@ it('keeps empty and report-only slates independent from historical revisions', f
         ->and($result['metadata']['eligible_game_ids'])->toBe([$game->id])
         ->and($result['metadata']['unlinked_revision_game_ids'])->toBe([$game->id])
         ->and($result['metadata']['missing_game_ids'])->toBe([]);
+    Http::assertNothingSent();
+});
+
+it('reports refresh deferrals separately from missing data without clearing partial reports', function () {
+    $game = researchCoverageGame();
+    $report = researchCoverageReport($game, ['status' => 'partial']);
+    $revision = researchCoverageRevision($game, $report);
+    $revision->update(['brief' => [...$revision->brief, 'research_refresh' => [
+        'deferred_reason' => 'research_game_attempt_limit_reached', 'evidence_current' => false, 'candidate_current' => false,
+    ]]]);
+    $result = researchCoverageResult();
+    expect($result['metadata'])->toHaveKey('research_refresh_deferred_reasons', [$game->id => 'research_game_attempt_limit_reached'])
+        ->and($result['status'])->toBe('warning')
+        ->and($result['metadata']['data_hold_game_ids'])->toBe([])
+        ->and($report->fresh()->status)->toBe('partial');
+    $this->mock(ResearchPipeline::class, fn ($mock) => $mock->shouldReceive('marketIsFresh')->once()->andReturn(true));
+    $this->artisan('nfl:research-readiness', ['--days-forward' => 2])
+        ->expectsOutputToContain('Research refresh deferrals: {"'.$game->id.'":"research_game_attempt_limit_reached"}')
+        ->assertFailed();
     Http::assertNothingSent();
 });

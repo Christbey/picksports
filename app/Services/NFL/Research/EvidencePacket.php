@@ -70,7 +70,7 @@ class EvidencePacket
                         continue;
                     }
                     $player = $matches->first();
-                    $availability[$player->id] = ['player_id' => $player->id, 'player_name' => $player->full_name, 'team_id' => $teamId, 'status' => 'Out', 'document_id' => $document->id, 'source_url' => $document->url, 'published_at' => $source->succeeded_at->toIso8601String(), 'observed_at' => $source->succeeded_at->toIso8601String(), 'injury_onset_known' => false, 'evidence' => $row['roster_status'].' on current official roster; injury onset unknown.', 'certainty' => 'confirmed'];
+                    $availability[$player->id] = ['player_id' => $player->id, 'player_name' => $player->full_name, 'team_id' => $teamId, 'team_side' => $document->team === $teams[0] ? 'home' : 'away', 'status' => 'Out', 'document_id' => $document->id, 'source_url' => $document->url, 'published_at' => $source->succeeded_at->toIso8601String(), 'observed_at' => $source->succeeded_at->toIso8601String(), 'injury_onset_known' => false, 'evidence' => $row['roster_status'].' on current official roster; injury onset unknown.', 'certainty' => 'confirmed'];
                 }
 
                 continue;
@@ -96,7 +96,7 @@ class EvidencePacket
                 if (! $status) {
                     continue;
                 }
-                $fact = ['player_id' => $player->id, 'player_name' => $player->full_name, 'team_id' => $teamId, 'status' => $status, 'document_id' => $document->id, 'source_url' => $document->url, 'published_at' => $document->published_at->toIso8601String(), 'observed_at' => $document->observed_at->toIso8601String(), 'evidence' => $document->title, 'certainty' => 'confirmed'];
+                $fact = ['player_id' => $player->id, 'player_name' => $player->full_name, 'team_id' => $teamId, 'team_side' => $document->team === $teams[0] ? 'home' : 'away', 'status' => $status, 'document_id' => $document->id, 'source_url' => $document->url, 'published_at' => $document->published_at->toIso8601String(), 'observed_at' => $document->observed_at->toIso8601String(), 'evidence' => $document->title, 'certainty' => 'confirmed'];
                 $existing = $availability[$player->id] ?? null;
                 if (! $existing || strcmp($fact['published_at'], $existing['published_at']) > 0) {
                     $availability[$player->id] = $fact;
@@ -179,7 +179,7 @@ class EvidencePacket
                     $payload['risk_flags'][] = 'source_conflict: '.$fact['player_name'].' has an official unavailable-status transaction; see '.$fact['source_url'];
                 }
             }
-            $payload['facts'][] = ['category' => 'injury', 'team_side' => 'game', 'claim' => $fact['player_name'].': '.$fact['status'].'. '.$fact['evidence'], 'certainty' => 'confirmed', 'source_urls' => [$fact['source_url']], 'player_id' => $fact['player_id'], 'effective_at' => $fact['published_at'], 'observed_at' => $fact['observed_at'], 'document_id' => $fact['document_id']];
+            $payload['facts'][] = ['category' => 'injury', 'team_side' => in_array($fact['team_side'] ?? null, ['home', 'away'], true) ? $fact['team_side'] : 'game', 'claim' => $fact['player_name'].': '.$fact['status'].'. '.$fact['evidence'], 'certainty' => 'confirmed', 'source_urls' => [$fact['source_url']], 'player_id' => $fact['player_id'], 'effective_at' => $fact['published_at'], 'observed_at' => $fact['observed_at'], 'document_id' => $fact['document_id']];
         }
         $payload['risk_flags'] = array_values(array_unique(array_merge($payload['risk_flags'] ?? [], $packet['holds'])));
         if ($packet['holds'] !== []) {

@@ -18,6 +18,7 @@ use App\Services\NFL\Research\EvidencePacket;
 use App\Services\NFL\Research\OfficialSourceIngestor;
 use App\Services\NFL\Research\RecommendationEligibility;
 use App\Services\NFL\Research\ResearchPipeline;
+use App\Services\NFL\Research\ResearchUncertaintyPolicy;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
@@ -699,4 +700,28 @@ it('keeps an empty official article unavailable despite surrounding page text', 
     ]);
     expect(fn () => app(OfficialSourceIngestor::class)->poll($source))->toThrow(RuntimeException::class, 'Empty source document');
     expect(ResearchDocument::count())->toBe(0)->and($source->fresh()->succeeded_at)->toBeNull();
+});
+
+it('preserves known team sides for official availability evidence without guessing legacy sides', function () {
+    $game = researchGame()->load('homeTeam', 'awayTeam');
+    foreach (['home' => $game->homeTeam, 'away' => $game->awayTeam] as $side => $team) {
+        $player = Player::factory()->create(['team_id' => $team->id, 'full_name' => ucfirst($side).' Reserve']);
+        $abbreviation = $team->abbreviation === 'WSH' ? 'WAS' : $team->abbreviation;
+        $source = ResearchSource::create(['key' => $abbreviation.':side:roster', 'team' => $abbreviation, 'kind' => 'roster', 'url' => 'https://example.com/'.$side, 'succeeded_at' => now()]);
+        ResearchDocument::create(['source_id' => $source->id, 'team' => $abbreviation, 'url' => $source->url, 'url_hash' => hash('sha256', $source->url), 'content_hash' => hash('sha256', $side), 'title' => 'Official roster', 'body' => 'Roster', 'observed_at' => now(), 'structured' => [['player_name' => $player->full_name, 'roster_status' => 'Reserve/Injured']]]);
+    }
+    $service = app(EvidencePacket::class);
+    $packet = $service->forGame($game);
+    expect(collect($packet['availability'])->pluck('team_side')->sort()->values()->all())->toBe(['away', 'home']);
+    $result = $service->reconcile(['status' => 'partial', 'facts' => [], 'risk_flags' => []], $packet);
+    expect(collect($result['facts'])->pluck('team_side')->sort()->values()->all())->toBe(['away', 'home'])
+        ->and($result['status'])->toBe('partial'); // Missing source coverage still holds.
+    $packet['holds'] = [];
+    $payload = ['status' => 'partial', 'facts' => [], 'sources' => ['https://example.com/home', 'https://example.com/away'], 'risk_flags' => [], 'decision_research' => ['supporting' => [['claim' => 'Home matchup']], 'opposing' => [['claim' => 'Away matchup']], 'unresolved' => [['reason_code' => 'routine_starter_confirmation', 'scope' => 'informational', 'blocking' => false]]]];
+    $policy = app(ResearchUncertaintyPolicy::class);
+    expect($policy->applyStatus($service->reconcile($payload, $packet))['status'])->toBe('ready');
+    unset($packet['availability'][0]['team_side']);
+    expect($policy->applyStatus($service->reconcile($payload, $packet))['status'])->toBe('partial');
+    $result = $service->reconcile(['status' => 'partial', 'facts' => [], 'risk_flags' => []], $packet);
+    expect($result['facts'][0]['team_side'])->toBe('game');
 });

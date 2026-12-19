@@ -25,6 +25,7 @@ use App\Services\CFB\Signals\CfbFootballSignalEvidence;
 use App\Services\CFB\Signals\CfbFrozenSignalEvidence;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Predictions\Football\FootballInputSnapshotBuilder;
+use App\Support\CFB\CfbWeek;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
@@ -215,7 +216,7 @@ class CfbInputSnapshotBuilder extends FootballInputSnapshotBuilder
             }
             if (data_get($release->configuration, 'spread.rating_baseline') === 'fpi_points') {
                 $rating = FpiRating::where('team_id', $inputs[$side]['team_id'])
-                    ->where('season', $event->season)->where('week', '<=', $game->week)
+                    ->where('season', $event->season)->where('week', '<=', CfbWeek::fpiWeek((int) $game->season, (int) $game->season_type, (int) $game->week, $snapshot->capturedAt))
                     ->where('created_at', '<=', $snapshot->capturedAt)
                     ->where('created_at', '<', $snapshot->cutoffAt)
                     ->where('updated_at', '<=', $snapshot->capturedAt)

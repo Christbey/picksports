@@ -1,6 +1,7 @@
 <?php
 
 use App\Support\CFB\CfbWeek;
+use Carbon\CarbonImmutable;
 
 it('calculates cfb week zero from the saturday before labor day week', function () {
     expect(CfbWeek::weekZeroDate(2024)->toDateString())->toBe('2024-08-24')
@@ -26,4 +27,12 @@ it('resolves current product week from the cfb calendar', function () {
     expect(CfbWeek::productWeekForDate(2026, '2026-08-29'))->toBe(0)
         ->and(CfbWeek::productWeekForDate(2026, '2026-09-03'))->toBe(1)
         ->and(CfbWeek::productWeekForDate(2026, '2026-09-11'))->toBe(2);
+});
+
+it('keeps postseason FPI on the regular season calendar without changing regular week limits', function () {
+    $capture = CarbonImmutable::parse('2026-12-19T12:00:00-06:00');
+    expect(CfbWeek::fpiWeek(2026, 3, 1, $capture))->toBe(15)
+        ->and(CfbWeek::fpiWeek(2026, 3, 2, $capture->addMonth()))->toBe(15)
+        ->and(CfbWeek::fpiWeek(2026, 2, 1, $capture))->toBe(1)
+        ->and(CfbWeek::fpiWeek(2026, 2, 0, $capture))->toBe(0);
 });

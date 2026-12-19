@@ -43,6 +43,12 @@ class CfbWeek
         return min($weeksSinceWeekOne + 1, 15);
     }
 
+    // ESPN restarts its postseason round counter. CFBD FPI snapshots stay on the season calendar.
+    public static function fpiWeek(int $season, int $seasonType, int $week, CarbonInterface $asOf): int
+    {
+        return $seasonType === 3 ? self::productWeekForDate($season, $asOf) : $week;
+    }
+
     public static function espnWeekForProductWeek(int $seasonType, int $week): int
     {
         if ($seasonType === self::REGULAR_SEASON_TYPE && $week === 0) {
@@ -94,7 +100,7 @@ class CfbWeek
         }
 
         return $date === null
-            ? now('America/New_York')
+            ? Carbon::now('America/New_York')
             : Carbon::parse($date, 'America/New_York');
     }
 

@@ -6,6 +6,7 @@ use App\Models\CFB\FpiRating;
 use App\Models\CFB\Game;
 use App\Models\CFB\TeamMetric;
 use App\Models\CFB\TeamSeasonAffiliation;
+use App\Support\CFB\CfbWeek;
 use Carbon\CarbonImmutable;
 
 class CfbStoredPregameInputs
@@ -36,7 +37,7 @@ class CfbStoredPregameInputs
             }
 
             $rating = FpiRating::where('team_id', $teamId)->where('season', $game->season)
-                ->where('week', '<=', $game->week)->where('updated_at', '<=', $now)
+                ->where('week', '<=', CfbWeek::fpiWeek((int) $game->season, (int) $game->season_type, (int) $game->week, $now))->where('updated_at', '<=', $now)
                 ->where('created_at', '<=', $now)->where('created_at', '<', $cutoff)
                 ->where('updated_at', '<', $cutoff)->orderByDesc('week')->orderByDesc('updated_at')->first();
             $metric = TeamMetric::where('team_id', $teamId)->where('season', $game->season)

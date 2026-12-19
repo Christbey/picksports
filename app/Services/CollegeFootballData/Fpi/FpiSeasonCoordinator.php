@@ -52,7 +52,7 @@ final class FpiSeasonCoordinator
         }
         $connection = (new FpiRating)->getConnection();
         $this->outsideTransaction($connection);
-        $existsSql = $connection->getSchemaGrammar()->compileTableExists(null, $connection->getTablePrefix().'cfbd_fpi_season_heads');
+        $existsSql = $connection->getSchemaBuilder()->getConnection()->getSchemaGrammar()->compileTableExists(null, $connection->getTablePrefix().'cfbd_fpi_season_heads');
         if (! is_string($existsSql) || ! $connection->scalar($existsSql, [], false)) {
             throw new RuntimeException('Install and explicitly activate the FPI season acquisition protocol before fetching.');
         }

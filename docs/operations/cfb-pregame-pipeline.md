@@ -261,3 +261,16 @@ provider request or change to explicit event/`--refresh-existing` behavior.
 Existing proof/validation internals, including inherited guarded hash-verified
 archive reads during ingestion, remain unchanged. A selected game is still
 subject to the action's full guards when its job runs.
+
+### Postseason core forecasts
+
+For season type 3, the compatible core capture prefers the approved
+`fpi_points` baseline when both teams have fresh calendar-week FPI rows
+at capture and meet the release sample minimum. ESPN postseason week 1 is
+a round number. Use the season calendar (capped at 15) for FPI imports and
+lookups. Scoring averages and records come from the frozen completed results
+for the current season. The capture stores the results hash and both FPI
+observations. Missing, stale, future or one-sided ratings retain the independent
+baseline. The same kickoff, release, challenger and betting holds apply.
+This path does not admit stored Elo, power ratings or personnel adjustments.
+Verify the published snapshot and spread baseline after a scoped rerun.

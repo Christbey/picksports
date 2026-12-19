@@ -6,6 +6,7 @@ use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Exceptions\EloAdmissionRefused;
 use App\Models\CalculationRelease;
 use App\Models\CFB\EloRating;
+use App\Models\CFB\FpiRating;
 use App\Models\CFB\Game;
 use App\Models\CFB\Team;
 use App\Models\ModelArtifact;
@@ -18,6 +19,7 @@ use App\Services\CFB\Predictions\CfbInputSnapshotBuilder;
 use App\Services\CFB\Predictions\CfbResultOnlyInputSnapshotBuilder;
 use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Support\CFB\CfbGameStart;
+use App\Support\CFB\CfbWeek;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -199,4 +201,32 @@ it('never replaces an actually promoted forecast challenger with result-only rec
     expect(app(CfbResultOnlyInputSnapshotBuilder::class)->supports($data))->toBeFalse();
     expect(fn () => app(CfbResultOnlyInputSnapshotBuilder::class)->build($event, $data))
         ->toThrow(EloAdmissionRefused::class, 'cfb_result_only_requires_supported_standalone_capture');
+});
+
+it('uses paired calendar-week postseason FPI and frozen scores while holding unverified Elo', function (): void {
+    [$event, $game, $release] = resultRecoveryFixture();
+    $event->update(['season_type' => '3']);
+    $game->update(['season_type' => 3, 'week' => 1]);
+    $data = CalculationReleaseData::fromModel($release);
+    $capture = fn () => app(CfbInputSnapshotBuilder::class)->build($event->fresh(), $data);
+    $week = CfbWeek::productWeekForDate(2026);
+    foreach ([$game->home_team_id => 24.4, $game->away_team_id => 9.0] as $team => $rating) {
+        $row = FpiRating::create(['team_id' => $team, 'season' => 2026, 'week' => $week, 'fpi' => $rating]);
+        if ($team === $game->home_team_id) {
+            expect($capture()->inputs)->toHaveKey('independent_result_rating');
+        }
+    }
+    $snapshot = $capture();
+    $output = app(CfbCalculator::class)->calculate($snapshot, $data);
+    expect($snapshot->inputs)->not->toHaveKey('independent_result_rating')
+        ->and($snapshot->inputs['home']['metrics']['points_per_game'])->toEqual(32.5)
+        ->and($output->diagnostics['spread_baseline'])->toBe('fpi_points')
+        ->and($output->diagnostics['fpi_home_margin'])->toEqual(15.4)
+        ->and($output->metadata['input_quality']['qualified'])->toBeFalse()
+        ->and($output->metadata['input_quality']['risk_flags'])->toContain('core_forecast_only', 'home_unverified_elo_provenance');
+    $published = app(GenerateCanonicalPrediction::class)->execute($game->fresh());
+    expect($published->publication_state)->toBe('published')
+        ->and($published->calculationRun->inputSnapshot->inputs['home']['metrics']['fpi'])->toEqual(24.4);
+    DB::table('cfb_fpi_ratings')->where('id', $row->id)->update(['updated_at' => now()->addHour()]);
+    expect($capture()->inputs)->toHaveKey('independent_result_rating');
 });

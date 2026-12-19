@@ -10,6 +10,7 @@ use App\Actions\ESPN\CFB\SyncPlayers;
 use App\Application\Predictions\Data\CalculationReleaseData;
 use App\Jobs\CFB\RunPregamePipeline;
 use App\Models\CanonicalPrediction;
+use App\Models\CFB\FpiRating;
 use App\Models\CFB\Game;
 use App\Models\CFB\GameDataCheck;
 use App\Models\CFB\PlayerInjury;
@@ -32,6 +33,7 @@ use App\Services\Predictions\CanonicalPayloadHasher;
 use App\Services\Sports\CfbGameCalendarRead;
 use App\Services\Validation\CfbValidationCoverage;
 use App\Support\CFB\CfbGameStart;
+use App\Support\CFB\CfbWeek;
 use Carbon\CarbonImmutable;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
@@ -198,11 +200,13 @@ class RunPregamePipelineCommand extends Command
                 }
             });
             if ($resultOnly) {
-                $this->warn('Using the approved completed-results baseline; core forecasts retain betting and personnel holds.');
+                $this->warn('Using core forecasts with eligible postseason FPI or the completed-results baseline; core forecasts retain betting and personnel holds.');
                 $context = ['resultOnly' => true, 'historyFingerprint' => app(CanonicalPayloadHasher::class)->hash(
-                    Game::whereBetween('season', [(int) $season - 1, (int) $season])->where('status', 'STATUS_FINAL')
-                        ->orderBy('id')->limit(10001)->get(['id', 'season', 'home_team_id', 'away_team_id',
-                            'home_score', 'away_score', 'neutral_site', 'game_date', 'created_at', 'updated_at'])->toArray()),
+                    [FpiRating::where('season', $season)->where('week', CfbWeek::productWeekForDate((int) $season))
+                        ->orderBy('id')->get(['id', 'team_id', 'fpi', 'updated_at'])->toArray(),
+                        Game::whereBetween('season', [(int) $season - 1, (int) $season])->where('status', 'STATUS_FINAL')
+                            ->orderBy('id')->limit(10001)->get(['id', 'season', 'home_team_id', 'away_team_id',
+                                'home_score', 'away_score', 'neutral_site', 'game_date', 'created_at', 'updated_at'])->toArray()]),
                     'refreshWindow' => now()->format('Y-m-d-H'), 'metricFailures' => [], 'teamFailures' => [],
                     'historyFailures' => [], 'playFailures' => [], 'metadataFailures' => $metadataFailures];
 
@@ -214,7 +218,7 @@ class RunPregamePipelineCommand extends Command
             if (! $provider->monthlyQuotaExhausted() && ! Cache::has($ratingsKey)) {
                 $ratingsRefreshed = $this->refreshShared('cfb:sync-season-affiliations', ['--season' => (int) $season]) === self::SUCCESS
                     && $this->refreshShared('cfb:import-fpi', ['--season' => (int) $season,
-                        '--week' => (int) $games->min('week'), '--require-data' => true,
+                        '--week' => $games->min(fn (Game $game): int => CfbWeek::fpiWeek((int) $game->season, (int) $game->season_type, (int) $game->week, now())), '--require-data' => true,
                         '--require-complete' => true]) === self::SUCCESS;
                 if ($ratingsRefreshed) {
                     Cache::put($ratingsKey, true, now()->addHours(24));

@@ -12,7 +12,8 @@ class CfbFeatureCoverage
 
         return [
             'spread_baseline' => $fpiBaseline ? 'fpi_points' : 'elo_scoring',
-            'elo' => ['role' => $fpiBaseline ? 'comparison_and_injury_reference' : 'spread_baseline',
+            'elo' => ['role' => isset($inputs['completed_results_hash']) ? 'excluded_unreviewed_policy'
+                : ($fpiBaseline ? 'comparison_and_injury_reference' : 'spread_baseline'),
                 'home_evidence' => data_get($inputs, 'home.elo_evidence'),
                 'away_evidence' => data_get($inputs, 'away.elo_evidence')],
             'paired_rating_family' => $pairedRating,

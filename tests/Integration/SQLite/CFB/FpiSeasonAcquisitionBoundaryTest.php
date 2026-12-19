@@ -7,6 +7,7 @@ use App\Models\CfbdTeamMapping;
 use App\Services\CollegeFootballData\CollegeFootballDataService;
 use App\Services\CollegeFootballData\Fpi\FpiSeasonCoordinator;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Connection;
 use Illuminate\Foundation\Testing\RefreshDatabaseState;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -61,6 +62,8 @@ it('preserves cold fetch coalescing with explicit busy and superseded failures b
 
 it('preserves a supported single complete FPI acquisition', function () {
     Http::preventStrayRequests();
+    // Artisan import can run on a connection that has not used Schema yet.
+    (new ReflectionProperty(Connection::class, 'schemaGrammar'))->setValue(DB::connection(), null);
     $team = Team::factory()->create(['school' => 'Single Ordering College', 'division' => 'FBS']);
     $this->mock(CollegeFootballDataService::class)->shouldReceive('getFpiSeasonSnapshot')->once()->with(2026)
         ->andReturn(['rows' => [['team' => 'Single Ordering College', 'fpi' => 12.5]], 'observed_at' => now()->toIso8601String()]);

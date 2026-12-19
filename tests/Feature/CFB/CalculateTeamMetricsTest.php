@@ -112,6 +112,7 @@ it('persists advanced cfb signal metrics from cfbd payloads', function () {
                     'explosiveness' => 1.48,
                     'havoc' => ['total' => 0.12],
                     'lineYards' => 3.25,
+                    'standardDowns' => ['ppa' => 0.23686303723472518],
                     'stuffRate' => 0.14,
                     'sackRate' => 0.04,
                 ],
@@ -137,7 +138,7 @@ it('persists advanced cfb signal metrics from cfbd payloads', function () {
         ->and((float) $metric->qb_environment_rating)->toBeGreaterThan(0.0)
         ->and((float) $metric->defensive_front_rating)->toBeGreaterThan(0.0)
         ->and((float) $metric->rating_consensus)->toBeGreaterThan(0.0)
-        ->and($metric->cfbd_advanced_payload)->toHaveKey('offense');
+        ->and(data_get($metric->fresh()->cfbd_advanced_payload, 'offense.standardDowns.ppa'))->toBe(0.2368630372);
 });
 
 it('rebuilds historical metrics without current team ratings or availability leaking backward', function () {

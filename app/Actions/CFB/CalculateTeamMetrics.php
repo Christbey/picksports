@@ -491,6 +491,17 @@ class CalculateTeamMetrics
         if ($this->metricBatch === null) {
             throw new EloAdmissionRefused('cfb_metric_requires_owned_writer', [], []);
         }
+        // MySQL stores JSON floats as doubles. Limit precision in the derived payload
+        // before recording the expected write, keeping exact post-save checks intact.
+        foreach (['cfbd_wepa_payload', 'cfbd_advanced_payload'] as $field) {
+            if (is_array($attributes[$field] ?? null)) {
+                array_walk_recursive($attributes[$field], static function (mixed &$value): void {
+                    if (is_float($value)) {
+                        $value = round($value, 10);
+                    }
+                });
+            }
+        }
         $row = TeamMetric::query()->where('team_id', $team->id)->where('season', $season)->lockForUpdate()->first() ?? new TeamMetric;
         $this->metricBatch->save($row, [...$attributes, 'team_id' => $team->id, 'season' => $season,
             'calculation_date' => now()->toDateString()]);

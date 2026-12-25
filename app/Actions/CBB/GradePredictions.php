@@ -20,6 +20,12 @@ class GradePredictions extends AbstractGradePredictions
     {
         $marketSpread = CbbBookmakerSpread::verifiedLine($prediction, $prediction->game);
         if ($marketSpread === null || ! is_numeric($prediction->predicted_spread)) {
+            // A repair may only be filling a missing evaluation. Leave the original
+            // ATS fields out of the update when we cannot verify the frozen line.
+            if ($prediction->graded_at !== null && $prediction->ats_pick_result !== null) {
+                return [];
+            }
+
             return ['ats_pick_side' => null, 'ats_pick_result' => null, 'ats_pick_edge' => null];
         }
 

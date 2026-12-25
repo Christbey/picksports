@@ -83,6 +83,9 @@ class PredictionEvaluationRecorder
                         : null,
                 ],
                 'market_comparison' => [
+                    ...($prediction instanceof CbbPrediction && $marketSpread === null && $prediction->ats_pick_result !== null
+                        ? ['ats_grade_status' => 'preserved_unverified']
+                        : []),
                     'bookmaker_home_spread' => $marketSpread['bookmaker_home_line'] ?? null,
                     'bookmaker_spread_convention' => $marketSpread === null
                         ? null

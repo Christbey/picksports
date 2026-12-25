@@ -4,7 +4,8 @@ namespace App\Actions\CBB;
 
 use App\Actions\Sports\AbstractGradePredictions;
 use App\Models\CBB\Prediction;
-use Illuminate\Database\Eloquent\Builder;
+use App\Support\Odds\CbbBookmakerSpread;
+use App\Support\Odds\MarketSpread;
 use Illuminate\Database\Eloquent\Model;
 
 class GradePredictions extends AbstractGradePredictions
@@ -15,21 +16,14 @@ class GradePredictions extends AbstractGradePredictions
 
     protected const GAMES_TABLE = 'cbb_games';
 
-    protected function baseUngradedFinalPredictionsQuery(bool $includeGraded = false): Builder
-    {
-        // Bulk grading remains ungraded-only; explicit game/repair callers may
-        // recheck current correction receipts through the shared locked writer.
-        return parent::baseUngradedFinalPredictionsQuery($includeGraded);
-    }
-
     protected function additionalGradingUpdates(Model $prediction, float $actualSpread, float $actualTotal): array
     {
-        $marketSpread = $prediction->vegas_spread;
-        if (! is_numeric($marketSpread) || ! is_numeric($prediction->predicted_spread)) {
-            return [];
+        $marketSpread = CbbBookmakerSpread::verifiedLine($prediction, $prediction->game);
+        if ($marketSpread === null || ! is_numeric($prediction->predicted_spread)) {
+            return ['ats_pick_side' => null, 'ats_pick_result' => null, 'ats_pick_edge' => null];
         }
 
-        $marketModelSpread = -(float) $marketSpread;
+        $marketModelSpread = MarketSpread::bookmakerHomeLineToHomeMargin($marketSpread);
         $predictedSpread = (float) $prediction->predicted_spread;
         $pickSide = $predictedSpread > $marketModelSpread ? 'home' : 'away';
         $coverMargin = $pickSide === 'home'

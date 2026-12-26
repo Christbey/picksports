@@ -9,6 +9,7 @@ use App\Models\CFB\GameDataCheck;
 use App\Models\CFB\Play;
 use App\Models\CFB\SourceAssessmentRevision;
 use App\Models\CFB\Team;
+use App\Services\CFB\Data\CfbArchivedPlays;
 use App\Services\CFB\Data\CfbGameDataValidator;
 use App\Services\CFB\Data\CfbPlayObservation;
 use App\Services\CFB\Data\CfbSourceAssessmentRecorder;
@@ -87,12 +88,25 @@ class SyncPlays extends AbstractSyncPlays
     /** Reuse exactly one capture, refusing a changed context or newer observed head. */
     public function apply(CfbPlayObservation $observation): int
     {
+        return $this->persistObservation($observation, false);
+    }
+
+    public function applyArchived(CfbPlayObservation $observation): int
+    {
+        return $this->persistObservation($observation, true);
+    }
+
+    private function persistObservation(CfbPlayObservation $observation, bool $archive): int
+    {
         if (! $observation->complete) {
             return 0;
         }
         $game = Game::on($observation->connection->getName())->findOrFail($observation->gameId);
         if ($game->getConnection() !== $observation->connection || $game->getConnection()->getPdo() !== $observation->pdo) {
             throw new \RuntimeException('Play observation connection changed; preserving stored plays.');
+        }
+        if ($archive) {
+            app(CfbArchivedPlays::class)->verify($observation->gameId, $observation->sourceHash);
         }
         $response = $observation->payload;
         $identity = $observation->identity;
@@ -103,7 +117,7 @@ class SyncPlays extends AbstractSyncPlays
             $dtos[] = FootballPlayData::fromEspnResponse($raw, $index);
         }
 
-        return $game->getConnection()->transaction(function () use ($game, $response, $identity, $dtos, $observation) {
+        return $game->getConnection()->transaction(function () use ($game, $response, $identity, $dtos, $observation, $archive) {
             $locked = $this->lockPlayGame($game, $identity);
             $hasher = app(CanonicalPayloadHasher::class);
             $head = $this->observedHead($locked);
@@ -137,6 +151,9 @@ class SyncPlays extends AbstractSyncPlays
                 }
                 $connection = $locked->getConnection()->getName();
                 $stored = Play::on($connection)->where('game_id', $locked->id)->orderBy('id')->lockForUpdate()->get()->keyBy('espn_play_id');
+                if ($archive && ($locked->status !== 'STATUS_FINAL' || array_diff_key($stored->all(), $rows))) {
+                    throw new \RuntimeException('Archived admission must preserve every stored final-game play.');
+                }
                 $same = $stored->count() === count($rows);
                 foreach ($rows as $id => $attrs) {
                     $prior = $stored->get($id);
@@ -186,6 +203,9 @@ class SyncPlays extends AbstractSyncPlays
                         default => throw new \RuntimeException('Exact play identity comparison is unsupported.'),
                     };
                     $row = $query->lockForUpdate()->first() ?? (new Play)->setConnection($connection)->forceFill(['game_id' => $locked->id]);
+                    if ($archive) {
+                        $attrs['source_state'] = CfbArchivedPlays::POINTER;
+                    }
                     $row->fill([...$attrs, 'true_epa' => null, 'expected_points_before' => null, 'expected_points_after' => null, 'epa_calculated_at' => null])->save();
                     $retainedIds[] = $row->getKey();
                 }

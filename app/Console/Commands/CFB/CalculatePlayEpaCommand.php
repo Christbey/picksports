@@ -94,6 +94,7 @@ class CalculatePlayEpaCommand extends Command
                     'period',
                     'clock',
                     'source_state',
+                    'source_revision',
                     'is_scoring_play',
                     'play_type',
                     'play_text',

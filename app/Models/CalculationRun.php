@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\CachesJsonArrayCasts;
+use App\Services\ProviderData\HistoricalJsonReader;
 use App\Support\Models\GuardsCoreEvidenceMutations;
 use Database\Factories\CalculationRunFactory;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
@@ -17,7 +18,9 @@ use LogicException;
 class CalculationRun extends Model
 {
     /** @use HasFactory<CalculationRunFactory> */
-    use CachesJsonArrayCasts;
+    use CachesJsonArrayCasts {
+        decodeArrayAttribute as private decodeInlineArray;
+    }
 
     use GuardsCoreEvidenceMutations;
     use HasFactory, HasUuids;
@@ -44,6 +47,16 @@ class CalculationRun extends Model
         'failure_code',
         'failure_message',
     ];
+
+    protected function decodeArrayAttribute($key, $value): mixed
+    {
+        $decoded = $this->decodeInlineArray($key, $value);
+        if ($key !== 'diagnostics' || ! is_array($decoded) || ! array_key_exists(HistoricalJsonReader::MARKER, $decoded)) {
+            return $decoded;
+        }
+
+        return app(HistoricalJsonReader::class)->resolve($this->getTable(), 'diagnostics', $this->getKey(), $decoded, ['event_input_snapshot_id' => $this->event_input_snapshot_id]);
+    }
 
     protected function casts(): array
     {

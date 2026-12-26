@@ -2,6 +2,7 @@
 
 namespace App\Models\CFB;
 
+use App\Services\ProviderData\HistoricalJsonReader;
 use Database\Factories\CfbPlayFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -40,6 +41,16 @@ class Play extends Model
         'home_score',
         'away_score',
     ];
+
+    public function getSourceStateAttribute(?string $value): mixed
+    {
+        $decoded = $this->fromJson($value);
+        if (! is_array($decoded) || ! array_key_exists(HistoricalJsonReader::MARKER, $decoded)) {
+            return $decoded;
+        }
+
+        return app(HistoricalJsonReader::class)->resolve($this->getTable(), 'source_state', $this->getKey(), $decoded, ['game_id' => $this->game_id, 'espn_play_id' => $this->espn_play_id]);
+    }
 
     protected function casts(): array
     {

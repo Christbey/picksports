@@ -39,7 +39,7 @@ function cbbSyntheticPipeline(array $results, array &$called): void
         'cbb:grade-predictions' => '{--season=}',
         'cbb:calculate-elo' => '{--season=}',
         'cbb:calculate-team-metrics' => '{--season=}',
-        'cbb:generate-canonical-predictions' => '{--season=}',
+        'cbb:generate-canonical-predictions' => '{--season=} {--days-forward=8}',
     ];
     foreach ($signatures as $name => $options) {
         Artisan::command($name.' '.$options, function () use ($name, $results, &$called): int {

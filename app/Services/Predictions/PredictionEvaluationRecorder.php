@@ -2,7 +2,9 @@
 
 namespace App\Services\Predictions;
 
+use App\Models\CBB\Prediction as CbbPrediction;
 use App\Models\PredictionEvaluation;
+use App\Support\Odds\CbbBookmakerSpread;
 use App\Support\Odds\MarketSpread;
 use Illuminate\Database\Eloquent\Model;
 
@@ -26,7 +28,9 @@ class PredictionEvaluationRecorder
         $calibratedLogLoss = $this->logLoss($actualHomeWin, $calibratedProbability);
         $activeLogLoss = $this->logLoss($actualHomeWin, $activeProbability);
 
-        $marketSpread = $this->extractMarketSpread($prediction);
+        $marketSpread = $prediction instanceof CbbPrediction && CbbBookmakerSpread::verifiedLine($prediction, $game) === null
+            ? null
+            : $this->extractMarketSpread($prediction);
         $marketSpreadError = $marketSpread === null
             ? null
             : abs($actualSpread - $marketSpread['home_margin']);
@@ -79,6 +83,9 @@ class PredictionEvaluationRecorder
                         : null,
                 ],
                 'market_comparison' => [
+                    ...($prediction instanceof CbbPrediction && $marketSpread === null && $prediction->ats_pick_result !== null
+                        ? ['ats_grade_status' => 'preserved_unverified']
+                        : []),
                     'bookmaker_home_spread' => $marketSpread['bookmaker_home_line'] ?? null,
                     'bookmaker_spread_convention' => $marketSpread === null
                         ? null

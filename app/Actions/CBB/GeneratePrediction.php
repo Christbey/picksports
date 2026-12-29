@@ -18,12 +18,15 @@ use App\Services\CBB\CbbSeasonInputs;
 use App\Services\Predictions\PredictionDeliverySource;
 use App\Services\Sports\Elo\EloAdmissionMode;
 use App\Services\Sports\SportsDateWindowService;
+use App\Support\Odds\CbbBookmakerSpread;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
 
 class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
 {
+    private ?array $bookmakerSpread = null;
+
     protected const SPORT_KEY = 'cbb';
 
     protected const TEAM_METRIC_MODEL = TeamMetric::class;
@@ -248,11 +251,19 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
 
     protected function getVegasSpread(Model $game): ?float
     {
+        $this->bookmakerSpread = null;
         if ($game->odds_updated_at === null || $game->odds_updated_at->lt(now()->subHours(36))) {
             return null;
         }
 
         return parent::getVegasSpread($game);
+    }
+
+    protected function bookmakerHomePoint(Model $game, array $bookmaker, array $market, array $outcome): ?float
+    {
+        $this->bookmakerSpread = CbbBookmakerSpread::capture($game, $bookmaker, $market);
+
+        return parent::bookmakerHomePoint($game, $bookmaker, $market, $outcome);
     }
 
     protected function isHomeTeamOutcome(string $outcomeName, Model $game): bool
@@ -289,6 +300,10 @@ class GeneratePrediction extends AbstractCollegeBasketballPredictionGenerator
             return null;
         }
         $metadata = $data['model_metadata'] ?? [];
+        if ($this->bookmakerSpread !== null) {
+            $metadata['market_context']['bookmaker_spread'] = $this->bookmakerSpread;
+            $data['_snapshot']['market_context']['bookmaker_spread'] = $this->bookmakerSpread;
+        }
         $metadata['season_inputs'] = $this->seasonEvidence;
         if (isset($this->metadata['score_margin_rating'])) {
             $metadata['score_margin_rating'] = $this->metadata['score_margin_rating'];

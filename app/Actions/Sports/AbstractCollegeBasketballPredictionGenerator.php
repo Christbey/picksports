@@ -574,7 +574,7 @@ abstract class AbstractCollegeBasketballPredictionGenerator extends AbstractPred
                 if ($market['key'] === 'spreads') {
                     foreach ($market['outcomes'] as $outcome) {
                         if ($this->isHomeTeamOutcome($outcome['name'], $game)) {
-                            return (float) $outcome['point'];
+                            return $this->bookmakerHomePoint($game, $bookmaker, $market, $outcome);
                         }
                     }
                 }
@@ -583,6 +583,11 @@ abstract class AbstractCollegeBasketballPredictionGenerator extends AbstractPred
         }
 
         return null;
+    }
+
+    protected function bookmakerHomePoint(Model $game, array $bookmaker, array $market, array $outcome): ?float
+    {
+        return is_numeric($outcome['point'] ?? null) ? (float) $outcome['point'] : null;
     }
 
     protected function isHomeTeamOutcome(string $outcomeName, Model $game): bool

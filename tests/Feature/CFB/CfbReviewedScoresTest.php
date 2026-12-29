@@ -36,3 +36,11 @@ it('excludes missing scoring plays and duplicate entries from EPA', function () 
         expect((new PlayEpaDataService)->isEpaEligiblePlay((object) [$flag => true, 'down' => 1, 'distance' => 10, 'yards_to_endzone' => 50]))->toBeFalse();
     }
 });
+
+it('rejects a changed Army scoring ledger even on the reviewed play revision', function () {
+    $game = (new Game)->forceFill(['espn_event_id' => '401874423']);
+    $review = json_decode(file_get_contents(resource_path('data/cfb/reviewed-scores.json')), true)['401874423'];
+    $plays = collect([(object) ['source_revision' => $review['plays']]]);
+    $changed = [['id' => 'replacement']];
+    expect((new CfbReviewedScores)->apply($game, $plays, 'new-box', [], $changed))->toBe([$changed, false, null, []]);
+});

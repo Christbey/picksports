@@ -17,7 +17,11 @@ final class CfbReviewedScores
     {
         self::$reviews ??= json_decode(file_get_contents(resource_path('data/cfb/reviewed-scores.json')), true, flags: JSON_THROW_ON_ERROR);
         $review = self::$reviews[$game->espn_event_id] ?? null;
-        if (! $review || $review['box'] !== $hash || $plays->isEmpty() || ! $plays->every(fn ($p) => $p->source_revision === $review['plays'])) {
+        // A provider refresh may change non-scoring fields. The caller has already
+        // verified the complete archive hash, event, teams and final scores.
+        $sameLedger = isset($review['ledger']) && hash_equals($review['ledger'],
+            hash('sha256', json_encode($ledger, JSON_THROW_ON_ERROR | JSON_PRESERVE_ZERO_FRACTION)));
+        if (! $review || ($review['box'] !== $hash && ! $sameLedger) || $plays->isEmpty() || ! $plays->every(fn ($p) => $p->source_revision === $review['plays'])) {
             return [$ledger, false, null, []];
         }
         if (! isset($review['points'])) {

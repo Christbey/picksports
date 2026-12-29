@@ -43,6 +43,7 @@ class CfbScoringLedger
         if (! is_array($ledger)) {
             throw new RuntimeException('Invalid scoring ledger.');
         }
+        $plays = app(CfbReviewedFieldPosition::class)->normalize($game, $check->source_hash, $plays);
         [$ledger, $reviewed, $boundary, $excluded] = app(CfbReviewedScores::class)->apply($game, $plays, $check->source_hash, $competition, $ledger);
         $positions = $plays->values()->pluck('espn_play_id')->flip();
         $allKickConversions = $this->allKickConversions($payload, $ledger);

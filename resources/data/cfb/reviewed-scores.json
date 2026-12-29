@@ -1,0 +1,578 @@
+{
+  "401281944": {
+    "box": "0f3a27d94d7a8fb135ec0f8d4f9ef548a466c6e69521afecb220eece5d8eb969",
+    "plays": "e74d24444732f2be033240bb0518d1f5edd3c40c5948574d90bce3ec53ad90be",
+    "points": [
+      6,
+      0,
+      7,
+      7,
+      7,
+      7,
+      0,
+      3,
+      7,
+      2,
+      7,
+      7,
+      3,
+      7
+    ]
+  },
+  "401282061": {
+    "box": "cef2ce2b6cab87f6285c53a9b4c791d836cfae13beb6cd966261355b5e6785bd",
+    "plays": "3f4a40f3ddcf572a6b67073fce53facb07be90a97f17860d3a14070a17c287bc",
+    "points": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      0,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "401282121": {
+    "box": "6bd33c6b9848124a0a8dc8a3a5786a7610fee8fd2a71704063cf1cf2b4b09236",
+    "plays": "6ea66113f1f3691d2b4c0b66d28ec5e0903236075781512c389fba1dd946b9e9",
+    "points": [
+      3,
+      7,
+      3,
+      7,
+      7,
+      3,
+      7,
+      7,
+      7,
+      8
+    ]
+  },
+  "401282146": {
+    "box": "9e0b615f77013c1e95828cd54f7dc30f5256feb252b05a3e8aa7034e9322422d",
+    "plays": "b4d7ba6a869aab8d7a43f9336daf0ca63a7c13fcb3773b0d39117d129111240b"
+  },
+  "401282264": {
+    "box": "72471a56a6363dedebf1aadef29fd90e19cdbfaadc54e8c450d2473659c2eb2d",
+    "plays": "81132ed7b11d0e089b9d9aeb7fde7e7c6fee27a0641185e80a9ce36f0507a965",
+    "points": [
+      3,
+      7,
+      0,
+      3,
+      7,
+      0,
+      3,
+      7,
+      3,
+      7,
+      7,
+      7
+    ]
+  },
+  "401282668": {
+    "box": "5c17e65ed26c0b2406ecfbd78928b80c8d0ade628d800feddb64adde0dd19b58",
+    "plays": "064d05118bd20060140bdb15db583a7dbcce942def81c4a1b5e56eac5586b479",
+    "points": [
+      7,
+      7,
+      7,
+      6,
+      2,
+      3,
+      7,
+      7,
+      7,
+      3,
+      7,
+      7,
+      7
+    ]
+  },
+  "401282717": {
+    "box": "48d22eb36c2e2a313c16abe9f13fbad4238698316292c5cd07a84ef13b774e37",
+    "plays": "233c29d76686d5f2b26dfd609a4892c8f0f14e17fc6a3c4025835bb1cf9cbb9d"
+  },
+  "401287910": {
+    "box": "988ec3343c039e8e44b94f34a2d6656ac30a96784d07708db6423edb53118e4e",
+    "plays": "f363cfecd4dd7eaedc1594eb21b30a9ffdbd8cbb46a75b16e86dbce7be099d70",
+    "points": [
+      6,
+      7,
+      8,
+      7,
+      7,
+      7,
+      7,
+      3,
+      7,
+      3,
+      7,
+      7
+    ]
+  },
+  "401301039": {
+    "box": "7cc9e23457852419a6445e4030ffbe79c9b72b9a90b49dbc2d8b49bbb285ea68",
+    "plays": "fdd8c88d751e264c13de79da5afc91cf4342870c4bea170b11cfff71e74afada",
+    "points": [
+      7,
+      7,
+      3,
+      7,
+      7,
+      7,
+      8,
+      7
+    ]
+  },
+  "401309577": {
+    "box": "9f577eba81aec606a64c2c3eb60d90ccd150f39ea8a232e6baad9204652e96b9",
+    "plays": "1a054ce17135d8c47f6741db441113a6026ac347ac69bebc658c173853af9650",
+    "points": [
+      7,
+      7,
+      7,
+      3,
+      7,
+      7,
+      8,
+      7,
+      8,
+      3,
+      7,
+      3,
+      3
+    ]
+  },
+  "401309591": {
+    "box": "a1701bb02351103874fae6c06928c0d9a09d35ff40b5022bdcb75ec8cdd62c99",
+    "plays": "0b1ba7b00bdd37df60baf1b875241e2966d4bc8998a3884a3e6b3e8c4ab1d3da",
+    "points": [
+      7,
+      7,
+      3,
+      7,
+      7,
+      7,
+      6,
+      3
+    ]
+  },
+  "401309619": {
+    "box": "d0d3f25f135d9ce9bd8887e001a29900cdbb2c75fe96ba790b59654367c829c4",
+    "plays": "8329b29acdbbee2bf06b3c864f47d80465eaf4159f72991ed86d4bc3230b6e96"
+  },
+  "401309856": {
+    "box": "ea4a9c7f1937ffdc45b3a90ecbab40fb5fde803f4a9f3b45c990a84c2534c749",
+    "plays": "3e6265e23cf7f73ef426ff74ecd9b39d2fd25dfc524e43be2d51414c51330fe3",
+    "points": [
+      7,
+      3,
+      3,
+      7,
+      7,
+      7,
+      6,
+      8,
+      7,
+      7,
+      0,
+      2
+    ]
+  },
+  "401309871": {
+    "box": "a73f0123899045a3b41de7ee6466d3d6c023fa512b568e2156fa7472b02b21dc",
+    "plays": "4d4fdde3e47cbf5b0122ce19d81cd66cc035b2ae8a21f95d696b78a898c6221a",
+    "points": [
+      3,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      8
+    ]
+  },
+  "401310694": {
+    "box": "5142992b4c5d8786ec479c2c84b9572cf6df1aa119baec6ccc3cc9b530931f26",
+    "plays": "dd1b1c2e5c0202f76cb376c623384d67deec8cce1941d98611ba4104381c84a0",
+    "points": [
+      3,
+      3,
+      3,
+      7,
+      3,
+      7,
+      3,
+      3,
+      8,
+      7,
+      7,
+      8,
+      6
+    ]
+  },
+  "401310747": {
+    "box": "97f307aec9a98f9da3978a64bd040bf63b48e65fba5b787a07abb73cfee7bed1",
+    "plays": "6b9cbbeea0c7497f4f41432ecad230ae5772f85f5c35c866dd7334c3c95563c4"
+  },
+  "401328367": {
+    "box": "432da764fc6815b583bf8f8c5cbce95ccb38f3f1d8340bb69956b95b844d3e55",
+    "plays": "7d5054c7b374bf36caf9a3fb49df349d329cb358e3d2d22e20f4d9a4cb081e2d",
+    "points": [
+      8,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "401404032": {
+    "box": "f51c45837ce53fb9aab81ff621861e1e9d1e0324cf8785c8224e7a811aeb2a92",
+    "plays": "c9884a5c558a80b00a6828b1301658fd9636ad1b0cdf7cfc910ae19165f8fa86",
+    "points": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      0,
+      7,
+      7,
+      7,
+      3,
+      7
+    ]
+  },
+  "401404122": {
+    "box": "d12849796a5d28593bd8bf4b410c2b8d979b2691e32c43872fd81cc506bb960a",
+    "plays": "f2514e96b1bae002835880d56906a8a8f388e1eb4a818fbebef5b6ea687f6a35",
+    "points": [
+      7,
+      7,
+      3,
+      6,
+      7,
+      7,
+      7,
+      3,
+      7,
+      7,
+      8,
+      7,
+      7,
+      7,
+      3,
+      3,
+      3,
+      0
+    ]
+  },
+  "401405078": {
+    "box": "52c520a93cc3711d900b3e2b26d2721421cb141c94ae02c1eb167e4fc7cfd323",
+    "plays": "c4ae880744e024a93128780ac9d7ad1ced7512836a10933f37b8af269fe9f7c4",
+    "points": [
+      7,
+      7,
+      7,
+      3,
+      0,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "401415024": {
+    "box": "6de31e2e11b248dee50c2f43afcd8b908d0e0947b5bc2ffe7efb8ebbd5c147ae",
+    "plays": "e05a9e1108ada7e6aac13c9f1a9235570670c4efc8a02307c4bd7bb328032e76",
+    "points": [
+      0,
+      3,
+      6,
+      7,
+      7,
+      7,
+      6,
+      7,
+      7,
+      3,
+      7
+    ]
+  },
+  "401415618": {
+    "box": "5c95f9877601a9e29369b7eb830e4560b44c99424f9bf179a5a883b2e87e6356",
+    "plays": "6ea2aa9ce21ad1c4a7e56f9e2477055ae11c446f2f2c59e99a7566637bee8a8c",
+    "points": [
+      7,
+      7,
+      7,
+      0,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6
+    ]
+  },
+  "401415619": {
+    "box": "5d2da340780b560d5b94f9b14e2bf6fa17d2fb3f15589c91ba95bd08aedd20bd",
+    "plays": "64b24e1c8e5f0e50b4d09e79faa9f12cb3d915599c9a3ada700652c56fd7760a",
+    "points": [
+      7,
+      0,
+      7,
+      7,
+      3,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "401415637": {
+    "box": "106d29785d5f46e32af4984e783dffcef6e6f35a9cc40874a8c73de5c8c618a9",
+    "plays": "10d2a199ee466a932c8a332e4093f98c4e00cce646fc9fb064e1a84f3767c885"
+  },
+  "401415640": {
+    "box": "5455e9c76a70890bcd228c5146e32dbb498ae6df73114120e492aacea9815692",
+    "plays": "49193816bbfbbb636df5e2e4b3b88926badd6efd55e01e6b19f64b938c375254",
+    "points": [
+      7,
+      7,
+      7,
+      0,
+      7,
+      7,
+      3,
+      7,
+      7,
+      6
+    ]
+  },
+  "401416595": {
+    "box": "6aadef65594faad2e3b39afd11c08b5b90dd8d43bc778907b2f174584b9c87f4",
+    "plays": "44750a25c6115270069431cecab0462173f6fe0075f6b62b56775538b66b436e"
+  },
+  "401418839": {
+    "box": "cddeddc4f6fbd3a37f85ffca407364bf7ec74be7e77afe6d4b3e9b918f2486bb",
+    "plays": "4c387e58bee0e116519fa3f1b26c1d680c5a2cb1059d17ff5c5925246ccff3f9",
+    "points": [
+      6,
+      3,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6
+    ]
+  },
+  "401426542": {
+    "box": "a8631b3873e3fc7394c5ec2745a682ac8e664f6053c844f6b03db7188af4dda8",
+    "plays": "9cc85fc95ffb94f2a56a4845cbfe2b793da21c11c3d86caf59d8fb482b94aae9"
+  },
+  "401426545": {
+    "box": "2e5d6586455ad19fa513f7dea2f3ccc28920494de4ea1177c21a14e3fa4c88a7",
+    "plays": "564b003e2c8942e9c50c6cb9c0e905c0f4c99b2042cba65553a061cd911c8df2",
+    "points": [
+      0,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "401426564": {
+    "box": "7bc88e0ab3f6bf7ff7ffb75121de8a8bb83197e99da9f326b2edff397ebee9a1",
+    "plays": "4280c62ffbc3fb5a1945b0b0fda53453f1712e8987599adca955feb65680d322",
+    "points": [
+      3,
+      7,
+      7,
+      7,
+      0,
+      7,
+      3,
+      8,
+      7,
+      7,
+      7,
+      0,
+      6,
+      7
+    ]
+  },
+  "401520256": {
+    "box": "be5986cd7d5cdb9986cd5f9a3432968658702fffce2d4d6b3df4a31cdc75a777",
+    "plays": "587bc087f764aaf9e39037b08242ef781c8993e6437188522f42343ef6513cba"
+  },
+  "401525831": {
+    "box": "6cc422eb51489dd09d714f8f0debb8d8927b7a76ffb33e46c04b6c57e1fa4c5b",
+    "plays": "772edccceaf2818d2e6ebbaa95fce2f53b08a45868ae3d87fc87a2fa1350671d",
+    "points": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      6
+    ]
+  },
+  "401532629": {
+    "box": "a8f22f08c086cfa18dd6037dafef5ea045e5023b72bdc860d9729896ef75a2f5",
+    "plays": "eef050943858ebf8d7c29683b1da1cefc46679b1d352ef45f17da0e2b7380fea",
+    "points": [
+      7,
+      7,
+      7,
+      3,
+      7,
+      7,
+      7,
+      7,
+      7,
+      3,
+      0,
+      0,
+      7,
+      7,
+      3,
+      6
+    ]
+  },
+  "401628428": {
+    "box": "487bf232ee730822af926501cbe33b5dc1ea74b45761eaed0c50315b146f5ea1",
+    "plays": "b4e7ad921cf8f90d47cae9858dba5542aa2acb2913d90913887a4f70e7852352"
+  },
+  "401635612": {
+    "box": "2380283f0065d01de8c21c2154aac86fedf0f093357ef47ef4135a2350c40d42",
+    "plays": "f1467f02abb6e07bd87a4f21b8677d17d82a1e51fff3a9814ac444759f647e6c",
+    "points": [
+      3,
+      0,
+      7,
+      7,
+      7,
+      7,
+      3,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  "401636613": {
+    "box": "df4feec96332117f87b52583543b6ff17d9a564a89b5d5568ddff60daf015de8",
+    "plays": "27146a49f6d4e0f7f21285dbb04ea1422189b0aef572c1e76a6cb90e5bec0f87",
+    "points": [
+      7,
+      8,
+      7,
+      7,
+      7,
+      3,
+      7,
+      7,
+      7,
+      7,
+      7,
+      3,
+      7,
+      3,
+      3,
+      7,
+      6
+    ]
+  },
+  "401643846": {
+    "box": "22841409426edd2d3ef7e7f93b87289663f4bcc89fa9d54574c27de9df7af1b5",
+    "plays": "29cfd6731c35bd5291e2ec0de5708414838fd2025a4b1411e088d60125dd9c5e",
+    "points": [
+      7,
+      7,
+      3,
+      3,
+      7,
+      7,
+      7,
+      7,
+      3,
+      3,
+      6,
+      8
+    ]
+  },
+  "401644731": {
+    "box": "e9d4aa8452923e57642aff23b8f8fee46a4b331eec606ba82232fe8bcf609c7c",
+    "plays": "4d4bd3ea9b382be48ffa57fc31e9767f19f9e198961a859c8a0475f8d2998018",
+    "points": [
+      6,
+      3,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      2,
+      3,
+      7,
+      7
+    ]
+  },
+  "401644763": {
+    "box": "8a30c443bf6bff1a03fb6d26b1bfa0a84ea0bce3130a5653652f3627044dd0ba",
+    "plays": "8b7c2d484f594ae48a14c3093bd7a49b87a010164acb7a4db5e7d8a5ffa776f8",
+    "points": [
+      7,
+      7,
+      7,
+      3,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      3,
+      6,
+      8,
+      3,
+      6
+    ]
+  },
+  "401677087": {
+    "box": "7522120eb3f832c54a2bca9c1fd125468d3cf6867338986026758faf42a4cc38",
+    "plays": "19c67db0b992c355f1c89eebc46e8b4a9c3c3df0c202c89fff30a6b133530755"
+  }
+}

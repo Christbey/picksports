@@ -43,6 +43,7 @@ class CfbScoringLedger
         if (! is_array($ledger)) {
             throw new RuntimeException('Invalid scoring ledger.');
         }
+        [$ledger, $reviewed, $boundary, $excluded] = app(CfbReviewedScores::class)->apply($game, $plays, $check->source_hash, $competition, $ledger);
         $positions = $plays->values()->pluck('espn_play_id')->flip();
         $allKickConversions = $this->allKickConversions($payload, $ledger);
         $scores = [];
@@ -92,11 +93,22 @@ class CfbScoringLedger
         }
         $home = $away = 0;
 
-        return $plays->map(function ($play) use ($scores, &$home, &$away) {
+        return $plays->map(function ($play) use ($scores, &$home, &$away, $reviewed, $boundary, $excluded) {
             $normalized = clone $play;
+            if (in_array((string) $play->espn_play_id, $excluded, true)) {
+                $normalized->is_scoring_play = false;
+                $normalized->excluded_score_entry = true;
+            }
             if (isset($scores[(string) $play->espn_play_id])) {
                 [$home, $away] = $scores[(string) $play->espn_play_id];
                 $normalized->is_scoring_play = true;
+                if ($reviewed) {
+                    $normalized->reviewed_score = true;
+                    if ((string) $play->espn_play_id === $boundary) {
+                        $normalized->score_boundary = true;
+                        $normalized->is_scoring_play = false;
+                    }
+                }
                 $normalized->scoring_ledger_verified = true;
             }
             $normalized->home_score = $home;

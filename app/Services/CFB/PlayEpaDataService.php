@@ -31,6 +31,9 @@ class PlayEpaDataService
 
     public function isEpaEligiblePlay(object $play): bool
     {
+        if (($play->excluded_score_entry ?? false) || ($play->score_boundary ?? false)) {
+            return false;
+        }
         $playType = strtolower(trim((string) ($play->play_type ?? '')));
         $playText = strtolower((string) ($play->play_text ?? ''));
         $down = is_numeric($play->down ?? null) ? (int) $play->down : null;

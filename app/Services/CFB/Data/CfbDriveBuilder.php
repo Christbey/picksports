@@ -47,6 +47,9 @@ class CfbDriveBuilder
         $beforeAway = 0;
         $errors = [];
         foreach ($plays as $play) {
+            if ($play->excluded_score_entry ?? false) {
+                continue;
+            }
             $raw = $play->source_state ?? [];
             $period = (int) $play->period;
             $half = $period <= 2 ? 1 : ($period <= 4 ? 2 : $period);
@@ -60,6 +63,11 @@ class CfbDriveBuilder
             $deltaHome = (int) $play->home_score - $beforeHome;
             $deltaAway = (int) $play->away_score - $beforeAway;
             $verifiedScore = (bool) $play->getAttribute('scoring_ledger_verified') && ($deltaHome > 0 || $deltaAway > 0);
+            $boundary = (bool) ($play->score_boundary ?? false);
+            if ($verifiedScore && ($play->reviewed_score ?? false) && ! $offense && $period >= 5
+                && in_array($play->play_type, ['Two Point Pass', 'Two Point Rush'], true) && $deltaHome + $deltaAway === 2) {
+                $offense = $deltaHome ? $game->home_team_id : $game->away_team_id;
+            }
             // A conversion penalty may be appended to a valid touchdown description.
             if ($verifiedScore) {
                 $noPlay = false;
@@ -103,7 +111,7 @@ class CfbDriveBuilder
                 if ($current) {
                     $drives[] = $current;
                 }
-                $current = ['kind' => str_contains($type, 'kickoff') ? 'return' : 'scrimmage', 'offense_team_id' => $offense, 'half' => $half, 'period' => $period, 'provider' => $provider, 'start_play_id' => $play->espn_play_id,
+                $current = ['kind' => $boundary ? 'score_boundary' : (str_contains($type, 'kickoff') ? 'return' : 'scrimmage'), 'offense_team_id' => $offense, 'half' => $half, 'period' => $period, 'provider' => $provider, 'start_play_id' => $play->espn_play_id,
                     'start_yards_to_endzone' => $play->yards_to_endzone,
                     'start_margin' => $offense === $game->home_team_id ? $beforeHome - $beforeAway : $beforeAway - $beforeHome, 'start_clock' => $play->clock, 'end_clock' => $play->clock,
                     'offense_points' => 0, 'opponent_points' => 0, 'plays' => 0, 'dropbacks' => 0, 'rushes' => 0, 'pass_yards' => 0, 'rush_yards' => 0,

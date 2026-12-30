@@ -54,6 +54,15 @@ final class HistoricalEpaFallback
         if (! $map || $year < 2021 || $year > 2026 || $period < 1 || $period > 4) {
             return null;
         }
+        $official = OfficialEpaTransitions::matchPlay($play, $year, $index, $delta);
+        if ($official !== null) {
+            [$bucket, $sign] = $official;
+            $startValue = $this->value($year, $calculator->stateKeyForPlay($play), $map);
+            $endValue = $this->value($year, $bucket, $map);
+
+            return $startValue === null || $endValue === null ? null : [$startValue, $sign * $endValue, 0.0];
+        }
+
         $same = $next && (int) $next->period === $period
             && in_array((int) ($next->possession_team_id ?? 0), $teams, true)
             && isset($next->down, $next->distance, $next->yards_to_endzone)

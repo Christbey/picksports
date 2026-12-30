@@ -7,7 +7,7 @@ final class OfficialEpaTransitions
 {
     private static ?array $games = null;
 
-    /** @return array{string, int}|null Ending state bucket and possession sign. */
+    /** @return array{string, int, ?string}|null End bucket, possession sign and optional reviewed start bucket. */
     public static function matchPlay(object $play, int $year, int $index, ?float $delta): ?array
     {
         if (! isset($play->game_id, $play->source_revision, $play->espn_play_id, $play->play_text)
@@ -38,6 +38,6 @@ final class OfficialEpaTransitions
             return null;
         }
 
-        return [$entry['end'], $entry['sign']];
+        return [$entry['end'], $entry['sign'], $entry['reviewedStart'] ?? null];
     }
 }

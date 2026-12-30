@@ -37,3 +37,34 @@ it('requires a scoreless opening kick and flips receiving possession', function 
     $p->away_score = 3;
     expect(OfficialEpaTransitions::matchPlay($p, 2021, 0, null))->toBeNull();
 });
+
+it('uses the corrected 2020 sample only after that season', function () {
+    $fallback = new HistoricalEpaFallback;
+    $value = new ReflectionMethod($fallback, 'reviewedValue');
+    $bucket = '1|4-6|41-50';
+    expect($value->invoke($fallback, 2020, $bucket, []))->toBeNull()
+        ->and($value->invoke($fallback, 2021, $bucket, []))->toBe(3.4)
+        ->and($value->invoke($fallback, 2021, $bucket, [$bucket => 2.1]))->toBe(2.1)
+        ->and($value->invoke($fallback, 2021, '2|2-3|91-100', []))->toBeNull();
+});
+
+it('restores only the missing prior evidence without counting 2020 twice', function () {
+    config(['cfb.data.source_disk' => 's3']);
+    $fallback = new HistoricalEpaFallback;
+    $key = '2|2-3|91-100';
+    (new ReflectionProperty($fallback, 'sums'))->setValue($fallback, [
+        2020 => [$key => [-32, 8]],
+        2021 => [$key => [7, 17]],
+        2022 => [$key => [150, 40]],
+    ]);
+    $price = (new ReflectionMethod($fallback, 'reviewedValue'))->invoke($fallback, 2022, $key, []);
+    expect($price)->toBe(-1.0);
+});
+
+it('prices the reviewed start for an omitted distance without changing the source', function () {
+    $p = officialEpaFixture(1805, '401282083101966201', 'Tank Bigsby run for 4 yds to the GeoSt 7');
+    $map = ['1|11-15|11-20' => 3.0, '2|7-10|1-10' => 4.0];
+    expect((new HistoricalEpaFallback)->recover($p, null, 2, 2021, [1, 2], $map, app(TrueEpaCalculator::class), null, 4.0, 0.0))
+        ->toBe([3.0, 4.0, 0.0])
+        ->and($p->distance)->toBe(0);
+});

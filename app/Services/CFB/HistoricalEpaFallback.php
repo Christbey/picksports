@@ -47,6 +47,30 @@ final class HistoricalEpaFallback
         return self::pool($this->sums, $year, $key);
     }
 
+    // Only reviewed plays may use the supplementary 2020 evidence. Each row
+    // is a list of regulation observations keyed by event, never a target EPA.
+    private function reviewedValue(int $year, string $key, array $map): ?float
+    {
+        $price = $this->value($year, $key, $map);
+        if ($price !== null) {
+            return $price;
+        }
+
+        static $evidence;
+        $evidence ??= json_decode(file_get_contents(resource_path('data/cfb/reviewed-epa-2020.json')), true, flags: JSON_THROW_ON_ERROR);
+        if (! isset($evidence[$key])) {
+            return null;
+        }
+
+        $history = $this->sums ?? [];
+        // Replace the season, never append it twice. The original archive
+        // discarded 2020 buckets below the single-season reporting minimum.
+        $samples = array_merge(...array_values($evidence[$key]));
+        $history[2020][$key] = [array_sum($samples), count($samples)];
+
+        return self::pool($history, $year, $key);
+    }
+
     /** Return only a complete replacement. Never consume the next play's outcome. */
     public function recover(object $play, ?object $next, int $index, int $year, array $teams, array $map, TrueEpaCalculator $calculator, ?float $before, ?float $after, ?float $delta): ?array
     {
@@ -56,9 +80,14 @@ final class HistoricalEpaFallback
         }
         $official = OfficialEpaTransitions::matchPlay($play, $year, $index, $delta);
         if ($official !== null) {
-            [$bucket, $sign] = $official;
-            $startValue = $this->value($year, $calculator->stateKeyForPlay($play), $map);
-            $endValue = $this->value($year, $bucket, $map);
+            [$bucket, $sign, $reviewedStart] = $official;
+            if ($reviewedStart !== null) {
+                $startValue = $this->reviewedValue($year, $reviewedStart, $map);
+                $endValue = $this->reviewedValue($year, $bucket, $map);
+            } else {
+                $startValue = $this->value($year, $calculator->stateKeyForPlay($play), $map);
+                $endValue = $this->value($year, $bucket, $map);
+            }
 
             return $startValue === null || $endValue === null ? null : [$startValue, $sign * $endValue, 0.0];
         }

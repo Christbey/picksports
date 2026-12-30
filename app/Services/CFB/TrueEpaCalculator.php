@@ -9,6 +9,8 @@ use Illuminate\Support\Collection;
 
 class TrueEpaCalculator
 {
+    private ?HistoricalEpaFallback $fallback = null;
+
     public function __construct(
         protected PlayEpaDataService $playDataService,
         protected StateBaselineService $stateBaselineService
@@ -85,6 +87,14 @@ class TrueEpaCalculator
             }
 
             $scoreDelta = $this->scoreDeltaForOffense($rows, $i, $offenseTeamId, $homeTeamId, $awayTeamId);
+            if ($season && ($scoreDelta === null || $epBefore === null || $epAfter === null)) {
+                $repair = ($this->fallback ??= new HistoricalEpaFallback)->recover(
+                    $play, $next, $i, $season, [$homeTeamId, $awayTeamId], $baselineMap, $this, $epBefore, $epAfter, $scoreDelta
+                );
+                if ($repair !== null) {
+                    [$epBefore, $epAfter, $scoreDelta] = $repair;
+                }
+            }
             if ($scoreDelta === null || $epBefore === null || $epAfter === null) {
                 $results[$playId] = ['eligible' => true, 'ep_before' => $epBefore, 'ep_after' => $epAfter, 'epa' => null];
 

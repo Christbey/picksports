@@ -96,6 +96,8 @@ class CalculatePlayEpaCommand extends Command
                     'source_state',
                     'source_revision',
                     'is_scoring_play',
+                    'is_turnover',
+                    'is_penalty',
                     'play_type',
                     'play_text',
                     'down',

@@ -2,7 +2,7 @@
 
 namespace App\Services\CFB;
 
-/** Reviewed non-scoring transitions. No stored EPA, subsequent outcomes or season ratings. */
+/** Reviewed transitions. No stored EPA, subsequent outcomes or season ratings. */
 final class OfficialEpaTransitions
 {
     private static ?array $games = null;
@@ -11,7 +11,7 @@ final class OfficialEpaTransitions
     public static function matchPlay(object $play, int $year, int $index, ?float $delta): ?array
     {
         if (! isset($play->game_id, $play->source_revision, $play->espn_play_id, $play->play_text)
-            || ! empty($play->is_penalty) || ! empty($play->is_turnover) || ! empty($play->is_scoring_play)) {
+            || ! empty($play->is_penalty) || ! empty($play->is_turnover)) {
             return null;
         }
 
@@ -29,7 +29,16 @@ final class OfficialEpaTransitions
             return null;
         }
 
-        if ($entry['opening']) {
+        if ($entry['end'] === 'terminal') {
+            // Only a verified touchdown can supply its own ledger delta.
+            if (empty($play->is_scoring_play) || $entry['opening'] || $index <= 0
+                || ! in_array($delta, [6.0, 7.0, 8.0], true)
+                || ! in_array($play->play_type, ['Passing Touchdown', 'Rushing Touchdown'], true)) {
+                return null;
+            }
+        } elseif (! empty($play->is_scoring_play)) {
+            return null;
+        } elseif ($entry['opening']) {
             if ($index !== 0 || $delta !== null || $identity[1] !== 1 || $entry['sign'] !== -1
                 || (string) $play->home_score !== '0' || (string) $play->away_score !== '0') {
                 return null;

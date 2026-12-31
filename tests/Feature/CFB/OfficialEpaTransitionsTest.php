@@ -45,7 +45,8 @@ it('uses the corrected 2020 sample only after that season', function () {
     expect($value->invoke($fallback, 2020, $bucket, []))->toBeNull()
         ->and($value->invoke($fallback, 2021, $bucket, []))->toBe(3.4)
         ->and($value->invoke($fallback, 2021, $bucket, [$bucket => 2.1]))->toBe(2.1)
-        ->and($value->invoke($fallback, 2021, '2|2-3|91-100', []))->toBeNull();
+        ->and($value->invoke($fallback, 2021, '1|4-6|91-100', []))->toBeNull()
+        ->and($value->invoke($fallback, 2021, '2|2-3|91-100', []))->toBe(-2 / 23);
 });
 
 it('restores only the missing prior evidence without counting 2020 twice', function () {
@@ -67,4 +68,21 @@ it('prices the reviewed start for an omitted distance without changing the sourc
     expect((new HistoricalEpaFallback)->recover($p, null, 2, 2021, [1, 2], $map, app(TrueEpaCalculator::class), null, 4.0, 0.0))
         ->toBe([3.0, 4.0, 0.0])
         ->and($p->distance)->toBe(0);
+});
+
+it('requires a scoring flag and prices a touchdown with the actual ledger delta', function () {
+    $p = officialEpaFixture(1802, '401281944101988501', 'Bo Nix pass complete to Shaun Shivers for 19 yds for a TD, (Anders Carlson KICK)');
+    $run = fn ($delta) => (new HistoricalEpaFallback)->recover($p, null, 2, 2021, [1, 2], ['other' => 1.0], app(TrueEpaCalculator::class), null, 0.0, $delta);
+    expect(OfficialEpaTransitions::matchPlay($p, 2021, 2, 7))->toBeNull();
+    $p->is_scoring_play = true;
+    expect($run(7))->toBe([3.875, 0.0, 7.0])
+        ->and($run(6))->toBe([3.875, 0.0, 6.0])
+        ->and(OfficialEpaTransitions::matchPlay($p, 2021, 2, 0))->toBeNull()
+        ->and(OfficialEpaTransitions::matchPlay($p, 2021, 2, null))->toBeNull();
+});
+
+it('excludes the target year and future observations from the extended history', function () {
+    $history = [2018 => ['x' => [12, 12]], 2019 => ['x' => [8, 8]], 2020 => ['x' => [400, 100]]];
+    expect(HistoricalEpaFallback::pool($history, 2019, 'x'))->toBeNull()
+        ->and(HistoricalEpaFallback::pool($history, 2020, 'x'))->toBe(1.0);
 });

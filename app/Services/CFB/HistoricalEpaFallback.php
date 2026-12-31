@@ -17,7 +17,7 @@ final class HistoricalEpaFallback
     {
         $sum = $count = 0;
         foreach ($seasons as $source => $states) {
-            if ($source < 2020 || $source >= $year || ! isset($states[$key])) {
+            if ($source < 2018 || $source >= $year || ! isset($states[$key])) {
                 continue;
             }
             [$points, $samples] = $states[$key];
@@ -58,15 +58,27 @@ final class HistoricalEpaFallback
 
         static $evidence;
         $evidence ??= json_decode(file_get_contents(resource_path('data/cfb/reviewed-epa-2020.json')), true, flags: JSON_THROW_ON_ERROR);
-        if (! isset($evidence[$key])) {
-            return null;
+        $history = $this->sums ?? [];
+        if (isset($evidence[$key])) {
+            $samples = array_merge(...array_values($evidence[$key]));
+            $history[2020][$key] = [array_sum($samples), count($samples)];
+            $existing = self::pool($history, $year, $key);
+            if ($existing !== null) {
+                return $existing;
+            }
         }
 
-        $history = $this->sums ?? [];
-        // Replace the season, never append it twice. The original archive
-        // discarded 2020 buckets below the single-season reporting minimum.
-        $samples = array_merge(...array_values($evidence[$key]));
-        $history[2020][$key] = [array_sum($samples), count($samples)];
+        // Add older exact-state observations only after exhausting established
+        // prices. Replace each season's bucket to avoid counting events twice.
+        static $supplement;
+        $supplement ??= json_decode(file_get_contents(resource_path('data/cfb/reviewed-epa-history.json')), true, flags: JSON_THROW_ON_ERROR);
+        foreach ($supplement as $source => $states) {
+            if ($source >= $year || ! isset($states[$key])) {
+                continue;
+            }
+            $samples = array_merge(...array_values($states[$key]));
+            $history[$source][$key] = [array_sum($samples), count($samples)];
+        }
 
         return self::pool($history, $year, $key);
     }
@@ -83,6 +95,9 @@ final class HistoricalEpaFallback
             [$bucket, $sign, $reviewedStart] = $official;
             if ($reviewedStart !== null) {
                 $startValue = $this->reviewedValue($year, $reviewedStart, $map);
+                if ($bucket === 'terminal') {
+                    return $startValue === null ? null : [$startValue, 0.0, $delta];
+                }
                 $endValue = $this->reviewedValue($year, $bucket, $map);
             } else {
                 $startValue = $this->value($year, $calculator->stateKeyForPlay($play), $map);

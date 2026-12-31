@@ -5,3 +5,9 @@ The keys in reviewed-epa-2020.json are exact down, distance and field position b
 The Southern Miss–UTSA game (401207185) passed the validator and trainer after restoring Kevin Perkins' missing rushing credit of 4 attempts for 13 yards from the [official game book](https://southernmiss.com/sports/football/stats/2020/utsa/boxscore/8637). The first-and-five snap at the UTSA 47 supplied the twentieth observation for 1|4-6|41-50. Its 2020 sum is 68 points across 20 observations.
 
 Only transitions carrying reviewedStart can use the supplement. Check the regular map and existing pool first. Replace the 2020 bucket when needed, exclude the target and all later seasons, and require at least 20 samples. Changes to the accepted play revision, normalized identity or scoring conditions require a new review. Never use the outcome of a target game to price its states.
+
+## Extended history
+
+For reviewed transitions still missing an exact price, reviewed-epa-history.json supplies per-event regulation samples for eight buckets. The new 2018 and 2019 samples came from 722 and 720 validated FBS matchups respectively. Each game passed the play and box score validators and scoring ledger before the historical trainer ran. The file also includes previously unreported 2020 buckets from the validated training cohort. Only contributing events are listed.
+
+Preserve the existing map and qualified historical estimates first. Replace overlapping season buckets rather than adding repeated observations. The target season and later years are always excluded. A terminal touchdown has zero remaining expected points and takes its points from that play's verified ledger delta. The 53 kicks without reliable starting states are excluded.

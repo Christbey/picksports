@@ -11,3 +11,9 @@ Only transitions carrying reviewedStart can use the supplement. Check the regula
 For reviewed transitions still missing an exact price, reviewed-epa-history.json supplies per-event regulation samples for eight buckets. The new 2018 and 2019 samples came from 722 and 720 validated FBS matchups respectively. Each game passed the play and box score validators and scoring ledger before the historical trainer ran. The file also includes previously unreported 2020 buckets from the validated training cohort. Only contributing events are listed.
 
 Preserve the existing map and qualified historical estimates first. Replace overlapping season buckets rather than adding repeated observations. The target season and later years are always excluded. A terminal touchdown has zero remaining expected points and takes its points from that play's verified ledger delta. The 53 kicks without reliable starting states are excluded.
+
+## 2016 and 2017 extensions
+
+For the two remaining first-down buckets with four to six yards to go, reviewed-epa-2016-17.json retains observations by season, bucket and event from 723 validated 2017 and 687 validated 2016 FBS games. Add 2017 first, then 2016 only if still below 20 samples. For 2021 this gives 24 observations at 81–90 yards and 23 at 91–100. Established prices take precedence.
+
+The 53 previously deferred kickoffs now use their recorded starting buckets. The accepted end position and receiving possession determine the signed value after the kick. Never replace their starting states with a generic first-and-ten price.

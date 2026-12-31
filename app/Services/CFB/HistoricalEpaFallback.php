@@ -17,7 +17,7 @@ final class HistoricalEpaFallback
     {
         $sum = $count = 0;
         foreach ($seasons as $source => $states) {
-            if ($source < 2018 || $source >= $year || ! isset($states[$key])) {
+            if ($source < 2016 || $source >= $year || ! isset($states[$key])) {
                 continue;
             }
             [$points, $samples] = $states[$key];
@@ -80,7 +80,28 @@ final class HistoricalEpaFallback
             $history[$source][$key] = [array_sum($samples), count($samples)];
         }
 
-        return self::pool($history, $year, $key);
+        // Prefer the shortest extension that reaches the original minimum.
+        // Never reprice a state already supported by more recent history.
+        $price = self::pool($history, $year, $key);
+        if ($price !== null) {
+            return $price;
+        }
+
+        static $older;
+        $older ??= json_decode(file_get_contents(resource_path('data/cfb/reviewed-epa-2016-17.json')), true, flags: JSON_THROW_ON_ERROR);
+        foreach ([2017, 2016] as $source) {
+            if ($source >= $year || ! isset($older[$source][$key])) {
+                continue;
+            }
+            $samples = array_merge(...array_values($older[$source][$key]));
+            $history[$source][$key] = [array_sum($samples), count($samples)];
+            $price = self::pool($history, $year, $key);
+            if ($price !== null) {
+                return $price;
+            }
+        }
+
+        return null;
     }
 
     /** Return only a complete replacement. Never consume the next play's outcome. */

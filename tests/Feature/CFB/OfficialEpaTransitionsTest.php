@@ -45,7 +45,9 @@ it('uses the corrected 2020 sample only after that season', function () {
     expect($value->invoke($fallback, 2020, $bucket, []))->toBeNull()
         ->and($value->invoke($fallback, 2021, $bucket, []))->toBe(3.4)
         ->and($value->invoke($fallback, 2021, $bucket, [$bucket => 2.1]))->toBe(2.1)
-        ->and($value->invoke($fallback, 2021, '1|4-6|91-100', []))->toBeNull()
+        ->and($value->invoke($fallback, 2021, '1|4-6|91-100', []))->toBe(-10 / 23)
+        ->and($value->invoke($fallback, 2021, '1|4-6|81-90', []))->toBe(1.0)
+        ->and($value->invoke($fallback, 2017, '1|4-6|91-100', []))->toBeNull()
         ->and($value->invoke($fallback, 2021, '2|2-3|91-100', []))->toBe(-2 / 23);
 });
 
@@ -85,4 +87,13 @@ it('excludes the target year and future observations from the extended history',
     $history = [2018 => ['x' => [12, 12]], 2019 => ['x' => [8, 8]], 2020 => ['x' => [400, 100]]];
     expect(HistoricalEpaFallback::pool($history, 2019, 'x'))->toBeNull()
         ->and(HistoricalEpaFallback::pool($history, 2020, 'x'))->toBe(1.0);
+});
+
+it('keeps the recorded kickoff start while pricing the verified receiving state', function () {
+    $play = officialEpaFixture(2017, '401282641104959202', 'Gavin Stewart kickoff for 65 yds , Ty Chandler return for 19 yds to the NCaro 19');
+    $map = ['4|16+|61-70' => -0.8, '1|7-10|61-70' => 1.25, '1|7-10|81-90' => 0.6];
+    $run = fn () => (new HistoricalEpaFallback)->recover($play, null, 163, 2021, [37, 1], $map, app(TrueEpaCalculator::class), -0.8, null, 0.0);
+    expect($run())->toBe([-0.8, -0.6, 0.0]);
+    $play->distance = 10;
+    expect($run())->toBeNull();
 });

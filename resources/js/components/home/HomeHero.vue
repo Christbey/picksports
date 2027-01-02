@@ -13,15 +13,20 @@ import type { PerformanceData } from '@/types/home';
 const props = defineProps<{
     authenticated: boolean;
     canRegister: boolean;
-    performance: PerformanceData;
+    performance: PerformanceData | null;
+    performanceAsOf: string | null;
 }>();
-const overall = computed(() => props.performance.overall),
-    recent = computed(() => props.performance.recent.overall),
-    roi = computed(() => props.performance.roi);
-const hasOverallSample = computed(() => overall.value.total_predictions > 0),
-    hasRecentSample = computed(() => recent.value.total_predictions > 0),
+const overall = computed(() => props.performance?.overall),
+    recent = computed(() => props.performance?.recent.overall),
+    roi = computed(() => props.performance?.roi);
+const hasOverallSample = computed(
+        () => (overall.value?.total_predictions ?? 0) > 0,
+    ),
+    hasRecentSample = computed(
+        () => (recent.value?.total_predictions ?? 0) > 0,
+    ),
     hasRoiSample = computed(
-        () => (roi.value.priced_bets ?? roi.value.total_bets) > 0,
+        () => (roi.value?.priced_bets ?? roi.value?.total_bets ?? 0) > 0,
     );
 </script>
 <template>
@@ -62,7 +67,10 @@ const hasOverallSample = computed(() => overall.value.total_predictions > 0),
                 Seven sports. Measured outcomes. No guaranteed wins.
             </p>
         </div>
-        <Card class="ps-feature-card gap-0 overflow-hidden py-0">
+        <Card
+            v-if="overall && recent && roi"
+            class="ps-feature-card gap-0 overflow-hidden py-0"
+        >
             <div
                 class="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-6 py-4"
             >
@@ -76,6 +84,9 @@ const hasOverallSample = computed(() => overall.value.total_predictions > 0),
                 >
             </div>
             <CardContent class="px-6 pt-7 pb-6 sm:px-8">
+                <p class="mb-3 text-xs text-muted-foreground">
+                    Updated {{ performanceAsOf }}
+                </p>
                 <div class="flex items-center justify-between gap-3">
                     <h2 class="text-sm font-medium text-muted-foreground">
                         All-time winner accuracy
@@ -166,6 +177,14 @@ const hasOverallSample = computed(() => overall.value.total_predictions > 0),
                     aria-hidden="true"
                     class="size-4 text-primary"
             /></Link>
+        </Card>
+        <Card v-else class="ps-feature-card p-8">
+            <h2 class="text-lg font-semibold">
+                Performance temporarily unavailable
+            </h2>
+            <p class="text-muted-foreground">
+                Verified results will appear here when available.
+            </p>
         </Card>
     </section>
 </template>

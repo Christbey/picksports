@@ -1,6 +1,11 @@
 <?php
 
+use App\Jobs\RefreshHomePerformance;
+use App\Services\HomePerformanceSnapshot;
 use App\Services\PerformanceStatistics;
+use Illuminate\Console\Scheduling\Schedule;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Queue;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('home page presents measured performance without synthetic fallback data', function () {
@@ -34,6 +39,7 @@ test('home page presents measured performance without synthetic fallback data', 
     app()->instance(PerformanceStatistics::class, $performance);
 
     $this->withoutVite();
+    app()->call([new RefreshHomePerformance, 'handle']);
 
     $this->get('/')
         ->assertOk()
@@ -53,4 +59,79 @@ test('home page presents measured performance without synthetic fallback data', 
             ->where('performance.recent.roi', $zeroRoi)
             ->where('performance.roi', $zeroRoi)
         );
+});
+
+it('serves an unavailable state without building or dispatching on a miss', function () {
+    $this->withoutVite();
+    Queue::fake();
+    $this->mock(PerformanceStatistics::class)->shouldNotReceive('getOverallStats', 'getRecentPerformance', 'calculateROI');
+    foreach ([null, ['overall' => [], 'roi' => ['verified' => false]]] as $value) {
+        Cache::put(HomePerformanceSnapshot::KEY, $value);
+        $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page
+            ->where('performance', null)->where('performanceAsOf', null));
+    }
+    Queue::assertNothingPushed();
+});
+
+it('retains the verified snapshot across midnight, job failure and invalid replacement', function () {
+    $this->withoutVite();
+    $this->travelTo(now()->endOfDay()->subMinute());
+    $service = app(HomePerformanceSnapshot::class);
+    $service->refresh(new PerformanceStatistics);
+    $good = $service->latest();
+    expect($good)->not->toBeNull();
+    $this->travel(10)->minutes();
+
+    $failure = Mockery::mock(PerformanceStatistics::class);
+    $failure->shouldReceive('getOverallStats')->once()->andThrow(new RuntimeException('interrupted'));
+    expect(fn () => $service->refresh($failure))->toThrow(RuntimeException::class, 'interrupted');
+    $invalid = Mockery::mock(PerformanceStatistics::class);
+    $invalid->shouldReceive('getOverallStats')->andReturn($good['overall']);
+    $invalid->shouldReceive('getRecentPerformance')->andReturn($good['recent']);
+    $invalid->shouldReceive('calculateROI')->andReturn(['verified' => false] + $good['roi']);
+    expect(fn () => $service->refresh($invalid))->toThrow(UnexpectedValueException::class);
+    expect($service->latest())->toBe($good);
+    $this->get('/')->assertInertia(fn (Assert $page) => $page
+        ->where('performance.overall', $good['overall'])
+        ->where('performanceAsOf', gmdate('M j, Y g:i A', $good['as_of']).' UTC'));
+    $service->refresh(new PerformanceStatistics);
+    expect($service->latest()['as_of'])->toBeGreaterThan($good['as_of']);
+});
+
+it('skips concurrent and late duplicate work and rejects a lost lease', function () {
+    $service = app(HomePerformanceSnapshot::class);
+    $other = Cache::lock(HomePerformanceSnapshot::KEY.':refresh', 300);
+    expect($other->get())->toBeTrue();
+    $unused = Mockery::mock(PerformanceStatistics::class);
+    $unused->shouldNotReceive('getOverallStats', 'getRecentPerformance', 'calculateROI');
+    $service->refresh($unused);
+    expect($service->latest())->toBeNull()->and($other->isOwnedByCurrentProcess())->toBeTrue();
+    $other->release();
+    $service->refresh(new PerformanceStatistics);
+    $service->refresh($unused);
+    $good = $service->latest();
+    $this->travel(6)->minutes();
+    $slow = Mockery::mock(PerformanceStatistics::class);
+    $slow->shouldReceive('getOverallStats')->andReturn($good['overall']);
+    $slow->shouldReceive('getRecentPerformance')->andReturn($good['recent']);
+    $slow->shouldReceive('calculateROI')->andReturnUsing(function () use ($other, $good) {
+        $this->travel(6)->minutes();
+        expect($other->get())->toBeTrue();
+
+        return $good['roi'];
+    });
+    expect(fn () => $service->refresh($slow))->toThrow(UnexpectedValueException::class);
+    expect($service->latest())->toBe($good)->and($other->isOwnedByCurrentProcess())->toBeTrue();
+});
+
+it('schedules one unique background refresh on the existing sync queue', function () {
+    Queue::fake();
+    $events = collect(app(Schedule::class)->events())->where('description', RefreshHomePerformance::class);
+    expect($events)->toHaveCount(1);
+    $event = $events->first();
+    expect($event->expression)->toBe('*/5 * * * *')->and($event->onOneServer)->toBeTrue();
+    $event->run(app());
+    $event->run(app());
+    Queue::assertPushed(RefreshHomePerformance::class, 1);
+    Queue::assertPushedOn('sync', RefreshHomePerformance::class);
 });

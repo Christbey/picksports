@@ -1,5 +1,6 @@
 <?php
 
+use App\Jobs\RefreshHomePerformance;
 use App\Models\ApiIdempotencyKey;
 use App\Models\CommandHeartbeat;
 use Illuminate\Support\Facades\Schedule;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\Schedule;
 | Maintenance
 |--------------------------------------------------------------------------
 */
+
+Schedule::job(new RefreshHomePerformance)->everyFiveMinutes()->onOneServer();
 
 $infrastructureHealthCommand = 'infrastructure:health';
 $infrastructureHealthEvent = Schedule::command($infrastructureHealthCommand)

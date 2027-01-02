@@ -3,11 +3,11 @@
 use App\Http\Controllers\PerformanceController;
 use App\Http\Controllers\PublicSportPageController;
 use App\Models\CBB\Game as CbbGame;
-use App\Services\PerformanceStatistics;
+use App\Services\HomePerformanceSnapshot;
 use App\Support\BasketballSeason;
 use App\Support\CbbBracketWinProbability;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -66,20 +66,18 @@ Route::get('/sitemap-news.xml', function () {
     return response($xml, 200)->header('Content-Type', 'application/xml');
 })->name('sitemap-news');
 
-Route::get('/', function () {
-    $performance = Cache::flexible('home:performance:v1:'.now()->toDateString(), [60, 300], function (): array {
-        $statistics = app(PerformanceStatistics::class);
-
-        return [
-            'overall' => $statistics->getOverallStats(),
-            'recent' => $statistics->getRecentPerformance(),
-            'roi' => $statistics->calculateROI(),
-        ];
-    });
+Route::get('/', function (HomePerformanceSnapshot $snapshots) {
+    try {
+        $snapshot = $snapshots->latest();
+    } catch (RedisException $failure) {
+        report($failure);
+        $snapshot = null;
+    }
 
     return Inertia::render('Welcome', [
         'canRegister' => Features::enabled(Features::registration()),
-        'performance' => $performance,
+        'performance' => $snapshot === null ? null : Arr::except($snapshot, ['as_of']),
+        'performanceAsOf' => $snapshot ? gmdate('M j, Y g:i A', $snapshot['as_of']).' UTC' : null,
     ]);
 })->name('home');
 

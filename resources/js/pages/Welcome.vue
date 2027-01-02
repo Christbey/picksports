@@ -8,7 +8,11 @@ import HomeRecord from '@/components/home/HomeRecord.vue';
 import HomeFooter from '@/components/home/HomeFooter.vue';
 import HomeCallToAction from '@/components/home/HomeCallToAction.vue';
 import type { PerformanceData } from '@/types/home';
-defineProps<{ canRegister: boolean; performance: PerformanceData }>();
+defineProps<{
+    canRegister: boolean;
+    performance: PerformanceData | null;
+    performanceAsOf: string | null;
+}>();
 </script>
 <template>
     <div class="ps-theme min-h-screen bg-background text-foreground">
@@ -53,10 +57,11 @@ defineProps<{ canRegister: boolean; performance: PerformanceData }>();
                 :authenticated="Boolean($page.props.auth.user)"
                 :can-register="canRegister"
                 :performance="performance"
+                :performance-as-of="performanceAsOf"
             />
             <HomeSports />
             <HomeMethod />
-            <HomeRecord :performance="performance" />
+            <HomeRecord v-if="performance" :performance="performance" />
             <HomeCallToAction
                 :authenticated="Boolean($page.props.auth.user)"
                 :can-register="canRegister"

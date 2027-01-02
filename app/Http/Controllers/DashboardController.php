@@ -16,6 +16,7 @@ use App\Services\BettingRecommendations\CanonicalBettingRecommendations;
 use App\Services\BettingRecommendations\GameBettingRecommendationService;
 use App\Services\MLB\MlbPredictionRecommendationService;
 use App\Services\Predictions\LivePredictionStore;
+use App\Services\Sports\DateWindow;
 use App\Services\Sports\SportsDateWindowService;
 use App\Support\SportsViewCache;
 use Illuminate\Support\Collection;
@@ -50,12 +51,21 @@ class DashboardController extends Controller
             key: $cacheKey,
             ttlSeconds: (int) config('sports_view_cache.ttl.dashboard_seconds', 20),
             resolver: function () use ($date, $dates, $sportConfigs): array {
-                $todaysPredictions = collect($sportConfigs)
-                    ->flatMap(fn (array $config, string $sport) => $this->getPredictionsForSport($sport, $config, $date));
+                $window = $dates->forDate($date);
+                $gameCount = 0;
+                $predictionsBySport = collect();
+                foreach ($sportConfigs as $sport => $config) {
+                    [$ids, $count] = $this->dailyGames($sport, $config['game_model'], $dates, $window);
+                    $gameCount += $count;
+                    if ($ids->isEmpty()) {
+                        continue;
+                    }
 
-                $predictionsBySport = $todaysPredictions
-                    ->groupBy('sport')
-                    ->map(fn (Collection $predictions) => $predictions->sortBy('game_time')->values());
+                    $rows = $this->getPredictionsForSport($sport, $config, $date, $ids);
+                    if ($rows->isNotEmpty()) {
+                        $predictionsBySport->put($sport, $rows->sortBy('game_time')->values());
+                    }
+                }
 
                 $sports = collect($sportConfigs)
                     ->map(function (array $config, string $sport) use ($predictionsBySport) {
@@ -69,12 +79,9 @@ class DashboardController extends Controller
                     ->filter(fn (array $sport) => $sport['predictions']->isNotEmpty())
                     ->values();
 
-                $todayGameCount = fn (string $model) => $dates->applyGameDateWindow($model::query(), $dates->forDate($date))->count();
-
                 $stats = [
                     'total_predictions_today' => $predictionsBySport->sum(fn (Collection $predictions) => $predictions->count()),
-                    'total_games_today' => collect($sportConfigs)
-                        ->sum(fn (array $config) => $todayGameCount($config['game_model'])),
+                    'total_games_today' => $gameCount,
                     'healthcheck_status' => $this->recentHealthcheckStatus(),
                 ];
 
@@ -111,12 +118,36 @@ class DashboardController extends Controller
         };
     }
 
-    private function getPredictionsForSport(string $sport, array $config, string $date): Collection
+    /** @return array{Collection<int, int>, int} */
+    private function dailyGames(string $sport, string $model, SportsDateWindowService $dates, DateWindow $window): array
+    {
+        // Keep the indexed range wide enough for both local dates and split UTC clocks.
+        $games = $model::query()
+            ->where('game_date', '>=', min($window->localStartDate(), $window->utcStart->toDateString()))
+            ->where('game_date', '<', max($window->localEnd->addDay()->toDateString(), $window->utcEnd->addDay()->toDateString()));
+
+        if (in_array($sport, ['MLB', 'CFB'], true)) {
+            // These calendars qualify observed clocks independently. Canonical joins
+            // use the raw date/time window, so calendar IDs alone can omit forecasts.
+            $calendar = $dates->applyGameDateWindow($model::query(), $window);
+            if (config('prediction_lifecycle.canonical_reads.'.strtolower($sport))) {
+                return [$games->toBase()->pluck('id'), $calendar->count()];
+            }
+            $ids = $calendar->toBase()->pluck('id');
+        } else {
+            $ids = $dates->applyGameDateWindow($games, $window)->toBase()->pluck('id');
+        }
+
+        return [$ids, $ids->count()];
+    }
+
+    private function getPredictionsForSport(string $sport, array $config, string $date, Collection $gameIds): Collection
     {
         $context = app(SportContextResolver::class)->resolve(strtolower($sport));
         $selected = app(SportPredictionReader::class)->query($context, ['from_date' => $date, 'to_date' => $date], auth()->user());
         $canonical = app(CanonicalSportPredictionQuery::class);
         if ($canonical->supports($context)) {
+            $selected->whereIntegerInRaw((new $config['game_model'])->getQualifiedKeyName(), $gameIds);
             // The dashboard sorts by kickoff below. Sorting full JSON rows in MySQL
             // is expensive, so retain publication tie-breaking in the bounded slate.
             $rows = collect();
@@ -162,7 +193,7 @@ class DashboardController extends Controller
             return $rows->sortBy([['published_at', 'desc'], ['id', 'desc']])->pluck('payload')->values();
         }
 
-        $predictions = $selected->get();
+        $predictions = $selected->whereIntegerInRaw($selected->getModel()->qualifyColumn('game_id'), $gameIds)->get();
 
         app(LivePredictionStore::class)->preload($predictions->pluck('game')->filter());
 

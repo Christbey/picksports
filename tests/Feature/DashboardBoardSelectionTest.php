@@ -169,3 +169,45 @@ it('uses a local calendar date for schedules without a kickoff and UTC for known
         ->and($dates->gameDateForDisplay('2026-10-11 04:30:00', null))->toBe('2026-10-10')
         ->and($dates->gameDateForDisplay(null, null))->toBeNull();
 });
+
+it('bounds the dashboard selector before hydration and skips sports without games', function () {
+    config(['prediction_lifecycle.canonical_reads.nba' => true]);
+    $this->travelTo(Carbon::parse('2026-10-10 12:00:00', 'America/Chicago'));
+    $game = selectionGame('nba', '2026-10-10', '18:00:00', true);
+    selectionGame('nba', '2026-10-09', '18:00:00', true);
+    $this->actingAs(User::factory()->create());
+    DB::flushQueryLog();
+    DB::enableQueryLog();
+    try {
+        $response = $this->get(route('dashboard'))->assertOk();
+        $sql = collect(DB::getQueryLog())->pluck('query')
+            ->map(fn ($query) => str_replace(['"', '`'], '', $query))
+            ->filter(fn ($query) => str_starts_with($query, 'select predictions.id from predictions'));
+        expect($sql)->toHaveCount(1)
+            ->and($sql->first())->toContain("nba_games.id in ({$game->id})")
+            ->and($response->inertiaProps('stats.total_games_today'))->toBe(1)
+            ->and($response->inertiaProps('sports.0.predictions.0.game_id'))->toBe($game->id);
+    } finally {
+        DB::disableQueryLog();
+    }
+});
+
+it('does not reuse a warm dashboard for a viewer without the required sport permission', function () {
+    config([
+        'subscriptions.enforce_tiers' => true,
+        'subscriptions.tier_bypass_user_ids' => [],
+        'sports.domains.nba.web.requires_prediction_permission' => true,
+        'prediction_lifecycle.canonical_reads.nba' => true,
+    ]);
+    $this->travelTo(Carbon::parse('2026-10-10 12:00:00', 'America/Chicago'));
+    selectionGame('nba', '2026-10-10', '18:00:00', true);
+    $viewer = User::factory()->create();
+    $viewer->givePermissionTo(Permission::findOrCreate('view-nba-predictions', 'web'));
+    $this->actingAs($viewer);
+    expect($this->get(route('dashboard'))->assertOk()->inertiaProps('stats.total_predictions_today'))->toBe(1);
+    $this->actingAs(User::factory()->create());
+    $denied = $this->get(route('dashboard'))->assertOk();
+    expect($denied->inertiaProps('sports'))->toBe([])
+        ->and($denied->inertiaProps('stats.total_games_today'))->toBe(0)
+        ->and($denied->inertiaProps('stats.total_predictions_today'))->toBe(0);
+});

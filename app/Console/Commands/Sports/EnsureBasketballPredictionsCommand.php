@@ -9,6 +9,8 @@ use App\Services\Api\V2\CanonicalSportPredictionQuery;
 use App\Services\CommandHeartbeatService;
 use App\Services\Predictions\Basketball\CollegeBasketballPregameEligibility;
 use App\Services\Predictions\PredictionDeliverySource;
+use App\Services\Predictions\Readiness\PredictionDeferred;
+use App\Services\Predictions\Readiness\PredictionReadiness;
 use App\Services\Sports\PipelineCommandRunner;
 use App\Services\Sports\SportsDateWindowService;
 use App\Support\BasketballSeason;
@@ -104,7 +106,11 @@ class EnsureBasketballPredictionsCommand extends Command
             $missedTipoffGameIds = [];
             $metricHoldGameIds = [];
             $limit = max(1, (int) $this->option('limit'));
-            foreach ($query->lazyById(100) as $game) {
+            $held = 0;
+            $candidates = app(PredictionReadiness::class)->candidates(
+                $query->lazyById(100), $sport, 'canonical', $sport === 'cbb' && $canonical,
+            );
+            foreach ($candidates as [$game, $run]) {
                 $tipoff = $game->sportEvent?->starts_at
                     ?? $dates->gameDateTimeUtc($game->getRawOriginal('game_date'), $game->game_time);
                 if ($college) {
@@ -149,10 +155,13 @@ class EnsureBasketballPredictionsCommand extends Command
                     if ($attempted >= $limit) {
                         throw new RuntimeException('Coverage batch limit reached.');
                     }
-                    $attempted++;
-                    $prediction = $canonical
-                        ? app($actionClass)->execute($game, true, 'coverage')
-                        : app($actionClass)->execute($game, false);
+                    $prediction = $run(function () use (&$attempted, $canonical, $actionClass, $game) {
+                        $attempted++;
+
+                        return $canonical
+                            ? app($actionClass)->execute($game, true, 'coverage')
+                            : app($actionClass)->execute($game, false);
+                    }, $tipoff);
                     if ($sport === 'wcbb' && ! $canonical && $prediction === null
                         && app(GenerateLegacyWcbbPrediction::class)->metricInputHolds($game) !== []) {
                         $metricHoldGameIds[] = $game->getKey();
@@ -163,6 +172,9 @@ class EnsureBasketballPredictionsCommand extends Command
                         throw new RuntimeException('Generator did not save a usable pregame prediction.');
                     }
                     $generated++;
+                } catch (PredictionDeferred) {
+                    $held++;
+                    $missing++;
                 } catch (WcbbUnusableMetricsException) {
                     $metricHoldGameIds[] = $game->getKey();
                 } catch (Throwable $exception) {
@@ -209,6 +221,9 @@ class EnsureBasketballPredictionsCommand extends Command
                     count($metricHoldGameIds),
                     $deferred,
                 ));
+            }
+            if ($held > 0) {
+                $this->warn("CBB coverage: {$held} waiting for inputs or already processing.");
             }
             $this->info("Pregame coverage: {$generated} generated; {$missing} still missing.");
 

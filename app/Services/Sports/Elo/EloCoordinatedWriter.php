@@ -8,6 +8,7 @@ use App\Exceptions\EloAdmissionRefused;
 use App\Models\SportEloApplication;
 use App\Models\SportEloApplicationEffect;
 use App\Services\Predictions\CanonicalPayloadHasher;
+use App\Services\Predictions\Readiness\PredictionReadiness;
 use Illuminate\Database\Connection;
 use Illuminate\Database\Eloquent\Model;
 use RuntimeException;
@@ -182,6 +183,11 @@ class EloCoordinatedWriter
                 'source_snapshot' => ['observed_source' => $source, 'result' => $result, 'expected_effects' => $expectedEffects]];
             $persistence = new EloPersistenceBatch($connection);
             $application = $persistence->create(SportEloApplication::class, [...$payload, 'receipt_hash' => $this->hasher->hash($payload), 'recorded_at' => now()]);
+            if ($sport === 'cbb') {
+                $homeId = (int) $game->home_team_id;
+                $awayId = (int) $game->away_team_id;
+                $connection->afterCommit(static fn () => app(PredictionReadiness::class)->receiptCommitted($sport, $homeId, $awayId));
+            }
             foreach ($entities as $key => $item) {
                 [$after, $delta] = $outputs[$key];
                 $head = $item['head'];

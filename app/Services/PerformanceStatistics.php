@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\CBB\Prediction as CbbPrediction;
+use App\Models\PredictionEvaluation;
 use App\Services\Api\V2\CanonicalSportPredictionQuery;
 use App\Services\CBB\CbbForecastEvidence;
 use Carbon\Carbon;
@@ -97,17 +98,20 @@ class PerformanceStatistics
         if (config("prediction_lifecycle.canonical_reads.{$sport}", false)) {
             $predictions = app(CanonicalSportPredictionQuery::class)->queryForSport($sport, array_filter([
                 'from_date' => $fromDate, 'to_date' => $toDate, 'season' => $season,
-            ]))->withOnly(['latestEvaluation'])->whereHas('latestEvaluation')->lazy(200);
+            ]))
+                // The unique (canonical_prediction_id, evaluation_revision) index
+                // gives one latest grade. Check result currency AFTER selecting it.
+                ->join('prediction_evaluations', 'prediction_evaluations.canonical_prediction_id', '=', 'predictions.id')
+                ->where('prediction_evaluations.id', PredictionEvaluation::query()
+                    ->select('id')->whereColumn('canonical_prediction_id', 'predictions.id')
+                    ->orderByDesc('evaluation_revision')->limit(1))
+                ->where('prediction_evaluations.sport_event_result_id', PredictionEvaluation::latestResultId())
+                ->select('prediction_evaluations.errors')
+                ->toBase()->cursor();
             $stats = ['total_graded' => 0, 'winner_correct' => 0, 'spread_error_samples' => 0,
                 'spread_error_sum' => 0.0, 'total_error_samples' => 0, 'total_error_sum' => 0.0];
-            foreach ($predictions as $prediction) {
-                $evaluation = $prediction->latestEvaluation;
-                // A correction can invalidate the relation between the parent
-                // query and eager loading. Omit that pending grade entirely.
-                if ($evaluation === null) {
-                    continue;
-                }
-                $errors = $evaluation->errors;
+            foreach ($predictions as $row) {
+                $errors = json_decode($row->errors ?? 'null', true, flags: JSON_THROW_ON_ERROR);
                 $winner = data_get($errors, 'winner_correct');
                 $stats['total_graded'] += (int) ($winner !== null);
                 $stats['winner_correct'] += (int) ($winner === true);

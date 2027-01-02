@@ -278,11 +278,7 @@ class CanonicalPrediction extends Model
         // remains available through evaluations().
         return $this->hasOne(PredictionEvaluation::class)
             ->latestOfMany('evaluation_revision')
-            ->where('prediction_evaluations.sport_event_result_id', SportEventResult::query()
-                ->select('id')
-                ->whereColumn('sport_event_results.sport_event_id', 'prediction_evaluations.sport_event_id')
-                ->orderByDesc('revision')
-                ->limit(1));
+            ->where('prediction_evaluations.sport_event_result_id', PredictionEvaluation::latestResultId());
     }
 
     /** @param Builder<self> $query */

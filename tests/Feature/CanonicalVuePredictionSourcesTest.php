@@ -120,10 +120,21 @@ it('uses latest canonical evaluations for performance without counting revisions
             'evaluated_at' => now(),
         ]);
     }
+    DB::enableQueryLog();
     $stats = app(PerformanceStatistics::class);
+    $stats->getOverallStats();
+    $grades = collect(DB::getQueryLog())->filter(fn ($q) => str_contains($q['query'], 'prediction_evaluations'));
+    DB::disableQueryLog();
+    expect($grades->filter(fn ($q) => in_array('nba', $q['bindings'], true)))->toHaveCount(1);
     expect($stats->getOverallStats()['total_predictions'])->toBe(1)
         ->and($stats->getOverallStats()['winner_accuracy'])->toBe(100.0)
         ->and($stats->getSeasonToDate()['nba']['season'])->toBe(2026);
+
+    SportEventResult::factory()->create(['sport_event_id' => $prediction->sport_event_id, 'revision' => 3]);
+    $pending = (new PerformanceStatistics)->getOverallStats();
+    expect($pending['total_predictions'])->toBe(0)
+        ->and($pending['spread_sample_size'])->toBe(0)
+        ->and($pending['total_sample_size'])->toBe(0);
 });
 
 it('exports canonical predictions in the admin Vue page', function (string $sport) {

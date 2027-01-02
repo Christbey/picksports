@@ -19,6 +19,12 @@ bounded batch jobs and completion heartbeats. Cadences, season guards and comman
 Worker completion, not dispatch, records execution heartbeats. See
 `docs/operations/laravel-cloud-queue-workers.md` for timeouts and rollout checks.
 
+## Homepage statistics
+
+Every five minutes one scheduler launches `home:refresh-performance` as a background Artisan process on scheduler compute. It bypasses both sports queues and needs shared cache locks and a scheduler host that permits background processes. Check the homepage as-of time after two intervals and inspect scheduler errors if it stops advancing. A failed calculation leaves the previous snapshot visible.
+
+The scheduler overlap lease is five minutes. The snapshot service also guards manual invocations and previously queued jobs with a shared five-minute lease, a four-minute freshness check and an ownership check before publishing. Keep the old job class available while old payloads drain. Lease expiry cannot terminate a hung process. Check process duration and scheduler memory before rollout. See [local performance verification](docs/operations/homepage-refresh-local.md).
+
 ## Overview
 
 The app uses Laravel's scheduler for:

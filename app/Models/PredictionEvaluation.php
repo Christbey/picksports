@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Support\Models\GuardsCoreEvidenceMutations;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -58,6 +59,16 @@ class PredictionEvaluation extends Model
                 throw new LogicException(in_array($evaluation->getOriginal('blend_version'), ['nfl-prop-shadow-v1', 'nfl-game-simulation-shadow-v1'], true) ? 'NFL shadow evaluations are immutable.' : 'Canonical prediction evaluations are immutable.');
             }
         });
+    }
+
+    /** Correlated against the evaluation, including when a correction is pending. */
+    public static function latestResultId(): Builder
+    {
+        return SportEventResult::query()
+            ->select('id')
+            ->whereColumn('sport_event_results.sport_event_id', 'prediction_evaluations.sport_event_id')
+            ->orderByDesc('revision')
+            ->limit(1);
     }
 
     public function canonicalPrediction(): BelongsTo

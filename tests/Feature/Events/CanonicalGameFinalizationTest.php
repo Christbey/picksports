@@ -481,7 +481,7 @@ it('refuses an older observed score from reverting a newer recorded correction',
         ->and(SportEventResult::query()->orderByDesc('revision')->first()->id)->toBe($current->id);
 });
 
-it('omits a grade invalidated between the performance query and eager loading', function () {
+it('reads each grade atomically and omits a subsequent correction on the next read', function () {
     [$game] = canonicalFinalizationFixture('nba', withRun: true);
     handleCanonicalFinalization($game);
     config(['prediction_lifecycle.canonical_reads.nba' => true]);
@@ -491,15 +491,18 @@ it('omits a grade invalidated between the performance query and eager loading', 
     $connection->setEventDispatcher($dispatcher);
     $corrected = false;
     $dispatcher->listen(QueryExecuted::class, function ($query) use (&$corrected, $game) {
-        if (! $corrected && str_starts_with(str_replace('`', '"', $query->sql), 'select "predictions".*')
-            && str_contains($query->sql, 'prediction_evaluations')) {
+        if (! $corrected && str_starts_with(str_replace('`', '"', $query->sql), 'select "prediction_evaluations"."errors"')
+            && in_array('nba', $query->bindings, true)) {
             $corrected = true;
             app(SportEventResultRecorder::class)->record($game->sportEvent, 99, 100, 'espn');
         }
     });
     try {
         $stats = app(PerformanceStatistics::class)->getOverallStats();
-        expect($corrected)->toBeTrue()->and($stats['total_predictions'])->toBe(0);
+        // QueryExecuted fires after the single statement has read its grade.
+        expect($corrected)->toBeTrue()->and($stats['total_predictions'])->toBe(1);
+        $pending = (new PerformanceStatistics)->getOverallStats();
+        expect($pending['total_predictions'])->toBe(0);
     } finally {
         $connection->setEventDispatcher($original);
     }

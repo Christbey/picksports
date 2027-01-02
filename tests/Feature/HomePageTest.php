@@ -124,14 +124,21 @@ it('skips concurrent and late duplicate work and rejects a lost lease', function
     expect($service->latest())->toBe($good)->and($other->isOwnedByCurrentProcess())->toBeTrue();
 });
 
-it('schedules one unique background refresh on the existing sync queue', function () {
+it('refreshes independently of the sports queue and skips late legacy jobs', function () {
     Queue::fake();
-    $events = collect(app(Schedule::class)->events())->where('description', RefreshHomePerformance::class);
+    $events = collect(app(Schedule::class)->events())
+        ->filter(fn ($event) => str_contains((string) $event->command, 'home:refresh-performance'));
     expect($events)->toHaveCount(1);
     $event = $events->first();
-    expect($event->expression)->toBe('*/5 * * * *')->and($event->onOneServer)->toBeTrue();
-    $event->run(app());
-    $event->run(app());
-    Queue::assertPushed(RefreshHomePerformance::class, 1);
-    Queue::assertPushedOn('sync', RefreshHomePerformance::class);
+    expect($event->expression)->toBe('*/5 * * * *')
+        ->and($event->onOneServer)->toBeTrue()
+        ->and($event->withoutOverlapping)->toBeTrue()
+        ->and($event->runInBackground)->toBeTrue();
+
+    $this->artisan('home:refresh-performance')->assertSuccessful();
+    expect(app(HomePerformanceSnapshot::class)->latest())->not->toBeNull();
+    app()->instance(PerformanceStatistics::class, Mockery::mock(PerformanceStatistics::class));
+    $this->artisan('home:refresh-performance')->assertSuccessful();
+    app()->call([new RefreshHomePerformance, 'handle']);
+    Queue::assertNothingPushed();
 });

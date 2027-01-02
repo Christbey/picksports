@@ -1,8 +1,10 @@
 <?php
 
-use App\Jobs\RefreshHomePerformance;
 use App\Models\ApiIdempotencyKey;
 use App\Models\CommandHeartbeat;
+use App\Services\HomePerformanceSnapshot;
+use App\Services\PerformanceStatistics;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
 /*
@@ -11,7 +13,16 @@ use Illuminate\Support\Facades\Schedule;
 |--------------------------------------------------------------------------
 */
 
-Schedule::job(new RefreshHomePerformance)->everyFiveMinutes()->onOneServer();
+Artisan::command('home:refresh-performance', function (HomePerformanceSnapshot $snapshot, PerformanceStatistics $statistics) {
+    $snapshot->refresh($statistics);
+})->purpose('Refresh the verified homepage statistics snapshot');
+
+// Run outside the sports queue. Missed intervals should never accumulate.
+Schedule::command('home:refresh-performance')
+    ->everyFiveMinutes()
+    ->onOneServer()
+    ->withoutOverlapping(5)
+    ->runInBackground();
 
 $infrastructureHealthCommand = 'infrastructure:health';
 $infrastructureHealthEvent = Schedule::command($infrastructureHealthCommand)
